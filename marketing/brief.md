@@ -20,6 +20,8 @@
 - What the client pays separately to partners: nothing — the client pays everything to To Know Salvador, which pays the partners (one payment, one point of contact).
 - Payment terms: 50% deposit when the quote is approved (to secure bookings), remaining 50% on arrival in Salvador. Payment method: PayPal.
 - Risk reversal / guarantee: Free quote on WhatsApp — the client only pays after approving the plan.
+- Quote channel (team, 2026-11-01): WhatsApp, or email for visitors who prefer it.
+- Email for quote leads (team, 2026-11-01): notifications go to `toknowsalvador+quote@gmail.com` (lands in the toknowsalvador@gmail.com inbox; the `+quote` tag lets a Gmail filter label them). Never shown on the page.
 - Quote turnaround time: within 24 hours (may shorten later). No automatic first reply on WhatsApp yet — planned.
 - Group size limits: no defined limit — solo travelers to large groups.
 - Trip lengths you handle best: all — short stays (2–4 days), regular trips (5–10 days) and long trips (2+ weeks).

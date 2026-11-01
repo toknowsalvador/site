@@ -2,6 +2,12 @@
 
 Newest first. To reverse a decision, add a new entry citing the evidence.
 
+## 2026-11-01 — Copy v11 approved
+- `marketing/copy/landing-v11.md` approved: "By WhatsApp or email, within 24 hours." under the form title, a WhatsApp/Email choice in step 2 (WhatsApp preselected), email confirmation state, How it works and FAQ say "WhatsApp or email". The 24h wording stays for now (team asked whether to drop it; parked until the team confirms its real first-reply time). **Why:** EXP-002.
+
+## 2026-11-01 — Quote by WhatsApp or email (EXP-002, planned)
+- Team agreed to send quotes by email to visitors who prefer it. Step 2 of the form will let the visitor choose WhatsApp or email, and the form will say from step 1 how the quote arrives. **Why:** step 2 is the main leak (5 of 27 visitors who reached it submitted; 0 of 7 in 24–31/10), and in Clarity 4 visitors gave up when they saw they had to continue on WhatsApp. **Cost:** the team handles a second channel; email leads don't message us first, so the team needs a notification for them. **Supersedes in part:** "No email field" (2026-10-07) — email stays optional and only for those who choose it.
+
 ## 2026-10-24 — `form_start` no longer counts scroll touches
 - `form_start` now fires on the first click, focus, change or key press inside the form, not on `pointerdown` (`plan/js/app.mjs`, `INTENT_EVENTS`; test in `tests/page.test.mjs`; tracking contract updated). Checked in headless Chromium as a Pixel 7: a swipe that starts on the form counted as `form_start` before the fix and does not after; tapping a month counts once. WebKit could not be run locally — Safari fires `click` when a label is tapped, which is the case the 2026-10-07 fix was about. **Why:** the form sits in the hero, so on phones a finger on it just to scroll counted as a form start; GA4 showed 86 of 132 paid users "starting" the form and only 20 reaching step 2, a drop that may be largely this artifact. No visible change, so not an EXP and it does not confound EXP-001. **Data note:** `form_start` before the deploy is inflated; compare step 1 only with data after it.
 
