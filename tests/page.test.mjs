@@ -155,3 +155,15 @@ test('form_start fires on a real interaction, not on a touch that only scrolls t
   assert.doesNotMatch(intent[1], /pointerdown|touchstart/, 'a finger on the form while scrolling is not a form start');
   assert.match(intent[1], /'click'/, 'Safari: tapping a radio label fires click, not focus');
 });
+
+test('step 2 lets the visitor choose WhatsApp or email (EXP-002, copy v11)', () => {
+  const html = read('plan/index.html');
+  assert.match(html, /<meta name="copy-version" content="v11">/);
+  assert.match(html, /By WhatsApp or email, within 24 hours\./);
+  assert.match(html, /<input type="radio" name="channel" value="whatsapp" checked/);
+  assert.match(html, /<input type="radio" name="channel" value="email"/);
+  assert.match(html, /<input type="email" name="email" autocomplete="email"/);
+  assert.match(html, /data-channel-show="email"[^>]*hidden/, 'email field hidden until chosen');
+  assert.match(html, /id="form-done-email"[^>]*hidden/);
+  assert.match(read('plan/privacy.html'), /email address/i);
+});

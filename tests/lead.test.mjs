@@ -113,7 +113,9 @@ test('buildLeadPayload has exactly the contract columns', () => {
     new Date('2026-10-07T12:00:00Z'), 'https://plan.toknowsalvador.com/?gclid=g1');
   assert.deepEqual(Object.keys(p), ['timestamp', 'lead_id', 'name', 'whatsapp', 'people', 'month',
     'duration', 'interests', 'utm_source', 'utm_medium', 'utm_campaign',
-    'utm_term', 'utm_content', 'gclid', 'landing_url']);
+    'utm_term', 'utm_content', 'gclid', 'landing_url', 'channel', 'email']);
+  assert.equal(p.channel, 'whatsapp');
+  assert.equal(p.email, '');
   assert.equal(p.timestamp, '2026-10-07T12:00:00.000Z');
   assert.equal(p.whatsapp, '+15551234567');
   assert.equal(p.people, 2);
@@ -194,4 +196,31 @@ test('clarityTags segments recordings by campaign without sending the click ID',
 
 test('clarityTags marks direct visits and skips empty values', () => {
   assert.deepEqual(clarityTags({}, null), { source: 'direct', gclid: 'no' });
+});
+
+const byEmail = { ...base, channel: 'email', countryCode: '', phone: '', email: '  Maya@Example.com ' };
+
+test('channel email: step 2 needs a valid email instead of a WhatsApp number', () => {
+  assert.equal(validateStep(2, byEmail).valid, true);
+  assert.ok(validateStep(2, { ...byEmail, email: 'maya@' }).errors.email);
+  assert.ok(validateStep(2, { ...byEmail, email: '' }).errors.email);
+  assert.equal(validateStep(2, byEmail).errors.phone, undefined);
+});
+
+test('channel whatsapp (default) still needs the number and ignores the email field', () => {
+  assert.ok(validateStep(2, { ...base, channel: 'whatsapp', phone: '' }).errors.phone);
+  assert.ok(validateStep(2, { ...base, phone: '' }).errors.phone, 'no channel means whatsapp');
+  assert.equal(validateStep(2, { ...base, email: 'nope' }).errors.email, undefined);
+});
+
+test('buildLeadPayload for an email lead: trimmed lowercase email, no WhatsApp number', () => {
+  const p = buildLeadPayload({ ...byEmail, phone: '(555) 123-4567', countryCode: 'US' }, {}, 'TKS-AAAAAA', new Date(), 'u');
+  assert.equal(p.channel, 'email');
+  assert.equal(p.email, 'maya@example.com');
+  assert.equal(p.whatsapp, '', 'a number typed before switching to email is not sent');
+});
+
+test('userDataFor sends the email for enhanced conversions when there is one', () => {
+  const p = buildLeadPayload(byEmail, {}, 'TKS-AAAAAA', new Date(), 'u');
+  assert.deepEqual(userDataFor(p), { email: 'maya@example.com' });
 });

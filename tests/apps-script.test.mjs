@@ -30,12 +30,14 @@ const payload = {
   timestamp: '2026-10-07T12:00:00.000Z', lead_id: 'TKS-ABCD', name: 'Maya', whatsapp: '+15551234567',
   people: 2, month: '2026-12', duration: '5–7 days', interests: 'tours, shows',
   utm_source: 'google', utm_medium: 'cpc', utm_campaign: '123', utm_term: 'salvador trip planner',
-  utm_content: '456', gclid: 'g1', landing_url: 'https://plan.toknowsalvador.com/',
+  utm_content: '456', gclid: 'g1', landing_url: 'https://plan.toknowsalvador.com/', channel: 'whatsapp', email: '',
 };
 
 test('HEADERS matches tracking contract plus status and valor', () => {
   const { ctx } = load();
-  assert.deepEqual(Array.from(ctx.HEADERS), [...Object.keys(payload), 'status', 'valor', 'data_venda', 'lucro']);
+  const form = Object.keys(payload).filter((k) => k !== 'channel' && k !== 'email');
+  assert.deepEqual(Array.from(ctx.HEADERS),
+    [...form, 'status', 'valor', 'data_venda', 'lucro', 'valor_orcamento', 'channel', 'email']);
 });
 
 test('buildRow orders values and defaults status to novo', () => {
@@ -43,8 +45,9 @@ test('buildRow orders values and defaults status to novo', () => {
   const row = Array.from(ctx.buildRow(payload));
   assert.equal(row[1], 'TKS-ABCD');
   assert.equal(row[4], '2');
-  assert.equal(row.at(-4), 'novo');
-  assert.deepEqual(row.slice(-3), ['', '', '']);
+  assert.equal(row.at(-7), 'novo');
+  assert.deepEqual(row.slice(-6, -2), ['', '', '', ''], 'team columns start empty');
+  assert.deepEqual(row.slice(-2), ['whatsapp', '']);
 });
 
 test('sanitizeCell neutralizes formulas', () => {
@@ -140,8 +143,8 @@ test('sheetLayout: team-filled columns get a dropdown, a date and money formats'
   const col = (h) => Array.from(ctx.HEADERS).indexOf(h) + 1;
   assert.deepEqual(layout.list, { column: col('status'), values: ['novo', 'respondeu', 'orçamento enviado', 'fechou', 'perdido'] });
   assert.deepEqual(layout.dates, [col('data_venda')]);
-  assert.deepEqual(layout.money, [col('valor'), col('lucro')]);
-  assert.deepEqual(layout.teamColumns, [col('status'), col('valor'), col('data_venda'), col('lucro')]);
+  assert.deepEqual(layout.money, [col('valor'), col('lucro'), col('valor_orcamento')]);
+  assert.deepEqual(layout.teamColumns, [col('status'), col('valor'), col('data_venda'), col('lucro'), col('valor_orcamento')]);
 });
 
 test('sheetLayout status list includes the value doPost writes for new leads', () => {
@@ -178,4 +181,39 @@ test('formulas are localized to ; for spreadsheets that use it (pt-BR)', () => {
   assert.equal(ctx.localizeFormula('=IFERROR(B13/F13,"")', ';'), '=IFERROR(B13/F13;"")');
   assert.equal(ctx.localizeFormula('=IF(A1="a, b",1,2)', ';'), '=IF(A1="a, b";1;2)', 'commas inside text stay');
   assert.equal(ctx.localizeFormula('=SUM(A1,B1)', ','), '=SUM(A1,B1)');
+});
+
+function loadWithMail(sendEmail) {
+  const sheetRows = [];
+  const sheet = { getLastRow: () => sheetRows.length, appendRow: (row) => sheetRows.push(row) };
+  const ctx = {
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }) },
+    ContentService: { createTextOutput: (t) => ({ text: t }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    MailApp: { sendEmail },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(code, ctx);
+  return { ctx, sheetRows };
+}
+
+test('email leads notify the team, WhatsApp leads do not', () => {
+  const sent = [];
+  const { ctx, sheetRows } = loadWithMail((msg) => sent.push(msg));
+  const emailLead = { ...payload, lead_id: 'TKS-EMAIL1', whatsapp: '', channel: 'email', email: 'maya@example.com' };
+  ctx.doPost({ postData: { contents: JSON.stringify(emailLead) } });
+  ctx.doPost({ postData: { contents: JSON.stringify(payload) } });
+  assert.equal(sheetRows.length, 3, 'header + 2 leads');
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'toknowsalvador+quote@gmail.com');
+  assert.match(sent[0].subject, /TKS-EMAIL1/);
+  assert.match(sent[0].body, /maya@example\.com/);
+  assert.equal(sent[0].replyTo, 'maya@example.com');
+});
+
+test('a failing notification never loses the lead', () => {
+  const { ctx, sheetRows } = loadWithMail(() => { throw new Error('quota'); });
+  const out = ctx.doPost({ postData: { contents: JSON.stringify({ ...payload, channel: 'email', email: 'a@b.co' }) } });
+  assert.equal(out.text, 'ok');
+  assert.equal(sheetRows.length, 2);
 });

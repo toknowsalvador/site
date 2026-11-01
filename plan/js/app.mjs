@@ -74,6 +74,8 @@ function readForm(form) {
     name: fd.get('name') || '',
     countryCode: fd.get('countryCode') || '',
     phone: fd.get('phone') || '',
+    channel: fd.get('channel') || 'whatsapp',
+    email: fd.get('email') || '',
   };
 }
 
@@ -182,6 +184,14 @@ function setupForm(attribution) {
     months.appendChild(label);
   }
 
+  // WhatsApp or email (EXP-002): show only the fields, host line and button text for the chosen channel.
+  const showChannel = () => {
+    const channel = readForm(form).channel;
+    form.querySelectorAll('[data-channel-show]').forEach((el) => { el.hidden = el.dataset.channelShow !== channel; });
+    showErrors(form, {});
+  };
+  form.querySelectorAll('[name="channel"]').forEach((r) => r.addEventListener('change', showChannel));
+
   const people = form.querySelector('[name="people"]');
   form.querySelectorAll('[data-step-people]').forEach((btn) => btn.addEventListener('click', () => {
     const next = Math.min(99, Math.max(0, (Number(people.value) || 0) + Number(btn.dataset.stepPeople)));
@@ -223,10 +233,29 @@ function setupForm(attribution) {
 
     const leadId = generateLeadId();
     const payload = buildLeadPayload(data, attribution, leadId, new Date(), location.href);
+    if (payload.channel === 'email') {
+      // No redirect: the team emails the quote. The sheet notifies them (Code.gs).
+      form.hidden = true;
+      form.closest('.card').querySelector(':scope > h2').hidden = true;
+      form.closest('.card').querySelector('.card-sub')?.setAttribute('hidden', '');
+      const done = document.getElementById('form-done-email');
+      done.querySelector('#done-email-name').textContent = payload.name;
+      done.querySelector('#done-email-to').textContent = payload.email;
+      done.querySelector('#done-email-ref').textContent = leadId;
+      done.hidden = false;
+      done.scrollIntoView({ block: 'nearest' });
+      sendLead(payload);
+      const emailUserData = userDataFor(payload);
+      try { if (emailUserData && typeof window.gtag === 'function') window.gtag('set', 'user_data', emailUserData); } catch { /* ignore */ }
+      track('generate_lead', { lead_id: leadId, channel: 'email' });
+      if (CONFIG.adsConversion) track('conversion', { send_to: CONFIG.adsConversion, transaction_id: leadId });
+      return;
+    }
     const url = buildWhatsAppUrl(CONFIG.whatsappNumber, buildWhatsAppText(payload));
     whatsappUrl = url;
     form.hidden = true;
     form.closest('.card').querySelector(':scope > h2').hidden = true;
+    form.closest('.card').querySelector('.card-sub')?.setAttribute('hidden', '');
     const done = document.getElementById('form-done');
     done.querySelector('#done-ref').textContent = leadId;
     done.querySelector('#open-whatsapp').href = url;
@@ -237,7 +266,7 @@ function setupForm(attribution) {
     sendLead(payload);
     const userData = userDataFor(payload);
     try { if (userData && typeof window.gtag === 'function') window.gtag('set', 'user_data', userData); } catch { /* never block the redirect */ }
-    track('generate_lead', { lead_id: leadId });
+    track('generate_lead', { lead_id: leadId, channel: 'whatsapp' });
     track('whatsapp_click', { lead_id: leadId });
     if (CONFIG.adsConversion) {
       track('conversion', { send_to: CONFIG.adsConversion, transaction_id: leadId, event_callback: go });

@@ -6,8 +6,12 @@ var SHEET_NAME = 'Leads';
 var HEADERS = [
   'timestamp', 'lead_id', 'name', 'whatsapp', 'people', 'month', 'duration',
   'interests', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
-  'gclid', 'landing_url', 'status', 'valor', 'data_venda', 'lucro'
+  'gclid', 'landing_url', 'status', 'valor', 'data_venda', 'lucro', 'valor_orcamento', 'channel', 'email'
 ];
+// Team columns: filled by hand in the sheet, never from the form.
+var TEAM_COLUMNS = ['valor', 'data_venda', 'lucro', 'valor_orcamento'];
+// Email leads don't message us on WhatsApp, so the team gets an email for each one (decision 2026-11-01).
+var NOTIFY_EMAIL = 'toknowsalvador+quote@gmail.com';
 var IMPORT_SHEET_NAME = 'Google Ads import';
 var SALE_CONVERSION_NAME = 'TKS Sale';
 
@@ -21,7 +25,8 @@ function sanitizeCell(value) {
 function buildRow(data) {
   return HEADERS.map(function (h) {
     if (h === 'status') return 'novo';
-    if (h === 'valor' || h === 'data_venda' || h === 'lucro') return '';
+    if (TEAM_COLUMNS.indexOf(h) > -1) return '';
+    if (h === 'channel') return data.channel === 'email' ? 'email' : 'whatsapp';
     return sanitizeCell(data[h]);
   });
 }
@@ -46,7 +51,41 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  if (data.channel === 'email') notifyEmailLead(data);
   return ContentService.createTextOutput('ok');
+}
+
+function notifyEmailLead(data) {
+  try {
+    var line = function (label, value) { return label + ': ' + String(value || '-').slice(0, 300); };
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      replyTo: String(data.email || '').slice(0, 254),
+      subject: 'Novo lead por e-mail ' + String(data.lead_id || '').slice(0, 20) + ' — enviar orçamento em até 24h',
+      body: [
+        'Este lead escolheu receber o orçamento por e-mail (não vai mandar mensagem no WhatsApp).',
+        '',
+        line('Ref', data.lead_id),
+        line('Nome', data.name),
+        line('E-mail', data.email),
+        line('Pessoas', data.people),
+        line('Mês', data.month),
+        line('Duração', data.duration),
+        line('Interesses', data.interests),
+        line('Palavra-chave', data.utm_term),
+        '',
+        'Responder este e-mail responde direto ao viajante. Depois, atualize o status na planilha.'
+      ].join('\n')
+    });
+  } catch (err) {
+    // The row is already saved; a mail quota or permission error must not lose the lead.
+  }
+}
+
+// Run once from the editor after pasting: asks for the Gmail permission and sends a sample notification.
+function testNotifyEmail() {
+  notifyEmailLead({ lead_id: 'TKS-TESTE1', name: 'Teste', email: NOTIFY_EMAIL, people: 2, month: '2026-12',
+    duration: '5–7 days', interests: 'tours', utm_term: 'teste', channel: 'email' });
 }
 
 // ---- Offline conversion import (sales) -------------------------------------------------------
@@ -133,8 +172,8 @@ function sheetLayout(headers) {
   return {
     list: { column: col('status'), values: STATUS_VALUES },
     dates: [col('data_venda')],
-    money: [col('valor'), col('lucro')],
-    teamColumns: [col('status'), col('valor'), col('data_venda'), col('lucro')]
+    money: [col('valor'), col('lucro'), col('valor_orcamento')],
+    teamColumns: [col('status'), col('valor'), col('data_venda'), col('lucro'), col('valor_orcamento')]
   };
 }
 

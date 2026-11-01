@@ -103,6 +103,15 @@ export function countryFromLocale(language, allowed) {
   return allowed.includes(iso) ? iso : null;
 }
 
+// How the visitor wants the quote. WhatsApp is the default; email is for those who don't want to start a chat (EXP-002).
+export const CHANNELS = ['whatsapp', 'email'];
+const channelOf = (data) => (data.channel === 'email' ? 'email' : 'whatsapp');
+
+export function normalizeEmail(email) {
+  const value = String(email || '').trim().toLowerCase();
+  return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? value : null;
+}
+
 export function validateStep(step, data) {
   const errors = {};
   if (step === 1) {
@@ -120,7 +129,9 @@ export function validateStep(step, data) {
   if (step === 2) {
     const name = String(data.name || '').trim();
     if (name.length < 2 || name.length > 80) errors.name = 'Please enter your name.';
-    if (!normalizePhone(data.countryCode, data.phone)) {
+    if (channelOf(data) === 'email') {
+      if (!normalizeEmail(data.email)) errors.email = 'Please enter a valid email address.';
+    } else if (!normalizePhone(data.countryCode, data.phone)) {
       errors.phone = 'Please enter a valid WhatsApp number with country code.';
     }
   }
@@ -135,11 +146,12 @@ export function validateAll(data) {
 }
 
 export function buildLeadPayload(data, attribution, leadId, now, landingUrl) {
+  const channel = channelOf(data);
   return {
     timestamp: now.toISOString(),
     lead_id: leadId,
     name: String(data.name || '').trim(),
-    whatsapp: normalizePhone(data.countryCode, data.phone) || '',
+    whatsapp: channel === 'whatsapp' ? normalizePhone(data.countryCode, data.phone) || '' : '',
     people: Number(data.people),
     month: data.month || '',
     duration: data.duration || '',
@@ -151,6 +163,8 @@ export function buildLeadPayload(data, attribution, leadId, now, landingUrl) {
     utm_content: attribution.utm_content || '',
     gclid: attribution.gclid || '',
     landing_url: landingUrl,
+    channel,
+    email: channel === 'email' ? normalizeEmail(data.email) || '' : '',
   };
 }
 
@@ -171,7 +185,10 @@ export function buildWhatsAppUrl(number, text) {
 
 // Enhanced conversions for leads: Google hashes this on the device before sending (only with ad_user_data consent).
 export function userDataFor(payload) {
-  return /^\+\d{8,15}$/.test(payload.whatsapp || '') ? { phone_number: payload.whatsapp } : null;
+  const data = {};
+  if (/^\+\d{8,15}$/.test(payload.whatsapp || '')) data.phone_number = payload.whatsapp;
+  if (payload.email) data.email = payload.email;
+  return Object.keys(data).length ? data : null;
 }
 
 // Ad groups can add ?audience=… to the final URL so the page speaks to that audience.
