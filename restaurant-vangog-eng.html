@@ -1,1005 +1,746 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Van Gogh Bar & Restaurant | Menu</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a94e2e">
+<meta name="description" content="Van Gogh Bar & Restaurant menu in English.">
+<title>Van Gogh Bar & Restaurant — Menu</title>
 
 <style>
+:root{
+  --orange:#c96120;
+  --orange-dark:#91370f;
+  --brown:#3e2821;
+  --text:#38251f;
+  --muted:#74635c;
+  --paper:#fffaf1;
+  --cream:#f5ead8;
+  --line:#ead8c1;
+  --white:#fff;
+  --shadow:0 14px 40px #4b28151a;
+}
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-scroll-behavior:smooth;
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
 }
 
 body{
-background:#f4efe8;
-color:#222;
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-img{
-max-width:100%;
-display:block;
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#fffaf1f2;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
 }
 
-a{
-text-decoration:none;
+.topinner{
+  max-width:1200px;
+  margin:auto;
+  padding:12px 22px;
 }
 
-header{
-height:340px;
-
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1500&q=80');
-
-background-size:cover;
-background-position:center;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-text-align:center;
-padding:20px;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--text);
+  text-decoration:none;
 }
 
-header h1{
-color:white;
-font-size:54px;
-font-weight:700;
-letter-spacing:2px;
+.brandmark{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--orange);
+  color:#fff;
+  font:700 22px Georgia,serif;
 }
 
-header p{
-color:white;
-margin-top:18px;
-font-size:18px;
-max-width:700px;
-line-height:1.8;
+.brand strong{
+  font:700 18px Georgia,serif;
+  letter-spacing:.02em;
 }
 
-.language{
-background:#ffffff;
-
-display:flex;
-justify-content:center;
-gap:15px;
-
-padding:18px;
-flex-wrap:wrap;
-
-box-shadow:0 3px 10px rgba(0,0,0,.08);
-
-position:sticky;
-top:0;
-z-index:100;
+.hero{
+  background:
+    linear-gradient(90deg,#28150cbf,#28150c70),
+    linear-gradient(135deg,#542b21,#bd6036);
+  color:#fff;
 }
 
-.language a{
-background:#c96b29;
-color:white;
-
-padding:10px 22px;
-border-radius:40px;
-
-font-weight:600;
-transition:.3s;
+.heroContent{
+  max-width:1200px;
+  min-height:390px;
+  margin:auto;
+  padding:65px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
-.language a:hover{
-background:#a64f16;
-transform:translateY(-2px);
+.heroText{
+  max-width:850px;
 }
 
-.language a.active{
-background:#7f3511;
+.hero h1{
+  margin:0 0 25px;
+  font-size:clamp(42px,8vw,76px);
+  line-height:1.05;
+  letter-spacing:.01em;
 }
 
-.container{
-width:92%;
-max-width:1200px;
-margin:auto;
-padding:70px 0;
+.hero p{
+  max-width:760px;
+  margin:auto;
+  color:#fff8ef;
+  font-size:clamp(18px,3vw,26px);
+  line-height:1.55;
 }
 
-.section-title{
-font-size:38px;
-color:#b45b21;
-margin-bottom:18px;
+.languageBand{
+  background:#fff;
+  padding:24px 16px;
+  box-shadow:0 8px 20px #4b28150d;
 }
 
-.section-description{
-font-size:17px;
-line-height:1.9;
-margin-bottom:45px;
-color:#555;
+.languageLinks{
+  max-width:780px;
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  gap:16px;
 }
 
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
+.languageLinks a{
+  min-width:190px;
+  padding:17px 22px;
+  border-radius:999px;
+  background:#ce6a23;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:800;
+  transition:.2s;
 }
 
-.card{
-background:white;
-border-radius:18px;
-padding:25px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-transition:.3s;
+.languageLinks a:hover{
+  background:var(--orange-dark);
 }
 
-.card:hover{
-transform:translateY(-6px);
+.languageLinks a[aria-current="page"]{
+  background:var(--orange-dark);
 }
 
-.card h3{
-color:#b45b21;
-margin-bottom:18px;
-font-size:24px;
+.introduction{
+  max-width:1200px;
+  margin:0 auto;
+  padding:70px 24px 35px;
 }
 
-.card ul{
-list-style:none;
+.introduction h2{
+  max-width:780px;
+  margin:0 0 30px;
+  color:var(--orange);
+  font:700 clamp(36px,6vw,60px)/1.1 Georgia,serif;
 }
 
-.card li{
-padding:10px 0;
-border-bottom:1px solid #ececec;
-font-size:15px;
-
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:15px;
+.introduction p{
+  max-width:850px;
+  margin:0;
+  color:var(--muted);
+  font-size:clamp(19px,3vw,28px);
+  line-height:1.8;
 }
 
-.card li:last-child{
-border:none;
+.menuContainer{
+  max-width:1200px;
+  margin:auto;
+  padding:25px 22px 90px;
 }
 
-.price{
-font-weight:700;
-color:#b45b21;
-white-space:nowrap;
+.menuTitle{
+  margin:20px 0 14px;
+  color:var(--brown);
+  font:700 34px Georgia,serif;
 }
 
-.note{
-border:none !important;
-padding-top:18px !important;
-line-height:1.7;
-color:#666;
-display:block !important;
+.menuInstruction{
+  margin:0 0 20px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.categoryNav{
+  position:sticky;
+  top:65px;
+  z-index:15;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:14px 0;
+  background:var(--paper);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+}
+
+.categoryNav a{
+  flex:none;
+  padding:11px 16px;
+  border-radius:999px;
+  background:#f2dfc7;
+  color:var(--orange-dark);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+}
+
+.categoryNav a:hover{
+  background:var(--orange);
+  color:#fff;
+}
+
+.menuSection{
+  padding-top:35px;
+}
+
+.sectionHeader{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  padding-bottom:12px;
+  margin-bottom:15px;
+  border-bottom:2px solid var(--line);
+}
+
+.sectionHeader h2{
+  margin:0;
+  color:var(--orange-dark);
+  font:700 30px Georgia,serif;
+}
+
+.sectionHeader span{
+  color:var(--muted);
+  font-size:13px;
+  text-align:right;
+}
+
+.itemsGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+  gap:12px;
+}
+
+.menuItem{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  min-height:105px;
+  padding:17px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 3px 12px #4b281508;
+}
+
+.itemMain{
+  display:flex;
+  gap:11px;
+}
+
+.itemNumber{
+  min-width:35px;
+  color:var(--orange);
+  font-size:18px;
+  font-weight:900;
+}
+
+.itemText h3{
+  margin:0 0 6px;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.35;
+}
+
+.itemText p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.45;
+}
+
+.itemPrice{
+  flex:none;
+  color:var(--orange-dark);
+  font-size:15px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.shareBadge{
+  display:inline-block;
+  margin-bottom:7px;
+  padding:4px 7px;
+  border-radius:999px;
+  background:#f8ead6;
+  color:#76582e;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
 }
 
 footer{
-background:#222;
-color:white;
-text-align:center;
-padding:45px 20px;
+  padding:32px 20px;
+  background:var(--brown);
+  color:#f7e9d7;
+  text-align:center;
 }
 
-footer h2{
-margin-bottom:15px;
-font-size:28px;
+footer strong{
+  font:700 20px Georgia,serif;
 }
 
 footer p{
-opacity:.85;
-line-height:1.8;
+  margin:8px 0 0;
+  color:#d5bca7;
+  font-size:13px;
 }
 
-@media(max-width:768px){
+@media(max-width:650px){
+  .topinner{
+    padding:10px 14px;
+  }
 
-header{
-height:270px;
+  .brand strong{
+    font-size:15px;
+  }
+
+  .brandmark{
+    width:35px;
+    height:35px;
+  }
+
+  .heroContent{
+    min-height:350px;
+    padding:50px 20px;
+  }
+
+  .languageBand{
+    padding:16px 9px;
+  }
+
+  .languageLinks{
+    gap:7px;
+  }
+
+  .languageLinks a{
+    min-width:0;
+    flex:1;
+    padding:13px 5px;
+    font-size:14px;
+  }
+
+  .introduction{
+    padding:50px 22px 25px;
+  }
+
+  .categoryNav{
+    top:56px;
+  }
+
+  .menuContainer{
+    padding:20px 13px 70px;
+  }
+
+  .sectionHeader{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .sectionHeader h2{
+    font-size:25px;
+  }
+
+  .sectionHeader span{
+    text-align:left;
+  }
+
+  .menuItem{
+    min-height:0;
+    padding:15px 13px;
+  }
 }
-
-header h1{
-font-size:36px;
-}
-
-header p{
-font-size:15px;
-line-height:1.6;
-}
-
-.language{
-gap:8px;
-padding:14px 8px;
-}
-
-.language a{
-padding:9px 13px;
-font-size:13px;
-}
-
-.container{
-padding:45px 0;
-}
-
-.section-title{
-font-size:29px;
-}
-
-.section-description{
-font-size:16px;
-}
-
-.card{
-padding:21px;
-}
-
-.card h3{
-font-size:21px;
-}
-
-.card li{
-font-size:14px;
-}
-
-}
-
 </style>
-
 </head>
 
 <body>
 
-<header>
-
-<div>
-
-<h1>Van Gogh Bar & Restaurant</h1>
-
-<p>
-Traditional Bahian flavors, fresh seafood, handcrafted cocktails and unforgettable moments by the sea.
-</p>
-
-</div>
-
+<header class="topbar">
+  <div class="topinner">
+    <a class="brand" href="#top">
+      <span class="brandmark">V</span>
+      <strong>VAN GOGH BAR &amp; RESTAURANT</strong>
+    </a>
+  </div>
 </header>
 
-<!-- LANGUAGE LINKS -->
+<section class="hero" id="top">
+  <div class="heroContent">
+    <div class="heroText">
+      <h1>Van Gogh Bar &amp;<br>Restaurant</h1>
+      <p>
+        Traditional Bahian flavors, fresh seafood, handcrafted cocktails
+        and unforgettable moments by the sea.
+      </p>
+    </div>
+  </div>
+</section>
 
-<nav class="language" aria-label="Language selection">
-
-<a class="active" href="restaurant-menu.html">🇬🇧 English</a>
-
-<a href="restaurant-menu-pt.html">🇧🇷 Português</a>
-
-<a href="restaurant-menu-es.html">🇪🇸 Español</a>
-
-</nav>
-
-<main class="container">
-
-<h2 class="section-title">
-Where Flavor Meets the Perfect View!
-</h2>
-
-<p class="section-description">
-
-Come and enjoy our delicious dishes.
-
-<br><br>
-
-Authentic Bahian Moqueca.
-
-<br><br>
-
-An unforgettable experience with a spectacular view!
-
-</p>
-
-<!-- ===================== INDIVIDUAL DISHES ===================== -->
-
-<h2 class="section-title">
-Individual Dishes
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🥩 Beef</h3>
-
-<ul>
-
-<li>
-<span>Complete Sirloin Steak</span>
-<span class="price">R$ 46.90</span>
-</li>
-
-<li>
-<span>Simple Sirloin Steak</span>
-<span class="price">R$ 44.90</span>
-</li>
-
-<li>
-<span>Complete Sun-Dried Beef</span>
-<span class="price">R$ 50.90</span>
-</li>
-
-<li>
-<span>Simple Sun-Dried Beef</span>
-<span class="price">R$ 47.90</span>
-</li>
-
-</ul>
-
+<div class="languageBand">
+  <nav class="languageLinks" aria-label="Choose language">
+    <a href="restaurant-vangog-eng.html" aria-current="page">🇬🇧 English</a>
+    <a href="restaurant-vangog-pt.html">🇧🇷 Português</a>
+    <a href="restaurant-vangog-es.html">🇪🇸 Español</a>
+  </nav>
 </div>
 
-<div class="card">
-
-<h3>🍗 Chicken</h3>
-
-<ul>
-
-<li>
-<span>Complete Chicken</span>
-<span class="price">R$ 45.90</span>
-</li>
-
-<li>
-<span>Simple Chicken</span>
-<span class="price">R$ 42.90</span>
-</li>
-
-<li>
-<span>Chicken Parmesan</span>
-<span class="price">R$ 52.90</span>
-</li>
-
-<li>
-<span>Chicken Milanese</span>
-<span class="price">R$ 45.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🐖 Pork</h3>
-
-<ul>
-
-<li>
-<span>Complete Pork Chop</span>
-<span class="price">R$ 36.90</span>
-</li>
-
-<li>
-<span>Simple Pork Chop</span>
-<span class="price">R$ 33.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🐟 Fish & Seafood</h3>
-
-<ul>
-
-<li>
-<span>Complete Fish</span>
-<span class="price">R$ 46.90</span>
-</li>
-
-<li>
-<span>Simple Fish</span>
-<span class="price">R$ 43.90</span>
-</li>
-
-<li>
-<span>Fish Moqueca</span>
-<span class="price">R$ 60.90</span>
-</li>
-
-<li>
-<span>Shrimp Moqueca</span>
-<span class="price">R$ 62.90</span>
-</li>
-
-<li>
-<span>Shrimp Risotto</span>
-<span class="price">R$ 74.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍝 Pasta</h3>
-
-<ul>
-
-<li>
-<span>Spaghetti Bolognese</span>
-<span class="price">R$ 48.00</span>
-</li>
-
-<li>
-<span>Spaghetti with Shrimp Sauce</span>
-<span class="price">R$ 58.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🌱 Vegetarian</h3>
-
-<ul>
-
-<li>
-<span>Vegan Plantain Moqueca</span>
-<span class="price">R$ 48.00</span>
-</li>
-
-<li class="note">
-Served with rice, pirão and farofa.
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<!-- ===================== APPETIZERS ===================== -->
-
-<h2 class="section-title" style="margin-top:70px;">
-Appetizers & Snacks
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🍤 Seafood Appetizers</h3>
-
-<ul>
-
-<li>
-<span>Codfish Fritters (8 pieces)</span>
-<span class="price">R$ 38.90</span>
-</li>
-
-<li>
-<span>Shrimp Fritters (8 pieces)</span>
-<span class="price">R$ 38.90</span>
-</li>
-
-<li>
-<span>Garlic and Oil Shrimp</span>
-<span class="price">R$ 50.00</span>
-</li>
-
-<li>
-<span>Breaded Shrimp</span>
-<span class="price">R$ 56.00</span>
-</li>
-
-<li>
-<span>Fish Bites</span>
-<span class="price">R$ 56.90</span>
-</li>
-
-<li>
-<span>Stuffed Crab Shell</span>
-<span class="price">R$ 38.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥩 Meat Appetizers</h3>
-
-<ul>
-
-<li>
-<span>Sun-Dried Beef</span>
-<span class="price">R$ 52.90</span>
-</li>
-
-<li>
-<span>Smoked Beef with Onions</span>
-<span class="price">R$ 52.90</span>
-</li>
-
-<li>
-<span>Beef Fillet Appetizer</span>
-<span class="price">R$ 64.90</span>
-</li>
-
-<li>
-<span>Chicken Bites</span>
-<span class="price">R$ 48.90</span>
-</li>
-
-<li>
-<span>Sausage with Onions</span>
-<span class="price">R$ 35.90</span>
-</li>
-
-<li>
-<span>Fried Chicken Pieces</span>
-<span class="price">R$ 45.00</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥣 Soups</h3>
-
-<ul>
-
-<li>
-<span>Sururu Shellfish Soup</span>
-<span class="price">R$ 35.90</span>
-</li>
-
-<li>
-<span>Shrimp Soup</span>
-<span class="price">R$ 35.90</span>
-</li>
-
-<li>
-<span>Bean Soup</span>
-<span class="price">R$ 23.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍟 Side Dishes</h3>
-
-<ul>
-
-<li>
-<span>French Fries</span>
-<span class="price">R$ 33.00</span>
-</li>
-
-<li>
-<span>Van Gogh Fries with Cheddar and Bacon</span>
-<span class="price">R$ 39.90</span>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<!-- ===================== CASSAVA SPECIALTIES ===================== -->
-
-<h2 class="section-title" style="margin-top:70px;">
-Cassava Specialties
-</h2>
-
-<p class="section-description">
-Creamy mashed cassava baked with delicious fillings.
-</p>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🥘 Escondidinhos</h3>
-
-<ul>
-
-<li>
-<span>Sun-Dried Beef Escondidinho</span>
-<span class="price">R$ 62.90</span>
-</li>
-
-<li>
-<span>Shrimp Escondidinho</span>
-<span class="price">R$ 74.90</span>
-</li>
-
-<li>
-<span>Chicken Escondidinho</span>
-<span class="price">R$ 56.90</span>
-</li>
-
-<li>
-<span>Smoked Beef Escondidinho</span>
-<span class="price">R$ 58.90</span>
-</li>
-
-<li>
-<span>Sausage Escondidinho</span>
-<span class="price">R$ 53.90</span>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<!-- ===================== COCKTAILS ===================== -->
-
-<h2 class="section-title" style="margin-top:70px;">
-Cocktails
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🍹 Classic Cocktails</h3>
-
-<ul>
-
-<li>
-<span>Caipirinha</span>
-<span class="price">R$ 20.90</span>
-</li>
-
-<li>
-<span>Caipiríssima</span>
-<span class="price">R$ 22.90</span>
-</li>
-
-<li>
-<span>Caipiroska — Pineapple, Mango, Lime or Passion Fruit</span>
-<span class="price">R$ 23.90</span>
-</li>
-
-<li>
-<span>Caipiroska — Strawberry or Kiwi</span>
-<span class="price">R$ 27.90</span>
-</li>
-
-<li>
-<span>Sakeroska</span>
-<span class="price">R$ 27.90</span>
-</li>
-
-<li>
-<span>Cuba Libre</span>
-<span class="price">R$ 24.90</span>
-</li>
-
-<li>
-<span>Gin and Tonic</span>
-<span class="price">R$ 24.90</span>
-</li>
-
-<li>
-<span>Gin Mimosa</span>
-<span class="price">R$ 30.90</span>
-</li>
-
-<li>
-<span>Cozumel</span>
-<span class="price">R$ 20.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍸 House Specials</h3>
-
-<ul>
-
-<li>
-<span>Frozen Strawberry</span>
-<span class="price">R$ 28.90</span>
-</li>
-
-<li>
-<span>Frozen Caipirinha</span>
-<span class="price">R$ 26.90</span>
-</li>
-
-<li>
-<span>Van Gogh Cocktail</span>
-<span class="price">R$ 30.90</span>
-</li>
-
-<li>
-<span>Aperol da Eva</span>
-<span class="price">R$ 36.90</span>
-</li>
-
-<li>
-<span>Blue Lagoon</span>
-<span class="price">R$ 36.90</span>
-</li>
-
-<li>
-<span>Strawberry Cocktail</span>
-<span class="price">R$ 28.90</span>
-</li>
-
-<li>
-<span>Non-Alcoholic Strawberry Cocktail</span>
-<span class="price">R$ 22.90</span>
-</li>
-
-<li>
-<span>Tropical Fruit Cocktail</span>
-<span class="price">R$ 28.90</span>
-</li>
-
-<li>
-<span>Tropical da Eva</span>
-<span class="price">R$ 40.00</span>
-</li>
-
-<li>
-<span>Piña Colada</span>
-<span class="price">R$ 38.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍺 Beers</h3>
-
-<ul>
-
-<li><span>Skol 600 ml</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Heineken 600 ml</span><span class="price">R$ 19.90</span></li>
-
-<li><span>Eisenbahn 600 ml</span><span class="price">R$ 13.90</span></li>
-
-<li><span>Spaten 600 ml</span><span class="price">R$ 16.90</span></li>
-
-<li><span>Antarctica Original 600 ml</span><span class="price">R$ 14.90</span></li>
-
-<li><span>Budweiser 600 ml</span><span class="price">R$ 14.90</span></li>
-
-<li><span>Beck’s 600 ml</span><span class="price">R$ 16.90</span></li>
-
-<li><span>Amstel 600 ml</span><span class="price">R$ 15.90</span></li>
-
-<li><span>Brahma Duplo Malte 600 ml</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Brahma Chopp 600 ml</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Stella Artois 600 ml</span><span class="price">R$ 17.90</span></li>
-
-<li><span>Heineken Long Neck</span><span class="price">R$ 13.90</span></li>
-
-<li><span>Eisenbahn Long Neck</span><span class="price">R$ 10.90</span></li>
-
-<li><span>Stella Artois Long Neck</span><span class="price">R$ 10.90</span></li>
-
-<li><span>Heineken Non-Alcoholic</span><span class="price">R$ 13.90</span></li>
-
-<li><span>Budweiser Non-Alcoholic</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Malzbier</span><span class="price">R$ 9.90</span></li>
-
-<li><span>Smirnoff Ice</span><span class="price">R$ 13.90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥃 Spirits</h3>
-
-<ul>
-
-<li><span>Johnnie Walker Black Label</span><span class="price">R$ 20.90</span></li>
-
-<li><span>Johnnie Walker Red Label</span><span class="price">R$ 16.00</span></li>
-
-<li><span>Bell’s</span><span class="price">R$ 11.90</span></li>
-
-<li><span>Teacher’s</span><span class="price">R$ 11.90</span></li>
-
-<li><span>Old Eight</span><span class="price">R$ 11.90</span></li>
-
-<li><span>Fundador</span><span class="price">R$ 19.00</span></li>
-
-<li><span>Domecq</span><span class="price">R$ 9.00</span></li>
-
-<li><span>Campari</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Rum</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Vodka</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Gin</span><span class="price">R$ 9.00</span></li>
-
-<li><span>Absolut Vodka</span><span class="price">R$ 20.00</span></li>
-
-<li><span>Ypióca</span><span class="price">R$ 7.00</span></li>
-
-<li><span>51</span><span class="price">R$ 7.00</span></li>
-
-<li><span>Seleta</span><span class="price">R$ 12.90</span></li>
-
-<li><span>Bacardi</span><span class="price">R$ 13.90</span></li>
-
-<li><span>Martini</span><span class="price">R$ 12.90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍷 Wines</h3>
-
-<ul>
-
-<li><span>Brazilian Wine — Bottle</span><span class="price">R$ 65.90</span></li>
-
-<li><span>Imported Wine — Bottle</span><span class="price">R$ 80.00</span></li>
-
-<li><span>Glass of Wine</span><span class="price">R$ 20.00</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥤 Non-Alcoholic Drinks</h3>
-
-<ul>
-
-<li><span>Soft Drink — Can or KS Bottle</span><span class="price">R$ 8.90</span></li>
-
-<li><span>Schweppes Citrus</span><span class="price">R$ 9.50</span></li>
-
-<li><span>Tonic Water</span><span class="price">R$ 9.90</span></li>
-
-<li><span>Mineral Water</span><span class="price">R$ 4.00</span></li>
-
-<li><span>Sparkling Mineral Water</span><span class="price">R$ 5.00</span></li>
-
-<li><span>Iced Tea</span><span class="price">R$ 10.90</span></li>
-
-<li><span>H2OH! or Sprite Lemon Fresh</span><span class="price">R$ 9.90</span></li>
-
-<li><span>Monster Energy Drink</span><span class="price">R$ 15.00</span></li>
-
-<li><span>Red Bull Energy Drink</span><span class="price">R$ 16.90</span></li>
-
-<li><span>Pink Lemonade</span><span class="price">R$ 24.90</span></li>
-
-<li><span>Artisanal Soda</span><span class="price">R$ 24.90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🧃 Juices by the Glass</h3>
-
-<ul>
-
-<li>
-<span>Lime, Mango or Pineapple</span>
-<span class="price">R$ 13.00</span>
-</li>
-
-<li>
-<span>Passion Fruit, Strawberry or Orange</span>
-<span class="price">R$ 14.90</span>
-</li>
-
-<li>
-<span>Pure Orange Juice</span>
-<span class="price">R$ 16.90</span>
-</li>
-
-<li>
-<span>Two-Layer Orange and Strawberry Juice</span>
-<span class="price">R$ 19.90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🧃 Juice Pitchers</h3>
-
-<ul>
-
-<li>
-<span>Lime, Mango or Pineapple</span>
-<span class="price">R$ 24.90</span>
-</li>
-
-<li>
-<span>Passion Fruit, Strawberry or Orange</span>
-<span class="price">R$ 28.90</span>
-</li>
-
-<li>
-<span>Pure Orange Juice</span>
-<span class="price">R$ 30.90</span>
-</li>
-
-<li>
-<span>Additional Lime Juice</span>
-<span class="price">R$ 3.00</span>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
+<section class="introduction">
+  <h2>Where Flavor Meets the Perfect View!</h2>
+  <p>
+    Come and enjoy our delicious dishes.<br><br>
+    Authentic Bahian Moqueca.<br><br>
+    An unforgettable experience with a spectacular view!
+  </p>
+</section>
+
+<main class="menuContainer">
+  <h2 class="menuTitle">Our Menu</h2>
+  <p class="menuInstruction">
+    Select a category to go directly to that part of the menu.
+    Please use the item number when ordering.
+  </p>
+
+  <nav class="categoryNav" id="categoryNav" aria-label="Menu categories"></nav>
+  <div id="menu"></div>
 </main>
 
 <footer>
-
-<h2>Thank You for Visiting</h2>
-
-<p>
-
-We hope you enjoy your meal and have a wonderful experience at
-<strong>Van Gogh Bar & Restaurant</strong>.
-
-</p>
-
-<br>
-
-<p style="font-size:14px;opacity:.75;">
-
-Menu items and prices are subject to change without prior notice.
-
-</p>
-
+  <strong>Van Gogh Bar &amp; Restaurant</strong>
+  <p>Prices are listed in Brazilian reais (R$).</p>
+  <p>Salvador · Bahia · Brazil</p>
 </footer>
 
-</body>
+<script>
+const sections = [
+  {
+    id:"moquecas",
+    title:"Moquecas",
+    note:"To share · serves 2 people",
+    share:true,
+    items:[
+      ["Shrimp Moqueca","Rice, toasted cassava flour and pirão",114.90],
+      ["Fish Moqueca","Rice, toasted cassava flour and pirão",112.00],
+      ["Mixed Moqueca 01 — Shrimp and Fish","Rice, toasted cassava flour and pirão",143.90],
+      ["Mixed Moqueca 02 — Shrimp and Picked Crab","Rice, toasted cassava flour and pirão",155.90],
+      ["Seafood Stew","Shrimp, picked crab, sururu mussels and dried shrimp; served with rice, toasted cassava flour and pirão",166.90],
+      ["Vegan Plantain Moqueca","Rice, toasted cassava flour and pirão",95.00]
+    ]
+  },
+  {
+    id:"individual-plates",
+    title:"Individual Plates",
+    items:[
+      ["Chicken Plate","Rice, salad, tropeiro beans or bean broth, and French fries",45.90],
+      ["Simple Chicken Plate","Rice, salad, tropeiro beans or bean broth",42.90],
+      ["Chicken Parmigiana","Rice and mashed potatoes",55.90],
+      ["Breaded Chicken","Rice and French fries",46.90],
+      ["Shrimp Risotto","",74.90],
+      ["Fish Plate","Rice, salad, tropeiro beans or bean broth, and French fries",49.90],
+      ["Simple Fish Plate","Rice, salad, tropeiro beans or bean broth",47.90],
+      ["Individual Fish Moqueca","Rice, pirão and toasted cassava flour",62.90],
+      ["Individual Shrimp Moqueca","Rice, pirão and toasted cassava flour",65.90],
+      ["Individual Vegan Plantain Moqueca","Rice, pirão and toasted cassava flour",49.90],
+      ["Spaghetti Bolognese","",49.00],
+      ["Spaghetti with Shrimp Sauce","",58.90],
+      ["Complete Grilled Sirloin Plate","Rice, salad, tropeiro beans or bean broth, and French fries",49.90],
+      ["Simple Grilled Sirloin Plate","Rice, salad, tropeiro beans or bean broth",46.90],
+      ["Complete Pork Chop Plate","Rice, salad, tropeiro beans or bean broth, and French fries",36.90],
+      ["Simple Pork Chop Plate","Rice, salad, tropeiro beans or bean broth",33.90],
+      ["Complete Sun-dried Beef Plate","Rice, salad, tropeiro beans or bean broth, and French fries",53.90],
+      ["Simple Sun-dried Beef Plate","Rice, salad, tropeiro beans or bean broth",50.90],
+      ["Beef Parmigiana","Rice and mashed potatoes",61.90],
+      ["Beef Fillet with Madeira Sauce","Rice and mashed potatoes",56.90],
+      ["Beef Fillet Topped with Egg","Rice and French fries",58.90],
+      ["Breaded Beef Fillet","Rice and French fries",58.90]
+    ]
+  },
+  {
+    id:"shrimp-fish",
+    title:"Shrimp & Fish",
+    items:[
+      ["Greek-style Shrimp","Greek-style rice",130.90],
+      ["Shrimp Risotto","",142.90],
+      ["Shrimp Stroganoff","Rice and mashed potatoes",128.90],
+      ["Bahian Shrimp and Cassava Stew","Rice",148.90],
+      ["Fish with Shrimp Sauce","Rice and mashed potatoes",127.90],
+      ["Breaded Hake Fillet","Rice and French fries",103.90],
+      ["Grilled or Fried Fish","Rice and French fries",113.90],
+      ["Grilled Salmon","Rice and vegetable salad",130.90]
+    ]
+  },
+  {
+    id:"sharing-plates",
+    title:"Sharing Plates",
+    note:"Serves 2 people unless otherwise indicated",
+    items:[
+      ["Beef Parmigiana","Rice and mashed potatoes",118.90],
+      ["Beef Fillet with Onions","Rice and French fries",108.90],
+      ["Beef Fillet with Salad","Rice and salad",107.90],
+      ["Breaded Beef Fillet","Rice and French fries",110.90],
+      ["Beef Fillet Topped with Egg","Rice and French fries",111.90],
+      ["Beef Fillet with French Fries","Rice and French fries",108.90],
+      ["Beef Fillet with Madeira Sauce","Rice and mashed potatoes",113.90],
+      ["Beef Fillet with Mushroom Sauce","Rice and mashed potatoes",115.90],
+      ["Beef Stroganoff","Rice and mashed potatoes",115.90],
+      ["Grilled Sirloin","Rice, tropeiro beans and French fries",98.90],
+      ["Grilled Sirloin for 3 People","Rice, tropeiro beans and French fries",134.90],
+      ["Smoked Pork","Rice, tropeiro beans and French fries",104.00],
+      ["Pork Chop","Rice, tropeiro beans and French fries",74.90],
+      ["Sun-dried Beef","Rice, tropeiro beans and French fries",104.90],
+      ["Countryside Trio","Sun-dried beef, calabresa sausage and smoked pork; rice, vinaigrette and tropeiro beans",122.90],
+      ["Sun-dried Beef and Smoked Pork","Rice, vinaigrette and tropeiro beans",115.90],
+      ["Calabresa Sausage and Smoked Pork","Rice, vinaigrette and tropeiro beans",106.90],
+      ["Sun-dried Beef and Calabresa Sausage","Rice, vinaigrette and tropeiro beans",102.90],
+      ["Mistinho Mixed Grill","Sirloin, pork chop, chicken and Tuscan sausage; rice, tropeiro beans and French fries",125.90],
+      ["Mistão Mixed Grill","Sirloin, pork chop, chicken and Tuscan sausage; rice, tropeiro beans and French fries",210.90],
+      ["Chicken Parmigiana","Rice and mashed potatoes",99.90],
+      ["Grilled Chicken Fillet","Rice and salad",84.90],
+      ["Chicken Stroganoff","Rice and mashed potatoes",99.90],
+      ["Breaded Chicken Fillet","Rice and French fries",87.90]
+    ]
+  },
+  {
+    id:"appetizers",
+    title:"Appetizers",
+    items:[
+      ["Sun-dried Beef","Toasted cassava flour and vinaigrette",55.90],
+      ["Calabresa Sausage with Onions","Toasted cassava flour and vinaigrette",38.90],
+      ["Smoked Pork with Onions","Toasted cassava flour and vinaigrette",55.90],
+      ["Beef Fillet Bites","Toasted cassava flour and vinaigrette or French fries",68.90],
+      ["Chicken Strips","Tartar sauce",49.90],
+      ["Fish Strips","Tartar sauce",56.90],
+      ["Codfish Fritters — 8 Pieces","",39.90],
+      ["Shrimp Fritters — 8 Pieces","",39.90],
+      ["Garlic Shrimp","",53.90],
+      ["Sururu Mussel Stew","",37.90],
+      ["Shrimp Broth","",37.90],
+      ["Bean Broth","",24.90],
+      ["Brazilian Fried Chicken Pieces","Toasted cassava flour and vinaigrette",47.00],
+      ["Baked Crab Shell","Toasted cassava flour and vinaigrette",40.90],
+      ["Breaded Shrimp","Tartar sauce",59.00],
+      ["French Fries","",33.00],
+      ["Van Gogh French Fries","Bacon pieces and cheddar cheese",40.90],
+      ["Sun-dried Beef Escondidinho","Made with cassava",67.90],
+      ["Shrimp Escondidinho","Made with cassava",78.90],
+      ["Chicken Escondidinho","Made with cassava",59.90],
+      ["Smoked Pork Escondidinho","Made with cassava",62.90],
+      ["Calabresa Sausage Escondidinho","Made with cassava",56.90]
+    ]
+  },
+  {
+    id:"salads-sides",
+    title:"Salads & Sides",
+    items:[
+      ["Simple Salad","Lettuce, onion and tomato",32.00],
+      ["Mixed Salad","Lettuce, onion, tomato, hearts of palm, peas and olives",47.90],
+      ["Executive Salad","Lettuce, onion, tomato, hearts of palm, peas, cauliflower, egg and ham",52.90],
+      ["Tropeiro Beans or Bean Broth","",22.00],
+      ["Rice","",14.90],
+      ["Greek-style Rice","",24.90],
+      ["Toasted Cassava Flour","",12.90],
+      ["Mashed Potato or Cassava","",30.00],
+      ["Fried Cassava","",28.00],
+      ["Fried Egg","",4.00],
+      ["Brazilian Vinaigrette","",22.90]
+    ]
+  },
+  {
+    id:"non-alcoholic",
+    title:"Non-alcoholic Drinks",
+    items:[
+      ["Soft Drink — Can or KS Bottle","",8.90],
+      ["Schweppes Citrus","",9.50],
+      ["Tonic Water","",9.90],
+      ["Still Water","",5.00],
+      ["Sparkling Water","",6.00],
+      ["Iced Tea","",10.90],
+      ["H2O2 / Sprite Lemon Fresh","",9.90],
+      ["Monster Energy Drink","",15.00],
+      ["Red Bull Energy Drink","",17.90],
+      ["Pink Lemonade","",27.90],
+      ["Artisanal Soda","",26.90],
+      ["Juice Glass 01","Lime, mango or pineapple",14.00],
+      ["Juice Glass 02","Passion fruit, strawberry or orange",15.90],
+      ["Fresh Orange Juice — Glass","",17.90],
+      ["Moranja Juice","Layered orange and strawberry juice",21.90],
+      ["Juice Pitcher 01","Lime, mango or pineapple",27.90],
+      ["Juice Pitcher 02","Passion fruit, strawberry or orange",30.90],
+      ["Fresh Orange Juice — Pitcher","",33.90],
+      ["Extra Lime Juice","",3.00]
+    ]
+  },
+  {
+    id:"bar",
+    title:"Beer, Spirits & Wine",
+    items:[
+      ["Skol — 600 ml","",12.90],
+      ["Heineken — 600 ml","",19.90],
+      ["Eisenbahn — 600 ml","",13.90],
+      ["Spaten — 600 ml","",16.90],
+      ["Antarctica Original — 600 ml","",15.90],
+      ["Budweiser — 600 ml","",14.90],
+      ["Stella Artois Pure Gold — 600 ml","",19.90],
+      ["Amstel — 600 ml","",15.90],
+      ["Brahma Duplo Malte — 600 ml","",13.90],
+      ["Brahma Draft Beer — 600 ml","",13.90],
+      ["Stella Artois — 600 ml","",17.90],
+      ["Heineken Long-neck Bottle","",14.90],
+      ["Eisenbahn Long-neck Bottle","",11.90],
+      ["Stella Artois Long-neck Bottle","",12.90],
+      ["Heineken 0.0","",14.90],
+      ["Budweiser Zero","",13.90],
+      ["Malzbier Beer","",10.90],
+      ["Smirnoff Ice","",15.90],
+      ["Johnnie Walker Black Label — 12 Years","",21.90],
+      ["Johnnie Walker Red Label — 8 Years","",18.90],
+      ["Bell’s","",12.90],
+      ["Teacher’s","",12.90],
+      ["Old Eight","",12.90],
+      ["Fundador","",21.00],
+      ["Domecq","",10.00],
+      ["Campari","",13.90],
+      ["Rum","",13.90],
+      ["Vodka","",13.90],
+      ["Gin","",10.00],
+      ["Absolut Vodka","",21.00],
+      ["Ypióca Cachaça","",8.00],
+      ["Cachaça 51","",8.00],
+      ["Seleta Cachaça","",13.90],
+      ["Bacardi","",13.90],
+      ["Martini","",12.90],
+      ["Brazilian Wine — Bottle","",65.90],
+      ["Imported Wine — Bottle","",85.90],
+      ["Glass of Wine","",20.00]
+    ]
+  },
+  {
+    id:"cocktails",
+    title:"Cocktails",
+    items:[
+      ["Caipirinha","Ice, lime, sugar and cachaça",22.90],
+      ["Caipiríssima","Ice, lime, sugar and rum",24.90],
+      ["Caipiroska 01","Pineapple, mango, lime or passion fruit",25.90],
+      ["Caipiroska 02","Strawberry or kiwi",29.90],
+      ["Sakeroska","",29.90],
+      ["Cuba Libre","",28.90],
+      ["Gin and Tonic","",27.90],
+      ["Gin Mimosa","",33.90],
+      ["Cozumel","Beer, lime juice, ice and salt",21.90],
+      ["Frozen Strawberry Cocktail","Vodka, ice, lime juice, strawberries and sugar",31.90],
+      ["Frozen Caipirinha","Cachaça, ice, lime juice and sugar",28.90],
+      ["Van Gogh","Gin, lime juice, strawberry syrup, ice and sugar",35.90],
+      ["Eva’s Aperol","",39.90],
+      ["Blue Lagoon","Lime juice, blue curaçao, ice, vodka and sugar",39.90],
+      ["Strawberry Cocktail","Vodka, strawberries, condensed milk and ice",30.90],
+      ["Non-alcoholic Strawberry Cocktail","Strawberries, condensed milk and ice",25.90],
+      ["Fruit Cocktail","Vodka, assorted fruit, condensed milk and ice",30.90],
+      ["Eva’s Tropical","Gin, ice, energy drink, juice and ginger foam",43.00],
+      ["Piña Colada","",40.90]
+    ]
+  }
+];
 
+const categoryNav = document.getElementById("categoryNav");
+const menu = document.getElementById("menu");
+
+function formatPrice(value){
+  return "R$ " + Number(value).toFixed(2).replace(".", ",");
+}
+
+function renderMenu(){
+  categoryNav.innerHTML = "";
+  menu.innerHTML = "";
+
+  let itemNumber = 1;
+
+  sections.forEach(section => {
+    const categoryLink = document.createElement("a");
+    categoryLink.href = "#" + section.id;
+    categoryLink.textContent = section.title;
+    categoryNav.appendChild(categoryLink);
+
+    const sectionElement = document.createElement("section");
+    sectionElement.className = "menuSection";
+    sectionElement.id = section.id;
+
+    const header = document.createElement("div");
+    header.className = "sectionHeader";
+    header.innerHTML =
+      "<h2>" + section.title + "</h2>" +
+      (section.note ? "<span>" + section.note + "</span>" : "");
+
+    const grid = document.createElement("div");
+    grid.className = "itemsGrid";
+
+    section.items.forEach(item => {
+      const number = String(itemNumber).padStart(2,"0");
+      itemNumber++;
+
+      const card = document.createElement("article");
+      card.className = "menuItem";
+
+      card.innerHTML = `
+        <div class="itemMain">
+          <span class="itemNumber">${number}</span>
+
+          <div class="itemText">
+            ${section.share ? '<span class="shareBadge">To share</span>' : ""}
+            <h3>${item[0]}</h3>
+            ${item[1] ? `<p>${item[1]}</p>` : ""}
+          </div>
+        </div>
+
+        <div class="itemPrice">${formatPrice(item[2])}</div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    sectionElement.appendChild(header);
+    sectionElement.appendChild(grid);
+    menu.appendChild(sectionElement);
+  });
+}
+
+renderMenu();
+</script>
+
+</body>
 </html>
