@@ -15,9 +15,7 @@
   --text:#38251f;
   --muted:#74635c;
   --paper:#fffaf1;
-  --cream:#f5ead8;
   --line:#ead8c1;
-  --white:#fff;
   --shadow:0 14px 40px #4b28151a;
 }
 
@@ -25,7 +23,7 @@
 
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:85px;
+  scroll-padding-top:150px;
 }
 
 body{
@@ -38,7 +36,7 @@ body{
 .topbar{
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:30;
   background:#fffaf1f2;
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
@@ -63,6 +61,7 @@ body{
   height:40px;
   display:grid;
   place-items:center;
+  flex:none;
   border-radius:50%;
   background:var(--orange);
   color:#fff;
@@ -74,46 +73,10 @@ body{
   letter-spacing:.02em;
 }
 
-.hero{
-  background:
-    linear-gradient(90deg,#28150cbf,#28150c70),
-    linear-gradient(135deg,#542b21,#bd6036);
-  color:#fff;
-}
-
-.heroContent{
-  max-width:1200px;
-  min-height:390px;
-  margin:auto;
-  padding:65px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-.heroText{
-  max-width:850px;
-}
-
-.hero h1{
-  margin:0 0 25px;
-  font-size:clamp(42px,8vw,76px);
-  line-height:1.05;
-  letter-spacing:.01em;
-}
-
-.hero p{
-  max-width:760px;
-  margin:auto;
-  color:#fff8ef;
-  font-size:clamp(18px,3vw,26px);
-  line-height:1.55;
-}
-
 .languageBand{
   background:#fff;
-  padding:24px 16px;
+  padding:18px 16px;
+  border-bottom:1px solid var(--line);
   box-shadow:0 8px 20px #4b28150d;
 }
 
@@ -127,7 +90,7 @@ body{
 
 .languageLinks a{
   min-width:190px;
-  padding:17px 22px;
+  padding:16px 22px;
   border-radius:999px;
   background:#ce6a23;
   color:#fff;
@@ -146,67 +109,33 @@ body{
   background:var(--orange-dark);
 }
 
-.introduction{
-  max-width:1200px;
-  margin:0 auto;
-  padding:70px 24px 35px;
-}
-
-.introduction h2{
-  max-width:780px;
-  margin:0 0 30px;
-  color:var(--orange);
-  font:700 clamp(36px,6vw,60px)/1.1 Georgia,serif;
-}
-
-.introduction p{
-  max-width:850px;
-  margin:0;
-  color:var(--muted);
-  font-size:clamp(19px,3vw,28px);
-  line-height:1.8;
-}
-
 .menuContainer{
   max-width:1200px;
   margin:auto;
-  padding:25px 22px 90px;
-}
-
-.menuTitle{
-  margin:20px 0 14px;
-  color:var(--brown);
-  font:700 34px Georgia,serif;
-}
-
-.menuInstruction{
-  margin:0 0 20px;
-  color:var(--muted);
-  font-size:15px;
+  padding:14px 22px 80px;
 }
 
 .categoryNav{
   position:sticky;
   top:65px;
-  z-index:15;
+  z-index:20;
   display:flex;
   gap:9px;
   overflow-x:auto;
   padding:14px 0;
   background:var(--paper);
-  border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
   scrollbar-width:thin;
 }
 
 .categoryNav a{
   flex:none;
-  padding:11px 16px;
+  padding:12px 17px;
   border-radius:999px;
   background:#f2dfc7;
   color:var(--orange-dark);
   text-decoration:none;
-  font-size:13px;
+  font-size:14px;
   font-weight:800;
 }
 
@@ -216,7 +145,7 @@ body{
 }
 
 .menuSection{
-  padding-top:35px;
+  padding-top:30px;
 }
 
 .sectionHeader{
@@ -324,6 +253,10 @@ footer p{
 }
 
 @media(max-width:650px){
+  html{
+    scroll-padding-top:135px;
+  }
+
   .topinner{
     padding:10px 14px;
   }
@@ -337,13 +270,8 @@ footer p{
     height:35px;
   }
 
-  .heroContent{
-    min-height:350px;
-    padding:50px 20px;
-  }
-
   .languageBand{
-    padding:16px 9px;
+    padding:12px 8px;
   }
 
   .languageLinks{
@@ -357,16 +285,22 @@ footer p{
     font-size:14px;
   }
 
-  .introduction{
-    padding:50px 22px 25px;
+  .menuContainer{
+    padding:5px 13px 70px;
   }
 
   .categoryNav{
     top:56px;
+    padding:12px 0;
   }
 
-  .menuContainer{
-    padding:20px 13px 70px;
+  .categoryNav a{
+    padding:11px 14px;
+    font-size:13px;
+  }
+
+  .menuSection{
+    padding-top:25px;
   }
 
   .sectionHeader{
@@ -401,19 +335,7 @@ footer p{
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="heroContent">
-    <div class="heroText">
-      <h1>Van Gogh Bar &amp;<br>Restaurant</h1>
-      <p>
-        Traditional Bahian flavors, fresh seafood, handcrafted cocktails
-        and unforgettable moments by the sea.
-      </p>
-    </div>
-  </div>
-</section>
-
-<div class="languageBand">
+<div class="languageBand" id="top">
   <nav class="languageLinks" aria-label="Choose language">
     <a href="restaurant-vangog-eng.html" aria-current="page">🇬🇧 English</a>
     <a href="restaurant-vangog-pt.html">🇧🇷 Português</a>
@@ -421,22 +343,7 @@ footer p{
   </nav>
 </div>
 
-<section class="introduction">
-  <h2>Where Flavor Meets the Perfect View!</h2>
-  <p>
-    Come and enjoy our delicious dishes.<br><br>
-    Authentic Bahian Moqueca.<br><br>
-    An unforgettable experience with a spectacular view!
-  </p>
-</section>
-
 <main class="menuContainer">
-  <h2 class="menuTitle">Our Menu</h2>
-  <p class="menuInstruction">
-    Select a category to go directly to that part of the menu.
-    Please use the item number when ordering.
-  </p>
-
   <nav class="categoryNav" id="categoryNav" aria-label="Menu categories"></nav>
   <div id="menu"></div>
 </main>
@@ -451,7 +358,7 @@ footer p{
 const sections = [
   {
     id:"moquecas",
-    title:"Moquecas",
+    title:"🍲 Moquecas",
     note:"To share · serves 2 people",
     share:true,
     items:[
@@ -465,7 +372,7 @@ const sections = [
   },
   {
     id:"individual-plates",
-    title:"Individual Plates",
+    title:"🍽️ Individual Plates",
     items:[
       ["Chicken Plate","Rice, salad, tropeiro beans or bean broth, and French fries",45.90],
       ["Simple Chicken Plate","Rice, salad, tropeiro beans or bean broth",42.90],
@@ -493,7 +400,7 @@ const sections = [
   },
   {
     id:"shrimp-fish",
-    title:"Shrimp & Fish",
+    title:"🦐 Shrimp & Fish",
     items:[
       ["Greek-style Shrimp","Greek-style rice",130.90],
       ["Shrimp Risotto","",142.90],
@@ -507,7 +414,7 @@ const sections = [
   },
   {
     id:"sharing-plates",
-    title:"Sharing Plates",
+    title:"👥 Sharing Plates",
     note:"Serves 2 people unless otherwise indicated",
     items:[
       ["Beef Parmigiana","Rice and mashed potatoes",118.90],
@@ -538,7 +445,7 @@ const sections = [
   },
   {
     id:"appetizers",
-    title:"Appetizers",
+    title:"🍤 Appetizers",
     items:[
       ["Sun-dried Beef","Toasted cassava flour and vinaigrette",55.90],
       ["Calabresa Sausage with Onions","Toasted cassava flour and vinaigrette",38.90],
@@ -566,7 +473,7 @@ const sections = [
   },
   {
     id:"salads-sides",
-    title:"Salads & Sides",
+    title:"🥗 Salads & Sides",
     items:[
       ["Simple Salad","Lettuce, onion and tomato",32.00],
       ["Mixed Salad","Lettuce, onion, tomato, hearts of palm, peas and olives",47.90],
@@ -583,7 +490,7 @@ const sections = [
   },
   {
     id:"non-alcoholic",
-    title:"Non-alcoholic Drinks",
+    title:"🥤 Non-alcoholic Drinks",
     items:[
       ["Soft Drink — Can or KS Bottle","",8.90],
       ["Schweppes Citrus","",9.50],
@@ -608,7 +515,7 @@ const sections = [
   },
   {
     id:"bar",
-    title:"Beer, Spirits & Wine",
+    title:"🍺 Beer, Spirits & Wine",
     items:[
       ["Skol — 600 ml","",12.90],
       ["Heineken — 600 ml","",19.90],
@@ -652,7 +559,7 @@ const sections = [
   },
   {
     id:"cocktails",
-    title:"Cocktails",
+    title:"🍹 Cocktails",
     items:[
       ["Caipirinha","Ice, lime, sugar and cachaça",22.90],
       ["Caipiríssima","Ice, lime, sugar and rum",24.90],
