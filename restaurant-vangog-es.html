@@ -3,221 +3,651 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Restaurante Van Gogh — Menú</title>
+<meta name="theme-color" content="#a94e2e">
+<meta name="description" content="Menú del Van Gogh Bar & Restaurant en español.">
+<title>Van Gogh Bar & Restaurant — Menú</title>
+
 <style>
-:root{--rust:#b85732;--dark:#8e3b24;--ink:#38251f;--muted:#77645d;--paper:#fffaf1;--line:#ead8c1}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px system-ui,Arial,sans-serif}
-header{position:sticky;top:0;background:#fffaf1ef;border-bottom:1px solid var(--line);padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:2}
-.brand{font:bold 19px Georgia,serif;color:var(--ink);text-decoration:none}
-select,input{border:1px solid var(--line);border-radius:22px;background:white;padding:10px 14px;color:var(--ink)}
-input{width:min(240px,38vw)}
-.hero{margin:22px auto;max-width:1100px;padding:55px 6%;border-radius:24px;background:linear-gradient(120deg,#542b21,#b85732);color:white}
-.hero small{color:#ffe4b5;text-transform:uppercase;letter-spacing:.15em}
-h1{font:700 clamp(35px,6vw,60px)/1.05 Georgia,serif;margin:14px 0}
-.hero p{max-width:620px;line-height:1.6;color:#fff1df}
-main{max-width:1100px;margin:24px auto 70px;padding:0 5%}
-nav{display:flex;gap:8px;overflow:auto;padding:10px 0}
-nav a{white-space:nowrap;background:#f3e4cf;color:var(--dark);border-radius:20px;padding:9px 13px;text-decoration:none;font-weight:bold;font-size:13px}
-section{margin:30px 0}
-h2{font:700 27px Georgia,serif;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
-.item{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;justify-content:space-between;gap:14px}
-.item h3{font-size:15px;margin:0 0 5px}.item p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
-.price{color:var(--dark);font-weight:800;white-space:nowrap}
-footer{background:#3e2821;color:#f7e9d7;text-align:center;padding:28px 15px;font-size:13px}
-@media(max-width:600px){header{padding:10px 4%}.brand{font-size:15px}.hero{margin:12px;padding:34px 24px}main{padding:0 4%}}
+:root{
+  --orange:#c96120;
+  --orange-dark:#91370f;
+  --brown:#3e2821;
+  --text:#38251f;
+  --muted:#74635c;
+  --paper:#fffaf1;
+  --line:#ead8c1;
+  --shadow:0 14px 40px #4b28151a;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:150px;
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:#fffaf1f2;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+.topinner{
+  max-width:1200px;
+  margin:auto;
+  padding:12px 22px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+
+.brandmark{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  border-radius:50%;
+  background:var(--orange);
+  color:#fff;
+  font:700 22px Georgia,serif;
+}
+
+.brand strong{
+  font:700 18px Georgia,serif;
+  letter-spacing:.02em;
+}
+
+.languageBand{
+  background:#fff;
+  padding:18px 16px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 20px #4b28150d;
+}
+
+.languageLinks{
+  max-width:780px;
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  gap:16px;
+}
+
+.languageLinks a{
+  min-width:190px;
+  padding:16px 22px;
+  border-radius:999px;
+  background:#ce6a23;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.languageLinks a:hover{
+  background:var(--orange-dark);
+}
+
+.languageLinks a[aria-current="page"]{
+  background:var(--orange-dark);
+}
+
+.menuContainer{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 22px 80px;
+}
+
+.categoryNav{
+  position:sticky;
+  top:65px;
+  z-index:20;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:14px 0;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+}
+
+.categoryNav a{
+  flex:none;
+  padding:12px 17px;
+  border-radius:999px;
+  background:#f2dfc7;
+  color:var(--orange-dark);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:800;
+}
+
+.categoryNav a:hover{
+  background:var(--orange);
+  color:#fff;
+}
+
+.menuSection{
+  padding-top:30px;
+}
+
+.sectionHeader{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  padding-bottom:12px;
+  margin-bottom:15px;
+  border-bottom:2px solid var(--line);
+}
+
+.sectionHeader h2{
+  margin:0;
+  color:var(--orange-dark);
+  font:700 30px Georgia,serif;
+}
+
+.sectionHeader span{
+  color:var(--muted);
+  font-size:13px;
+  text-align:right;
+}
+
+.itemsGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+  gap:12px;
+}
+
+.menuItem{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  min-height:105px;
+  padding:17px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 3px 12px #4b281508;
+}
+
+.itemMain{
+  display:flex;
+  gap:11px;
+}
+
+.itemNumber{
+  min-width:35px;
+  color:var(--orange);
+  font-size:18px;
+  font-weight:900;
+}
+
+.itemText h3{
+  margin:0 0 6px;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.35;
+}
+
+.itemText p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.45;
+}
+
+.itemPrice{
+  flex:none;
+  color:var(--orange-dark);
+  font-size:15px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.shareBadge{
+  display:inline-block;
+  margin-bottom:7px;
+  padding:4px 7px;
+  border-radius:999px;
+  background:#f8ead6;
+  color:#76582e;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+footer{
+  padding:32px 20px;
+  background:var(--brown);
+  color:#f7e9d7;
+  text-align:center;
+}
+
+footer strong{
+  font:700 20px Georgia,serif;
+}
+
+footer p{
+  margin:8px 0 0;
+  color:#d5bca7;
+  font-size:13px;
+}
+
+@media(max-width:650px){
+  html{
+    scroll-padding-top:135px;
+  }
+
+  .topinner{
+    padding:10px 14px;
+  }
+
+  .brand strong{
+    font-size:15px;
+  }
+
+  .brandmark{
+    width:35px;
+    height:35px;
+  }
+
+  .languageBand{
+    padding:12px 8px;
+  }
+
+  .languageLinks{
+    gap:7px;
+  }
+
+  .languageLinks a{
+    min-width:0;
+    flex:1;
+    padding:13px 5px;
+    font-size:14px;
+  }
+
+  .menuContainer{
+    padding:5px 13px 70px;
+  }
+
+  .categoryNav{
+    top:56px;
+    padding:12px 0;
+  }
+
+  .categoryNav a{
+    padding:11px 14px;
+    font-size:13px;
+  }
+
+  .menuSection{
+    padding-top:25px;
+  }
+
+  .sectionHeader{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .sectionHeader h2{
+    font-size:25px;
+  }
+
+  .sectionHeader span{
+    text-align:left;
+  }
+
+  .menuItem{
+    min-height:0;
+    padding:15px 13px;
+  }
+}
 </style>
 </head>
+
 <body>
-<header>
-<a class="brand" href="index.html">RESTAURANTE VAN GOGH</a>
-<input id="buscar" type="search" placeholder="Buscar en el menú…">
-<select aria-label="Idioma" onchange="location.href=this.value">
-<option value="index.html" selected>Español</option>
-<option value="pt.html">Português</option>
-<option value="en.html">English</option>
-</select>
+
+<header class="topbar">
+  <div class="topinner">
+    <a class="brand" href="#top">
+      <span class="brandmark">V</span>
+      <strong>VAN GOGH BAR &amp; RESTAURANT</strong>
+    </a>
+  </div>
 </header>
 
-<div class="hero">
-<small>Sabores de Bahía · Vista al mar</small>
-<h1>Donde el sabor se encuentra con la vista perfecta</h1>
-<p>Disfrute platos deliciosos y la auténtica moqueca bahiana. Una experiencia inolvidable con una vista espectacular.</p>
+<div class="languageBand" id="top">
+  <nav class="languageLinks" aria-label="Elegir idioma">
+    <a href="restaurant-vangog-eng.html">🇬🇧 English</a>
+    <a href="restaurant-vangog-pt.html">🇧🇷 Português</a>
+    <a href="restaurant-vangog-es.html" aria-current="page">🇪🇸 Español</a>
+  </nav>
 </div>
 
-<main>
-<nav id="categorias"></nav>
-<div id="menu"></div>
+<main class="menuContainer">
+  <nav class="categoryNav" id="categoryNav" aria-label="Categorías del menú"></nav>
+  <div id="menu"></div>
 </main>
-<footer>Restaurante Van Gogh · Salvador · Bahía · Brasil<br>Precios en reales brasileños (R$). Consulte disponibilidad e ingredientes con el equipo.</footer>
+
+<footer>
+  <strong>Van Gogh Bar &amp; Restaurant</strong>
+  <p>Precios indicados en reales brasileños (R$).</p>
+  <p>Salvador · Bahía · Brasil</p>
+</footer>
 
 <script>
-const categorias=[
-["Moquecas",[
-["Moqueca de camarón","Arroz, farofa y pirão",114.90],
-["Moqueca de pescado","Arroz, farofa y pirão",112],
-["Moqueca mixta 01 — camarón y pescado","Arroz, farofa y pirão",143.90],
-["Moqueca mixta 02 — camarón y cangrejo desmenuzado","Arroz, farofa y pirão",155.90],
-["Mariscada — camarón, cangrejo, sururu y camarón seco","Arroz, farofa y pirão",166.90],
-["Moqueca vegana de plátano","Arroz, farofa y pirão",95]
-]],
-["Platos individuales",[
-["Pollo completo","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",45.90],
-["Pollo sencillo","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",42.90],
-["Pollo a la parmesana","Arroz y puré de patatas",55.90],
-["Pollo empanado","Arroz y papas fritas",46.90],
-["Risotto de camarón","",74.90],
-["Pescado completo","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",49.90],
-["Pescado sencillo","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",47.90],
-["Moqueca de pescado","Arroz, pirão y farofa",62.90],
-["Moqueca de camarón","Arroz, pirão y farofa",65.90],
-["Moqueca vegana de plátano","Arroz, pirão y farofa",49.90],
-["Espagueti a la boloñesa","",49],
-["Espagueti con salsa de camarón","",58.90],
-["Bife de contra completo","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",49.90],
-["Bife de contra sencillo","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",46.90],
-["Chuleta de cerdo completa","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",36.90],
-["Chuleta de cerdo sencilla","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",33.90],
-["Carne do sol completa","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",53.90],
-["Carne do sol sencilla","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",50.90],
-["Filete a la parmesana","Arroz y puré de patatas",61.90],
-["Filete con salsa Madeira","Arroz y puré de patatas",56.90],
-["Filete a caballo","Arroz y papas fritas",58.90],
-["Filete empanado","Arroz y papas fritas",58.90]
-]],
-["Camarón y pescado",[
-["Camarón a la griega","Arroz a la griega",130.90],
-["Risotto de camarón","",142.90],
-["Stroganoff de camarón","Arroz y puré de patatas",128.90],
-["Bobó de camarón","Arroz",148.90],
-["Pescado con salsa de camarón","Arroz y puré de patatas",127.90],
-["Filete de merluza a la doré","Arroz y papas fritas",103.90],
-["Pescado a la plancha o frito","Arroz y papas fritas",113.90],
-["Salmón a la plancha","Arroz y ensalada de verduras",130.90]
-]],
-["Platos para compartir · sirven a 2 personas",[
-["Filete a la parmesana","Arroz y puré de patatas",118.90],
-["Filete encebollado","Arroz y papas fritas",108.90],
-["Filete con ensalada","Arroz y ensalada",107.90],
-["Filete empanado","Arroz y papas fritas",110.90],
-["Filete a caballo","Arroz y papas fritas",111.90],
-["Filete con papas fritas","Arroz y papas fritas",108.90],
-["Filete con salsa Madeira","Arroz y puré de patatas",113.90],
-["Filete con salsa de champiñones","Arroz y puré de patatas",115.90],
-["Stroganoff de filete","Arroz y puré de patatas",115.90],
-["Bife de contra","Arroz, frijoles tropeiros y papas fritas",98.90],
-["Bife de contra para 3 personas","Arroz, frijoles tropeiros y papas fritas",134.90],
-["Carne de fumeiro","Arroz, frijoles tropeiros y papas fritas",104],
-["Chuleta de cerdo","Arroz, frijoles tropeiros y papas fritas",74.90],
-["Carne do sol","Arroz, frijoles tropeiros y papas fritas",104.90],
-["Trío da Roça","Carne do sol, longaniza calabresa y carne ahumada; arroz, vinagreta y frijoles tropeiros",122.90],
-["Carne do sol y carne ahumada","Arroz, vinagreta y frijoles tropeiros",115.90],
-["Longaniza calabresa y carne ahumada","Arroz, vinagreta y frijoles tropeiros",106.90],
-["Carne do sol y longaniza calabresa","Arroz, vinagreta y frijoles tropeiros",102.90],
-["Mistinho mixto","Bife de contra, chuleta de cerdo, pollo y salchicha toscana; arroz, frijoles tropeiros y papas fritas",125.90],
-["Mistão mixto","Bife de contra, chuleta de cerdo, pollo y salchicha toscana; arroz, frijoles tropeiros y papas fritas",210.90],
-["Filete de pollo a la parmesana","Arroz y puré de patatas",99.90],
-["Filete de pollo a la plancha","Arroz y ensalada",84.90],
-["Stroganoff de pollo","Arroz y puré de patatas",99.90],
-["Filete de pollo empanado","Arroz y papas fritas",87.90]
-]],
-["Aperitivos",[
-["Carne do sol","Farofa y vinagreta",55.90],
-["Longaniza calabresa encebollada","Farofa y vinagreta",38.90],
-["Carne ahumada encebollada","Farofa y vinagreta",55.90],
-["Filete para picar","Farofa y vinagreta o papas fritas",68.90],
-["Tiras de pollo","Salsa tártara",49.90],
-["Tiras de pescado","Salsa tártara",56.90],
-["Buñuelos de bacalao (8 unidades)","",39.90],
-["Buñuelos de camarón (8 unidades)","",39.90],
-["Camarón al ajillo","",53.90],
-["Caldo de sururu","",37.90],
-["Caldo de camarón","",37.90],
-["Caldo de frijoles","",24.90],
-["Pollo frito en trozos","Farofa y vinagreta",47],
-["Cangrejo gratinado en su concha","Farofa y vinagreta",40.90],
-["Camarón empanado","Salsa tártara",59],
-["Papas fritas","",33],
-["Papas fritas Van Gogh","Trocitos de tocino y queso cheddar",40.90],
-["Escondidinho de carne do sol","Preparado con yuca",67.90],
-["Escondidinho de camarón","Preparado con yuca",78.90],
-["Escondidinho de pollo","Preparado con yuca",59.90],
-["Escondidinho de carne ahumada","Preparado con yuca",62.90],
-["Escondidinho de longaniza calabresa","Preparado con yuca",56.90]
-]],
-["Ensaladas y guarniciones",[
-["Ensalada sencilla","Lechuga, cebolla y tomate",32],
-["Ensalada mixta","Lechuga, cebolla, tomate, palmito, guisantes y aceitunas",47.90],
-["Ensalada ejecutiva","Lechuga, cebolla, tomate, palmito, guisantes, coliflor, huevo y jamón",52.90],
-["Frijoles tropeiros o caldo de frijoles","",22],
-["Arroz","",14.90],["Arroz a la griega","",24.90],["Farofa","",12.90],
-["Puré de patata o yuca","",30],["Yuca frita","",28],["Huevo frito","",4],["Vinagreta brasileña","",22.90]
-]],
-["Bebidas sin alcohol",[
-["Refresco (lata / botella KS)","",8.90],["Schweppes Citrus","",9.50],
-["Agua tónica","",9.90],["Agua mineral","",5],["Agua con gas","",6],
-["Té helado","",10.90],["H2O2 / Sprite Lemon Fresh","",9.90],
-["Bebida energética Monster","",15],["Bebida energética Red Bull","",17.90],
-["Limonada rosa","",27.90],["Soda artesanal","",26.90],
-["Jugo (vaso): limón, mango o piña","",14],
-["Jugo (vaso): maracuyá, fresa o naranja","",15.90],
-["Jugo de naranja natural (vaso)","",17.90],
-["Jugo Moranja: naranja y fresa","Jugo de naranja y fresa en dos capas",21.90],
-["Jarra de jugo: limón, mango o piña","",27.90],
-["Jarra de jugo: maracuyá, fresa o naranja","",30.90],
-["Jarra de jugo de naranja natural","",33.90],["Zumo de limón","",3]
-]],
-["Cervezas, destilados y vinos",[
-["Skol (600 ml)","",12.90],["Heineken (600 ml)","",19.90],["Eisenbahn (600 ml)","",13.90],
-["Spaten (600 ml)","",16.90],["Antarctica Original (600 ml)","",15.90],["Budweiser (600 ml)","",14.90],
-["Stella Artois Pure Gold (600 ml)","",19.90],["Amstel (600 ml)","",15.90],
-["Brahma Duplo Malte (600 ml)","",13.90],["Brahma Chopp (600 ml)","",13.90],
-["Stella Artois (600 ml)","",17.90],["Heineken long neck","",14.90],
-["Eisenbahn long neck","",11.90],["Stella Artois long neck","",12.90],
-["Heineken sin alcohol","",14.90],["Budweiser sin alcohol","",13.90],
-["Cerveza Malzebier","",10.90],["Smirnoff Ice","",15.90],
-["Johnny Walker Black Label (12 años)","",21.90],["Johnny Walker Red Label (8 años)","",18.90],
-["Bell’s","",12.90],["Teacher’s","",12.90],["Old Eight","",12.90],["Fundador","",21],
-["Domecq","",10],["Campari","",13.90],["Ron","",13.90],["Vodka","",13.90],
-["Ginebra","",10],["Vodka Absolut","",21],["Ypióca","",8],["Cachaça 51","",8],
-["Seleta","",13.90],["Bacardi","",13.90],["Martini","",12.90],
-["Vino nacional (botella)","",65.90],["Vino importado (botella)","",85.90],["Copa de vino","",20]
-]],
-["Cócteles",[
-["Caipirinha","Hielo, limón, azúcar y cachaça",22.90],
-["Caipiríssima","Hielo, limón, azúcar y ron",24.90],
-["Caipiroska 01: piña, mango, limón o maracuyá","",25.90],
-["Caipiroska 02: fresa o kiwi","",29.90],["Sakeroska","",29.90],
-["Cuba Libre","",28.90],["Gin tonic","",27.90],["Mimosa Gin","",33.90],
-["Cozumel","Cerveza, zumo de limón, hielo y sal",21.90],
-["Frozen de fresa","Vodka, hielo, zumo de limón, fresa y azúcar",31.90],
-["Frozen de caipirinha","Cachaça, hielo, zumo de limón y azúcar",28.90],
-["Van Gogh","Ginebra, zumo de limón, sirope de fresa, hielo y azúcar",35.90],
-["Aperol de Eva","",39.90],
-["Laguna Azul","Zumo de limón, curaçao azul, hielo, vodka y azúcar",39.90],
-["Cóctel de fresa","Vodka, fresa, leche condensada y hielo",30.90],
-["Cóctel de fresa sin alcohol","Fresa, leche condensada y hielo",25.90],
-["Cóctel de frutas","Vodka, frutas variadas, leche condensada y hielo",30.90],
-["Tropical de Eva","Ginebra, hielo, bebida energética, jugo y espuma de jengibre",43],
-["Piña colada","",40.90]
-]]
+const sections = [
+  {
+    id:"moquecas",
+    title:"🍲 Moquecas",
+    note:"Para compartir · sirve a 2 personas",
+    share:true,
+    items:[
+      ["Moqueca de camarón","Arroz, farofa y pirão",114.90],
+      ["Moqueca de pescado","Arroz, farofa y pirão",112.00],
+      ["Moqueca mixta 01 — Camarón y pescado","Arroz, farofa y pirão",143.90],
+      ["Moqueca mixta 02 — Camarón y cangrejo desmenuzado","Arroz, farofa y pirão",155.90],
+      ["Mariscada","Camarón, cangrejo desmenuzado, sururu y camarón seco; acompañada de arroz, farofa y pirão",166.90],
+      ["Moqueca vegana de plátano","Arroz, farofa y pirão",95.00]
+    ]
+  },
+  {
+    id:"platos-individuales",
+    title:"🍽️ Platos individuales",
+    items:[
+      ["Plato completo de pollo","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",45.90],
+      ["Plato sencillo de pollo","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",42.90],
+      ["Pollo a la parmesana","Arroz y puré de patatas",55.90],
+      ["Pollo empanado","Arroz y papas fritas",46.90],
+      ["Risotto de camarón","",74.90],
+      ["Plato completo de pescado","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",49.90],
+      ["Plato sencillo de pescado","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",47.90],
+      ["Moqueca individual de pescado","Arroz, pirão y farofa",62.90],
+      ["Moqueca individual de camarón","Arroz, pirão y farofa",65.90],
+      ["Moqueca individual vegana de plátano","Arroz, pirão y farofa",49.90],
+      ["Espagueti a la boloñesa","",49.00],
+      ["Espagueti con salsa de camarón","",58.90],
+      ["Bife de contra completo","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",49.90],
+      ["Bife de contra sencillo","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",46.90],
+      ["Chuleta de cerdo completa","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",36.90],
+      ["Chuleta de cerdo sencilla","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",33.90],
+      ["Carne do sol completa","Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas",53.90],
+      ["Carne do sol sencilla","Arroz, ensalada y frijoles tropeiros o caldo de frijoles",50.90],
+      ["Filete a la parmesana","Arroz y puré de patatas",61.90],
+      ["Filete con salsa Madeira","Arroz y puré de patatas",56.90],
+      ["Filete a caballo","Arroz y papas fritas",58.90],
+      ["Filete empanado","Arroz y papas fritas",58.90]
+    ]
+  },
+  {
+    id:"camaron-pescado",
+    title:"🦐 Camarones y pescados",
+    items:[
+      ["Camarón a la griega","Arroz a la griega",130.90],
+      ["Risotto de camarón","",142.90],
+      ["Stroganoff de camarón","Arroz y puré de patatas",128.90],
+      ["Bobó de camarón","Arroz",148.90],
+      ["Pescado con salsa de camarón","Arroz y puré de patatas",127.90],
+      ["Filete de merluza a la doré","Arroz y papas fritas",103.90],
+      ["Pescado a la plancha o frito","Arroz y papas fritas",113.90],
+      ["Salmón a la plancha","Arroz y ensalada de verduras",130.90]
+    ]
+  },
+  {
+    id:"para-compartir",
+    title:"👥 Platos para compartir",
+    note:"Sirven a 2 personas, salvo indicación contraria",
+    items:[
+      ["Filete a la parmesana","Arroz y puré de patatas",118.90],
+      ["Filete encebollado","Arroz y papas fritas",108.90],
+      ["Filete con ensalada","Arroz y ensalada",107.90],
+      ["Filete empanado","Arroz y papas fritas",110.90],
+      ["Filete a caballo","Arroz y papas fritas",111.90],
+      ["Filete con papas fritas","Arroz y papas fritas",108.90],
+      ["Filete con salsa Madeira","Arroz y puré de patatas",113.90],
+      ["Filete con salsa de champiñones","Arroz y puré de patatas",115.90],
+      ["Stroganoff de filete","Arroz y puré de patatas",115.90],
+      ["Bife de contra","Arroz, frijoles tropeiros y papas fritas",98.90],
+      ["Bife de contra para 3 personas","Arroz, frijoles tropeiros y papas fritas",134.90],
+      ["Carne de fumeiro","Arroz, frijoles tropeiros y papas fritas",104.00],
+      ["Chuleta de cerdo","Arroz, frijoles tropeiros y papas fritas",74.90],
+      ["Carne do sol","Arroz, frijoles tropeiros y papas fritas",104.90],
+      ["Trío da Roça","Carne do sol, longaniza calabresa y carne ahumada; arroz, vinagreta y frijoles tropeiros",122.90],
+      ["Carne do sol y carne ahumada","Arroz, vinagreta y frijoles tropeiros",115.90],
+      ["Longaniza calabresa y carne ahumada","Arroz, vinagreta y frijoles tropeiros",106.90],
+      ["Carne do sol y longaniza calabresa","Arroz, vinagreta y frijoles tropeiros",102.90],
+      ["Mistinho","Bife de contra, chuleta de cerdo, pollo y salchicha toscana; arroz, frijoles tropeiros y papas fritas",125.90],
+      ["Mistão","Bife de contra, chuleta de cerdo, pollo y salchicha toscana; arroz, frijoles tropeiros y papas fritas",210.90],
+      ["Filete de pollo a la parmesana","Arroz y puré de patatas",99.90],
+      ["Filete de pollo a la plancha","Arroz y ensalada",84.90],
+      ["Stroganoff de pollo","Arroz y puré de patatas",99.90],
+      ["Filete de pollo empanado","Arroz y papas fritas",87.90]
+    ]
+  },
+  {
+    id:"aperitivos",
+    title:"🍤 Aperitivos",
+    items:[
+      ["Carne do sol","Farofa y vinagreta",55.90],
+      ["Longaniza calabresa encebollada","Farofa y vinagreta",38.90],
+      ["Carne ahumada encebollada","Farofa y vinagreta",55.90],
+      ["Filete para picar","Farofa y vinagreta o papas fritas",68.90],
+      ["Tiras de pollo","Salsa tártara",49.90],
+      ["Tiras de pescado","Salsa tártara",56.90],
+      ["Buñuelos de bacalao — 8 unidades","",39.90],
+      ["Buñuelos de camarón — 8 unidades","",39.90],
+      ["Camarón al ajillo","",53.90],
+      ["Caldo de sururu","",37.90],
+      ["Caldo de camarón","",37.90],
+      ["Caldo de frijoles","",24.90],
+      ["Pollo frito en trozos","Farofa y vinagreta",47.00],
+      ["Cangrejo gratinado en su concha","Farofa y vinagreta",40.90],
+      ["Camarón empanado","Salsa tártara",59.00],
+      ["Papas fritas","",33.00],
+      ["Papas fritas Van Gogh","Trocitos de tocino y queso cheddar",40.90],
+      ["Escondidinho de carne do sol","Preparado con yuca",67.90],
+      ["Escondidinho de camarón","Preparado con yuca",78.90],
+      ["Escondidinho de pollo","Preparado con yuca",59.90],
+      ["Escondidinho de carne ahumada","Preparado con yuca",62.90],
+      ["Escondidinho de longaniza calabresa","Preparado con yuca",56.90]
+    ]
+  },
+  {
+    id:"ensaladas-acompanamientos",
+    title:"🥗 Ensaladas y acompañamientos",
+    items:[
+      ["Ensalada sencilla","Lechuga, cebolla y tomate",32.00],
+      ["Ensalada mixta","Lechuga, cebolla, tomate, palmito, guisantes y aceitunas",47.90],
+      ["Ensalada ejecutiva","Lechuga, cebolla, tomate, palmito, guisantes, coliflor, huevo y jamón",52.90],
+      ["Frijoles tropeiros o caldo de frijoles","",22.00],
+      ["Arroz","",14.90],
+      ["Arroz a la griega","",24.90],
+      ["Farofa","Harina de yuca tostada",12.90],
+      ["Puré de patata o yuca","",30.00],
+      ["Yuca frita","",28.00],
+      ["Huevo frito","",4.00],
+      ["Vinagreta brasileña","",22.90]
+    ]
+  },
+  {
+    id:"bebidas-sin-alcohol",
+    title:"🥤 Bebidas sin alcohol",
+    items:[
+      ["Refresco — Lata o botella KS","",8.90],
+      ["Schweppes Citrus","",9.50],
+      ["Agua tónica","",9.90],
+      ["Agua mineral","",5.00],
+      ["Agua mineral con gas","",6.00],
+      ["Té helado","",10.90],
+      ["H2O2 / Sprite Lemon Fresh","",9.90],
+      ["Bebida energética Monster","",15.00],
+      ["Bebida energética Red Bull","",17.90],
+      ["Limonada rosa","",27.90],
+      ["Soda artesanal","",26.90],
+      ["Jugo en vaso 01","Limón, mango o piña",14.00],
+      ["Jugo en vaso 02","Maracuyá, fresa o naranja",15.90],
+      ["Jugo de naranja natural — Vaso","",17.90],
+      ["Jugo Moranja","Jugo de naranja y fresa en dos capas",21.90],
+      ["Jarra de jugo 01","Limón, mango o piña",27.90],
+      ["Jarra de jugo 02","Maracuyá, fresa o naranja",30.90],
+      ["Jarra de jugo de naranja natural","",33.90],
+      ["Zumo de limón adicional","",3.00]
+    ]
+  },
+  {
+    id:"bar",
+    title:"🍺 Cervezas, destilados y vinos",
+    items:[
+      ["Skol — 600 ml","",12.90],
+      ["Heineken — 600 ml","",19.90],
+      ["Eisenbahn — 600 ml","",13.90],
+      ["Spaten — 600 ml","",16.90],
+      ["Antarctica Original — 600 ml","",15.90],
+      ["Budweiser — 600 ml","",14.90],
+      ["Stella Artois Pure Gold — 600 ml","",19.90],
+      ["Amstel — 600 ml","",15.90],
+      ["Brahma Duplo Malte — 600 ml","",13.90],
+      ["Brahma Chopp — 600 ml","",13.90],
+      ["Stella Artois — 600 ml","",17.90],
+      ["Heineken Long Neck","",14.90],
+      ["Eisenbahn Long Neck","",11.90],
+      ["Stella Artois Long Neck","",12.90],
+      ["Heineken sin alcohol","",14.90],
+      ["Budweiser sin alcohol","",13.90],
+      ["Cerveza Malzbier","",10.90],
+      ["Smirnoff Ice","",15.90],
+      ["Johnnie Walker Black Label — 12 años","",21.90],
+      ["Johnnie Walker Red Label — 8 años","",18.90],
+      ["Bell’s","",12.90],
+      ["Teacher’s","",12.90],
+      ["Old Eight","",12.90],
+      ["Fundador","",21.00],
+      ["Domecq","",10.00],
+      ["Campari","",13.90],
+      ["Ron","",13.90],
+      ["Vodka","",13.90],
+      ["Ginebra","",10.00],
+      ["Vodka Absolut","",21.00],
+      ["Cachaça Ypióca","",8.00],
+      ["Cachaça 51","",8.00],
+      ["Cachaça Seleta","",13.90],
+      ["Bacardi","",13.90],
+      ["Martini","",12.90],
+      ["Vino nacional — Botella","",65.90],
+      ["Vino importado — Botella","",85.90],
+      ["Copa de vino","",20.00]
+    ]
+  },
+  {
+    id:"cocteles",
+    title:"🍹 Cócteles",
+    items:[
+      ["Caipirinha","Hielo, limón, azúcar y cachaça",22.90],
+      ["Caipiríssima","Hielo, limón, azúcar y ron",24.90],
+      ["Caipiroska 01","Piña, mango, limón o maracuyá",25.90],
+      ["Caipiroska 02","Fresa o kiwi",29.90],
+      ["Sakeroska","",29.90],
+      ["Cuba Libre","",28.90],
+      ["Gin tonic","",27.90],
+      ["Mimosa Gin","",33.90],
+      ["Cozumel","Cerveza, zumo de limón, hielo y sal",21.90],
+      ["Frozen de fresa","Vodka, hielo, zumo de limón, fresas y azúcar",31.90],
+      ["Frozen de caipirinha","Cachaça, hielo, zumo de limón y azúcar",28.90],
+      ["Van Gogh","Ginebra, zumo de limón, sirope de fresa, hielo y azúcar",35.90],
+      ["Aperol da Eva","",39.90],
+      ["Laguna Azul","Zumo de limón, curaçao azul, hielo, vodka y azúcar",39.90],
+      ["Cóctel de fresa","Vodka, fresas, leche condensada y hielo",30.90],
+      ["Cóctel de fresa sin alcohol","Fresas, leche condensada y hielo",25.90],
+      ["Cóctel de frutas","Vodka, frutas variadas, leche condensada y hielo",30.90],
+      ["Tropical da Eva","Ginebra, hielo, bebida energética, jugo y espuma de jengibre",43.00],
+      ["Piña Colada","",40.90]
+    ]
+  }
 ];
 
-function precio(n){return "R$ "+Number(n).toFixed(2).replace(".",",")}
-function dibujar(filtro=""){
- const menu=document.querySelector("#menu"),nav=document.querySelector("#categorias");
- menu.innerHTML="";nav.innerHTML="";
- categorias.forEach(([titulo,items],idx)=>{
-   const filtrados=items.filter(x=>x.join(" ").toLowerCase().includes(filtro.toLowerCase()));
-   if(!filtrados.length)return;
-   const id="cat"+idx;
-   nav.insertAdjacentHTML("beforeend",`<a href="#${id}">${titulo}</a>`);
-   menu.insertAdjacentHTML("beforeend",`<section id="${id}"><h2>${titulo}</h2><div class="grid">${filtrados.map(x=>`<article class="item"><div><h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:""}</div><div class="price">${precio(x[2])}</div></article>`).join("")}</div></section>`);
- });
+const categoryNav = document.getElementById("categoryNav");
+const menu = document.getElementById("menu");
+
+function formatPrice(value){
+  return "R$ " + Number(value).toFixed(2).replace(".", ",");
 }
-document.querySelector("#buscar").addEventListener("input",e=>dibujar(e.target.value));
-dibujar();
+
+function renderMenu(){
+  categoryNav.innerHTML = "";
+  menu.innerHTML = "";
+
+  let itemNumber = 1;
+
+  sections.forEach(section => {
+    const categoryLink = document.createElement("a");
+    categoryLink.href = "#" + section.id;
+    categoryLink.textContent = section.title;
+    categoryNav.appendChild(categoryLink);
+
+    const sectionElement = document.createElement("section");
+    sectionElement.className = "menuSection";
+    sectionElement.id = section.id;
+
+    const header = document.createElement("div");
+    header.className = "sectionHeader";
+    header.innerHTML =
+      "<h2>" + section.title + "</h2>" +
+      (section.note ? "<span>" + section.note + "</span>" : "");
+
+    const grid = document.createElement("div");
+    grid.className = "itemsGrid";
+
+    section.items.forEach(item => {
+      const number = String(itemNumber).padStart(2,"0");
+      itemNumber++;
+
+      const card = document.createElement("article");
+      card.className = "menuItem";
+
+      card.innerHTML = `
+        <div class="itemMain">
+          <span class="itemNumber">${number}</span>
+
+          <div class="itemText">
+            ${section.share ? '<span class="shareBadge">Para compartir</span>' : ""}
+            <h3>${item[0]}</h3>
+            ${item[1] ? `<p>${item[1]}</p>` : ""}
+          </div>
+        </div>
+
+        <div class="itemPrice">${formatPrice(item[2])}</div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    sectionElement.appendChild(header);
+    sectionElement.appendChild(grid);
+    menu.appendChild(sectionElement);
+  });
+}
+
+renderMenu();
 </script>
+
 </body>
 </html>
