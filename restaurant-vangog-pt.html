@@ -1,955 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Van Gogh Bar & Restaurante | Cardápio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a94e2e">
+<meta name="description" content="Cardápio digital do Restaurante Van Gogh, em português, inglês e espanhol.">
+<title>Restaurante Van Gogh — Cardápio</title>
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-scroll-behavior:smooth;
-}
-
-body{
-background:#f4efe8;
-color:#222;
-}
-
-img{
-max-width:100%;
-display:block;
-}
-
-a{
-text-decoration:none;
-}
-
-header{
-height:340px;
-
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1500&q=80');
-
-background-size:cover;
-background-position:center;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-text-align:center;
-padding:20px;
-}
-
-header h1{
-color:white;
-font-size:54px;
-font-weight:700;
-letter-spacing:2px;
-}
-
-header p{
-color:white;
-margin-top:18px;
-font-size:18px;
-max-width:700px;
-line-height:1.8;
-}
-
-.language{
-background:#ffffff;
-
-display:flex;
-justify-content:center;
-gap:15px;
-
-padding:18px;
-flex-wrap:wrap;
-
-box-shadow:0 3px 10px rgba(0,0,0,.08);
-
-position:sticky;
-top:0;
-z-index:100;
-}
-
-.language a{
-background:#c96b29;
-color:white;
-
-padding:10px 22px;
-border-radius:40px;
-
-font-weight:600;
-transition:.3s;
-}
-
-.language a:hover{
-background:#a64f16;
-transform:translateY(-2px);
-}
-
-.language a.active{
-background:#7f3511;
-}
-
-.container{
-width:92%;
-max-width:1200px;
-margin:auto;
-padding:70px 0;
-}
-
-.section-title{
-font-size:38px;
-color:#b45b21;
-margin-bottom:18px;
-}
-
-.section-description{
-font-size:17px;
-line-height:1.9;
-margin-bottom:45px;
-color:#555;
-}
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
-}
-
-.card{
-background:white;
-border-radius:18px;
-padding:25px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-6px);
-}
-
-.card h3{
-color:#b45b21;
-margin-bottom:18px;
-font-size:24px;
-}
-
-.card ul{
-list-style:none;
-}
-
-.card li{
-padding:10px 0;
-border-bottom:1px solid #ececec;
-font-size:15px;
-
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:15px;
-}
-
-.card li:last-child{
-border:none;
-}
-
-.price{
-font-weight:700;
-color:#b45b21;
-white-space:nowrap;
-}
-
-.note{
-border:none !important;
-padding-top:18px !important;
-line-height:1.7;
-color:#666;
-display:block !important;
-}
-
-footer{
-background:#222;
-color:white;
-text-align:center;
-padding:45px 20px;
-}
-
-footer h2{
-margin-bottom:15px;
-font-size:28px;
-}
-
-footer p{
-opacity:.85;
-line-height:1.8;
-}
-
-@media(max-width:768px){
-
-header{
-height:270px;
-}
-
-header h1{
-font-size:36px;
-}
-
-header p{
-font-size:15px;
-line-height:1.6;
-}
-
-.language{
-gap:8px;
-padding:14px 8px;
-}
-
-.language a{
-padding:9px 13px;
-font-size:13px;
-}
-
-.container{
-padding:45px 0;
-}
-
-.section-title{
-font-size:29px;
-}
-
-.section-description{
-font-size:16px;
-}
-
-.card{
-padding:21px;
-}
-
-.card h3{
-font-size:21px;
-}
-
-.card li{
-font-size:14px;
-}
-
-}
-
+:root{--rust:#b85732;--rust-dark:#8e3b24;--ink:#38251f;--muted:#77645d;--paper:#fffaf1;--cream:#f5ead8;--gold:#e2a147;--line:#ead8c1;--white:#fff;--shadow:0 14px 40px #4b28151a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+input{font:inherit}.topbar{position:sticky;top:0;z-index:5;background:#fffaf1ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brandmark{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--rust);color:#fff;font-family:Georgia,serif;font-size:22px}
+.brand strong{font:700 18px Georgia,serif;letter-spacing:.02em}
+.tools{display:flex;align-items:center;gap:10px}.languageLinks{display:flex;gap:5px}
+.languageLinks a{border:1px solid var(--line);border-radius:999px;padding:9px 11px;background:#fff;color:var(--ink);text-decoration:none;font-size:12px;font-weight:800}
+.languageLinks a:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.search{width:min(240px,35vw);border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff}
+.hero{max-width:1200px;margin:26px auto 0;padding:0 22px}
+.heroBox{min-height:315px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(115deg,#542b21e8,#8e3b24b0),radial-gradient(ellipse at 85% 15%,#e5a855 0,transparent 32%),linear-gradient(135deg,#6d392a,#bd6036);color:#fff;padding:clamp(30px,6vw,68px);display:flex;align-items:center;box-shadow:var(--shadow)}
+.heroBox:after{content:"";position:absolute;right:-45px;bottom:-120px;width:420px;height:300px;border:1px solid #ffffff45;border-radius:50%;box-shadow:0 0 0 25px #ffffff0d,0 0 0 55px #ffffff0a}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#ffe4b5;font-weight:750}
+.hero h1{font:700 clamp(36px,6vw,64px)/1.02 Georgia,serif;margin:14px 0;max-width:650px}
+.hero p{font-size:16px;line-height:1.65;color:#fff1df;max-width:580px;margin:0}
+.heroTag{display:inline-flex;margin-top:22px;padding:9px 14px;border-radius:999px;background:#ffffff1c;border:1px solid #ffffff55;font-size:13px}
+.main{max-width:1200px;margin:28px auto 80px;padding:0 22px}
+.categoryNav{display:flex;gap:8px;overflow:auto;padding:4px 0 18px;scrollbar-width:thin}
+.categoryNav a{white-space:nowrap;text-decoration:none;color:var(--rust-dark);background:#f3e4cf;border:1px solid transparent;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
+.categoryNav a:hover{border-color:#d6a37e}.section{margin-top:28px}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:11px}
+.sectionHead h2{font:700 27px Georgia,serif;margin:0;color:var(--rust-dark)}
+.sectionHead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;display:flex;justify-content:space-between;gap:16px;box-shadow:0 3px 12px #4b281508;transition:transform .15s,box-shadow .15s}
+.item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.item h3{font-size:15px;line-height:1.35;margin:0 0 5px}
+.item p{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.price{white-space:nowrap;color:var(--rust-dark);font-weight:800;font-size:15px}
+.pill{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#76582e;background:#f8edda;padding:4px 7px;border-radius:999px;margin-bottom:8px}
+.empty{color:var(--muted);text-align:center;padding:34px;display:none}
+.foot{background:#3e2821;color:#f7e9d7;padding:30px 22px;text-align:center;font-size:13px}
+.foot strong{font:700 19px Georgia,serif}.foot p{margin:8px 0 0;color:#d5bca7}
+@media(max-width:600px){.topinner{padding:10px 14px}.brand strong{font-size:15px}.brandmark{width:35px;height:35px}.search{width:38vw}.hero{padding:0 13px;margin-top:14px}.heroBox{min-height:300px;padding:28px 23px;border-radius:22px}.main{padding:0 14px}.sectionHead h2{font-size:23px}}
 </style>
-
 </head>
-
 <body>
-
-<header>
-
-<div>
-
-<h1>Van Gogh Bar & Restaurante</h1>
-
-<p>
-Sabores tradicionais da Bahia, frutos do mar frescos, coquetéis artesanais e momentos inesquecíveis à beira-mar.
-</p>
-
-</div>
-
-</header>
-
-<nav class="language" aria-label="Seleção de idioma">
-
-<a href="restaurant-menu.html">🇬🇧 English</a>
-
-<a class="active" href="restaurant-menu-pt.html">🇧🇷 Português</a>
-
-<a href="restaurant-menu-es.html">🇪🇸 Español</a>
-
-</nav>
-
-<main class="container">
-
-<h2 class="section-title">
-Onde o sabor encontra a vista perfeita!
-</h2>
-
-<p class="section-description">
-
-Venha saborear os nossos pratos deliciosos.
-
-<br><br>
-
-A autêntica moqueca baiana.
-
-<br><br>
-
-Experiência inesquecível com vista espetacular!
-
-</p>
-
-<!-- ===================== PRATOS INDIVIDUAIS ===================== -->
-
-<h2 class="section-title">
-Pratos Individuais
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🥩 Carne bovina</h3>
-
-<ul>
-
-<li>
-<span>Contrafilé completo</span>
-<span class="price">R$ 46,90</span>
-</li>
-
-<li>
-<span>Contrafilé simples</span>
-<span class="price">R$ 44,90</span>
-</li>
-
-<li>
-<span>Carne do sol completa</span>
-<span class="price">R$ 50,90</span>
-</li>
-
-<li>
-<span>Carne do sol simples</span>
-<span class="price">R$ 47,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍗 Frango</h3>
-
-<ul>
-
-<li>
-<span>Frango completo</span>
-<span class="price">R$ 45,90</span>
-</li>
-
-<li>
-<span>Frango simples</span>
-<span class="price">R$ 42,90</span>
-</li>
-
-<li>
-<span>Frango à parmegiana</span>
-<span class="price">R$ 52,90</span>
-</li>
-
-<li>
-<span>Frango à milanesa</span>
-<span class="price">R$ 45,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🐖 Carne suína</h3>
-
-<ul>
-
-<li>
-<span>Bisteca suína completa</span>
-<span class="price">R$ 36,90</span>
-</li>
-
-<li>
-<span>Bisteca suína simples</span>
-<span class="price">R$ 33,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🐟 Peixes e frutos do mar</h3>
-
-<ul>
-
-<li>
-<span>Peixe completo</span>
-<span class="price">R$ 46,90</span>
-</li>
-
-<li>
-<span>Peixe simples</span>
-<span class="price">R$ 43,90</span>
-</li>
-
-<li>
-<span>Moqueca de peixe</span>
-<span class="price">R$ 60,90</span>
-</li>
-
-<li>
-<span>Moqueca de camarão</span>
-<span class="price">R$ 62,90</span>
-</li>
-
-<li>
-<span>Risoto de camarão</span>
-<span class="price">R$ 74,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍝 Massas</h3>
-
-<ul>
-
-<li>
-<span>Espaguete à bolonhesa</span>
-<span class="price">R$ 48,00</span>
-</li>
-
-<li>
-<span>Espaguete ao molho de camarão</span>
-<span class="price">R$ 58,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🌱 Vegetariano</h3>
-
-<ul>
-
-<li>
-<span>Moqueca vegana de banana-da-terra</span>
-<span class="price">R$ 48,00</span>
-</li>
-
-<li class="note">
-Acompanha arroz, pirão e farofa.
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<!-- ===================== PETISCOS ===================== -->
-
-<h2 class="section-title" style="margin-top:70px;">
-Petiscos e Aperitivos
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🍤 Frutos do mar</h3>
-
-<ul>
-
-<li>
-<span>Bolinho de bacalhau — 8 unidades</span>
-<span class="price">R$ 38,90</span>
-</li>
-
-<li>
-<span>Bolinho de camarão — 8 unidades</span>
-<span class="price">R$ 38,90</span>
-</li>
-
-<li>
-<span>Camarão ao alho e óleo</span>
-<span class="price">R$ 50,00</span>
-</li>
-
-<li>
-<span>Camarão à milanesa</span>
-<span class="price">R$ 56,00</span>
-</li>
-
-<li>
-<span>Isca de peixe</span>
-<span class="price">R$ 56,90</span>
-</li>
-
-<li>
-<span>Casquinha de siri</span>
-<span class="price">R$ 38,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥩 Carnes</h3>
-
-<ul>
-
-<li>
-<span>Carne do sol</span>
-<span class="price">R$ 52,90</span>
-</li>
-
-<li>
-<span>Carne de fumeiro acebolada</span>
-<span class="price">R$ 52,90</span>
-</li>
-
-<li>
-<span>Filé aperitivo</span>
-<span class="price">R$ 64,90</span>
-</li>
-
-<li>
-<span>Isca de frango</span>
-<span class="price">R$ 48,90</span>
-</li>
-
-<li>
-<span>Calabresa acebolada</span>
-<span class="price">R$ 35,90</span>
-</li>
-
-<li>
-<span>Frango à passarinha</span>
-<span class="price">R$ 45,00</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥣 Caldos</h3>
-
-<ul>
-
-<li>
-<span>Caldo de sururu</span>
-<span class="price">R$ 35,90</span>
-</li>
-
-<li>
-<span>Caldo de camarão</span>
-<span class="price">R$ 35,90</span>
-</li>
-
-<li>
-<span>Caldo de feijão</span>
-<span class="price">R$ 23,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍟 Acompanhamentos</h3>
-
-<ul>
-
-<li>
-<span>Batata frita</span>
-<span class="price">R$ 33,00</span>
-</li>
-
-<li>
-<span>Batata frita Van Gogh com cheddar e bacon</span>
-<span class="price">R$ 39,90</span>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<!-- ===================== FEITOS COM AIPIM ===================== -->
-
-<h2 class="section-title" style="margin-top:70px;">
-Feitos com Aipim
-</h2>
-
-<p class="section-description">
-Purê cremoso de aipim assado com recheios especiais.
-</p>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🥘 Escondidinhos</h3>
-
-<ul>
-
-<li>
-<span>Escondidinho de carne do sol</span>
-<span class="price">R$ 62,90</span>
-</li>
-
-<li>
-<span>Escondidinho de camarão</span>
-<span class="price">R$ 74,90</span>
-</li>
-
-<li>
-<span>Escondidinho de frango</span>
-<span class="price">R$ 56,90</span>
-</li>
-
-<li>
-<span>Escondidinho de fumeiro</span>
-<span class="price">R$ 58,90</span>
-</li>
-
-<li>
-<span>Escondidinho de calabresa</span>
-<span class="price">R$ 53,90</span>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<!-- ===================== DRINKS ===================== -->
-
-<h2 class="section-title" style="margin-top:70px;">
-Drinks
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>🍹 Drinks clássicos</h3>
-
-<ul>
-
-<li><span>Caipirinha</span><span class="price">R$ 20,90</span></li>
-
-<li><span>Caipiríssima</span><span class="price">R$ 22,90</span></li>
-
-<li>
-<span>Caipiroska — abacaxi, manga, limão ou maracujá</span>
-<span class="price">R$ 23,90</span>
-</li>
-
-<li>
-<span>Caipiroska — morango ou kiwi</span>
-<span class="price">R$ 27,90</span>
-</li>
-
-<li><span>Sakeroska</span><span class="price">R$ 27,90</span></li>
-
-<li><span>Cuba Libre</span><span class="price">R$ 24,90</span></li>
-
-<li><span>Gin Tônica</span><span class="price">R$ 24,90</span></li>
-
-<li><span>Mimosa Gin</span><span class="price">R$ 30,90</span></li>
-
-<li><span>Cozumel</span><span class="price">R$ 20,90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍸 Especiais da casa</h3>
-
-<ul>
-
-<li><span>Frozen de morango</span><span class="price">R$ 28,90</span></li>
-
-<li><span>Frozen de caipirinha</span><span class="price">R$ 26,90</span></li>
-
-<li><span>Van Gogh</span><span class="price">R$ 30,90</span></li>
-
-<li><span>Aperol da Eva</span><span class="price">R$ 36,90</span></li>
-
-<li><span>Lagoa Azul</span><span class="price">R$ 36,90</span></li>
-
-<li><span>Coquetel de morango</span><span class="price">R$ 28,90</span></li>
-
-<li>
-<span>Coquetel de morango sem álcool</span>
-<span class="price">R$ 22,90</span>
-</li>
-
-<li><span>Coquetel de frutas</span><span class="price">R$ 28,90</span></li>
-
-<li><span>Tropical da Eva</span><span class="price">R$ 40,00</span></li>
-
-<li><span>Piña Colada</span><span class="price">R$ 38,90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍺 Cervejas</h3>
-
-<ul>
-
-<li><span>Skol 600 ml</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Heineken 600 ml</span><span class="price">R$ 19,90</span></li>
-
-<li><span>Eisenbahn 600 ml</span><span class="price">R$ 13,90</span></li>
-
-<li><span>Spaten 600 ml</span><span class="price">R$ 16,90</span></li>
-
-<li><span>Antarctica Original 600 ml</span><span class="price">R$ 14,90</span></li>
-
-<li><span>Budweiser 600 ml</span><span class="price">R$ 14,90</span></li>
-
-<li><span>Beck’s 600 ml</span><span class="price">R$ 16,90</span></li>
-
-<li><span>Amstel 600 ml</span><span class="price">R$ 15,90</span></li>
-
-<li><span>Brahma Duplo Malte 600 ml</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Brahma Chopp 600 ml</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Stella Artois 600 ml</span><span class="price">R$ 17,90</span></li>
-
-<li><span>Heineken Long Neck</span><span class="price">R$ 13,90</span></li>
-
-<li><span>Eisenbahn Long Neck</span><span class="price">R$ 10,90</span></li>
-
-<li><span>Stella Artois Long Neck</span><span class="price">R$ 10,90</span></li>
-
-<li><span>Heineken sem álcool</span><span class="price">R$ 13,90</span></li>
-
-<li><span>Budweiser sem álcool</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Malzbier</span><span class="price">R$ 9,90</span></li>
-
-<li><span>Smirnoff Ice</span><span class="price">R$ 13,90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥃 Bar quente</h3>
-
-<ul>
-
-<li><span>Johnnie Walker Black Label</span><span class="price">R$ 20,90</span></li>
-
-<li><span>Johnnie Walker Red Label</span><span class="price">R$ 16,00</span></li>
-
-<li><span>Bell’s</span><span class="price">R$ 11,90</span></li>
-
-<li><span>Teacher’s</span><span class="price">R$ 11,90</span></li>
-
-<li><span>Old Eight</span><span class="price">R$ 11,90</span></li>
-
-<li><span>Fundador</span><span class="price">R$ 19,00</span></li>
-
-<li><span>Domecq</span><span class="price">R$ 9,00</span></li>
-
-<li><span>Campari</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Rum</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Vodka</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Genebra</span><span class="price">R$ 9,00</span></li>
-
-<li><span>Vodka Absolut</span><span class="price">R$ 20,00</span></li>
-
-<li><span>Ypióca</span><span class="price">R$ 7,00</span></li>
-
-<li><span>51</span><span class="price">R$ 7,00</span></li>
-
-<li><span>Seleta</span><span class="price">R$ 12,90</span></li>
-
-<li><span>Bacardi</span><span class="price">R$ 13,90</span></li>
-
-<li><span>Martini</span><span class="price">R$ 12,90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🍷 Vinhos</h3>
-
-<ul>
-
-<li><span>Nacional — garrafa</span><span class="price">R$ 65,90</span></li>
-
-<li><span>Importado — garrafa</span><span class="price">R$ 80,00</span></li>
-
-<li><span>Taça de vinho</span><span class="price">R$ 20,00</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🥤 Bebidas sem álcool</h3>
-
-<ul>
-
-<li><span>Refrigerante lata ou KS</span><span class="price">R$ 8,90</span></li>
-
-<li><span>Schweppes Citrus</span><span class="price">R$ 9,50</span></li>
-
-<li><span>Água tônica</span><span class="price">R$ 9,90</span></li>
-
-<li><span>Água mineral</span><span class="price">R$ 4,00</span></li>
-
-<li><span>Água mineral com gás</span><span class="price">R$ 5,00</span></li>
-
-<li><span>Chá gelado</span><span class="price">R$ 10,90</span></li>
-
-<li><span>H2OH! ou Sprite Lemon Fresh</span><span class="price">R$ 9,90</span></li>
-
-<li><span>Energético Monster</span><span class="price">R$ 15,00</span></li>
-
-<li><span>Energético Red Bull</span><span class="price">R$ 16,90</span></li>
-
-<li><span>Pink Lemonade</span><span class="price">R$ 24,90</span></li>
-
-<li><span>Soda artesanal</span><span class="price">R$ 24,90</span></li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🧃 Sucos no copo</h3>
-
-<ul>
-
-<li>
-<span>Limão, manga ou abacaxi</span>
-<span class="price">R$ 13,00</span>
-</li>
-
-<li>
-<span>Maracujá, morango ou laranja</span>
-<span class="price">R$ 14,90</span>
-</li>
-
-<li>
-<span>Suco de laranja integral</span>
-<span class="price">R$ 16,90</span>
-</li>
-
-<li>
-<span>Suco bifásico de laranja com morango</span>
-<span class="price">R$ 19,90</span>
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>🧃 Sucos na jarra</h3>
-
-<ul>
-
-<li>
-<span>Limão, manga ou abacaxi</span>
-<span class="price">R$ 24,90</span>
-</li>
-
-<li>
-<span>Maracujá, morango ou laranja</span>
-<span class="price">R$ 28,90</span>
-</li>
-
-<li>
-<span>Suco de laranja integral</span>
-<span class="price">R$ 30,90</span>
-</li>
-
-<li>
-<span>Sumo de limão</span>
-<span class="price">R$ 3,00</span>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</main>
-
-<footer>
-
-<h2>Obrigado pela visita</h2>
-
-<p>
-
-Esperamos que você aproveite a sua refeição e tenha uma excelente experiência no
-<strong>Van Gogh Bar & Restaurante</strong>.
-
-</p>
-
-<br>
-
-<p style="font-size:14px;opacity:.75;">
-
-Os produtos e preços do cardápio podem ser alterados sem aviso prévio.
-
-</p>
-
-</footer>
-
+<header class="topbar"><div class="topinner">
+<a class="brand" href="#top"><span class="brandmark">V</span><strong>RESTAURANTE VAN GOGH</strong></a>
+<div class="tools">
+<input id="search" class="search" type="search" aria-label="Buscar no cardápio">
+<nav class="languageLinks" aria-label="Escolha o idioma">
+<a href="index.html?lang=pt">PT</a><a href="en.html">EN</a><a href="es.html">ES</a>
+</nav></div></div></header>
+<section class="hero" id="top"><div class="heroBox"><div>
+<div id="eyebrow" class="eyebrow"></div><h1 id="heroTitle"></h1><p id="heroText"></p><span class="heroTag" id="heroTag"></span>
+</div></div></section>
+<main class="main"><nav class="categoryNav" id="categoryNav" aria-label="Categorias"></nav><div id="menu"></div><div id="empty" class="empty"></div></main>
+<footer class="foot"><strong>Restaurante Van Gogh</strong><p id="footerText"></p><p>Salvador · Bahia · Brasil</p></footer>
+<script>
+const copy={
+pt:{eyebrow:'Sabores da Bahia • Vista para o mar',hero:'Onde o sabor encontra a vista perfeita',intro:'Venha saborear pratos deliciosos e a autêntica moqueca baiana. Uma experiência inesquecível com vista espetacular.',tag:'Moqueca baiana • Pratos para compartilhar',for2:'Para compartilhar · serve 2 pessoas',search:'Buscar pratos ou bebidas…',empty:'Não encontramos itens com essa busca.',footer:'Preços em reais (R$). Consulte a equipe sobre disponibilidade e ingredientes.'},
+en:{eyebrow:'Flavors of Bahia • Ocean view',hero:'Where great flavor meets a perfect view',intro:'Enjoy delicious dishes and authentic Bahian moqueca. An unforgettable experience with a spectacular view.',tag:'Bahian moqueca • Dishes to share',for2:'To share · serves 2 people',search:'Search dishes or drinks…',empty:'No items found for this search.',footer:'Prices in Brazilian reais (R$). Ask our team about availability and ingredients.'},
+es:{eyebrow:'Sabores de Bahía • Vista al mar',hero:'Donde el sabor se encuentra con la vista perfecta',intro:'Venga a disfrutar platos deliciosos y la auténtica moqueca bahiana. Una experiencia inolvidable con una vista espectacular.',tag:'Moqueca bahiana • Platos para compartir',for2:'Para compartir · sirve a 2 personas',search:'Buscar platos o bebidas…',empty:'No encontramos productos con esa búsqueda.',footer:'Precios en reales brasileños (R$). Consulte al equipo sobre disponibilidad e ingredientes.'}
+};
+// Cada item: nome PT/EN/ES, descrição PT/EN/ES, preço.
+const sections=[
+{id:'moquecas',title:['Moquecas','Moquecas','Moquecas'],highlight:true,items:[
+['Moqueca de camarão','Shrimp moqueca','Moqueca de camarón','Arroz, farofa e pirão','Rice, toasted cassava flour and fish broth','Arroz, farofa y pirão',114.90],
+['Moqueca de peixe','Fish moqueca','Moqueca de pescado','Arroz, farofa e pirão','Rice, toasted cassava flour and fish broth','Arroz, farofa y pirão',112],
+['Moqueca mista 01 — camarão e peixe','Mixed moqueca 01 — shrimp and fish','Moqueca mixta 01 — camarón y pescado','Arroz, farofa e pirão','Rice, toasted cassava flour and fish broth','Arroz, farofa y pirão',143.90],
+['Moqueca mista 02 — camarão e siri catado','Mixed moqueca 02 — shrimp and picked crab','Moqueca mixta 02 — camarón y cangrejo desmenuzado','Arroz, farofa e pirão','Rice, toasted cassava flour and fish broth','Arroz, farofa y pirão',155.90],
+['Mariscada — camarão, siri catado, sururu e camarão seco','Seafood stew — shrimp, picked crab, sururu mussels and dried shrimp','Mariscada — camarón, cangrejo desmenuzado, sururu y camarón seco','Arroz, farofa e pirão','Rice, toasted cassava flour and fish broth','Arroz, farofa y pirão',166.90],
+['Moqueca vegana de banana-da-terra','Vegan plantain moqueca','Moqueca vegana de plátano','Arroz, farofa e pirão','Rice, toasted cassava flour and fish broth','Arroz, farofa y pirão',95]
+]},
+{id:'individual',title:['Pratos individuais','Individual plates','Platos individuales'],items:[
+['Contra filé completo','Grilled sirloin plate','Bife de contra completo','Arroz, salada, feijão tropeiro ou feijão de caldo e batata frita','Rice, salad, tropeiro beans or bean broth, and fries','Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas',49.90],
+['Contra filé simples','Grilled sirloin plate','Bife de contra sencillo','Arroz, salada e feijão tropeiro ou feijão de caldo','Rice, salad, and tropeiro beans or bean broth','Arroz, ensalada y frijoles tropeiros o caldo de frijoles',46.90],
+['Bisteca suína completa','Pork chop plate','Chuleta de cerdo completa','Arroz, salada, feijão tropeiro ou feijão de caldo e batata frita','Rice, salad, tropeiro beans or bean broth, and fries','Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas',36.90],
+['Bisteca suína simples','Pork chop plate','Chuleta de cerdo sencilla','Arroz, salada e feijão tropeiro ou feijão de caldo','Rice, salad, and tropeiro beans or bean broth','Arroz, ensalada y frijoles tropeiros o caldo de frijoles',33.90],
+['Carne do sol completa','Sun-dried beef plate','Carne do sol completa','Arroz, salada, feijão tropeiro ou feijão de caldo e batata frita','Rice, salad, tropeiro beans or bean broth, and fries','Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas',53.90],
+['Carne do sol simples','Sun-dried beef plate','Carne do sol sencilla','Arroz, salada e feijão tropeiro ou feijão de caldo','Rice, salad, and tropeiro beans or bean broth','Arroz, ensalada y frijoles tropeiros o caldo de frijoles',50.90],
+['Filé à parmegiana','Beef parmigiana','Filete a la parmesana','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',61.90],
+['Filé ao molho madeira','Beef fillet with Madeira sauce','Filete con salsa Madeira','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',56.90],
+['Filé à cavalo','Beef fillet topped with egg','Filete a caballo','Arroz e batata frita','Rice and fries','Arroz y papas fritas',58.90],
+['Filé à milanesa','Breaded beef fillet','Filete empanado','Arroz e batata frita','Rice and fries','Arroz y papas fritas',58.90],
+['Frango completo','Chicken plate','Pollo completo','Arroz, salada, feijão tropeiro ou feijão de caldo e batata frita','Rice, salad, tropeiro beans or bean broth, and fries','Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas',45.90],
+['Frango simples','Chicken plate','Pollo sencillo','Arroz, salada e feijão tropeiro ou feijão de caldo','Rice, salad, and tropeiro beans or bean broth','Arroz, ensalada y frijoles tropeiros o caldo de frijoles',42.90],
+['Frango à parmegiana','Chicken parmigiana','Pollo a la parmesana','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',55.90],
+['Frango à milanesa','Breaded chicken','Pollo empanado','Arroz e batata frita','Rice and fries','Arroz y papas fritas',46.90],
+['Risoto de camarão','Shrimp risotto','Risotto de camarón','','','',74.90],
+['Peixe completo','Fish plate','Pescado completo','Arroz, salada, feijão tropeiro ou feijão de caldo e batata frita','Rice, salad, tropeiro beans or bean broth, and fries','Arroz, ensalada, frijoles tropeiros o caldo de frijoles y papas fritas',49.90],
+['Peixe simples','Fish plate','Pescado sencillo','Arroz, salada e feijão tropeiro ou feijão de caldo','Rice, salad, and tropeiro beans or bean broth','Arroz, ensalada y frijoles tropeiros o caldo de frijoles',47.90],
+['Moqueca de peixe','Fish moqueca','Moqueca de pescado','Arroz, pirão e farofa','Rice, fish broth and toasted cassava flour','Arroz, pirão y farofa',62.90],
+['Moqueca de camarão','Shrimp moqueca','Moqueca de camarón','Arroz, pirão e farofa','Rice, fish broth and toasted cassava flour','Arroz, pirão y farofa',65.90],
+['Moqueca vegana de banana-da-terra','Vegan plantain moqueca','Moqueca vegana de plátano','Arroz, pirão e farofa','Rice, fish broth and toasted cassava flour','Arroz, pirão y farofa',49.90],
+['Espaguete à bolonhesa','Spaghetti Bolognese','Espagueti a la boloñesa','','','',49],
+['Espaguete ao molho de camarão','Spaghetti with shrimp sauce','Espagueti con salsa de camarón','','','',58.90]
+]},
+{id:'seafood',title:['Camarão e peixe','Shrimp & fish','Camarón y pescado'],items:[
+['Camarão à grega','Greek-style shrimp','Camarón a la griega','Arroz à grega','Greek-style rice','Arroz a la griega',130.90],
+['Risoto de camarão','Shrimp risotto','Risotto de camarón','','','',142.90],
+['Strogonoff de camarão','Shrimp stroganoff','Stroganoff de camarón','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',128.90],
+['Bobó de camarão','Bahian shrimp and cassava stew','Bobó de camarón','Arroz','Rice','Arroz',148.90],
+['Peixe ao molho de camarão','Fish with shrimp sauce','Pescado con salsa de camarón','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',127.90],
+['Filé de merluza à doré','Breaded hake fillet','Filete de merluza a la doré','Arroz e batata frita','Rice and fries','Arroz y papas fritas',103.90],
+['Peixe grelhado ou frito','Grilled or fried fish','Pescado a la plancha o frito','Arroz e batata frita','Rice and fries','Arroz y papas fritas',113.90],
+['Salmão grelhado','Grilled salmon','Salmón a la plancha','Arroz e salada de legumes','Rice and vegetable salad','Arroz y ensalada de verduras',130.90]
+]},
+{id:'sharing',title:['Para compartilhar · 2 pessoas','To share · 2 people','Para compartir · 2 personas'],items:[
+['Filé à parmegiana','Beef parmigiana','Filete a la parmesana','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',118.90],
+['Filé acebolado','Beef fillet with onions','Filete encebollado','Arroz e batata frita','Rice and fries','Arroz y papas fritas',108.90],
+['Filé com salada','Beef fillet with salad','Filete con ensalada','Arroz e salada','Rice and salad','Arroz y ensalada',107.90],
+['Filé à milanesa','Breaded beef fillet','Filete empanado','Arroz e batata frita','Rice and fries','Arroz y papas fritas',110.90],
+['Filé a cavalo','Beef fillet topped with egg','Filete a caballo','Arroz e batata frita','Rice and fries','Arroz y papas fritas',111.90],
+['Filé com fritas','Beef fillet with fries','Filete con papas fritas','Arroz e batata frita','Rice and fries','Arroz y papas fritas',108.90],
+['Filé ao molho madeira','Beef fillet with Madeira sauce','Filete con salsa Madeira','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',113.90],
+['Filé ao molho champignon','Beef fillet with mushroom sauce','Filete con salsa de champiñones','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',115.90],
+['Strogonoff de filé','Beef stroganoff','Stroganoff de filete','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',115.90],
+['Contra filé','Grilled sirloin','Bife de contra','Arroz, feijão tropeiro e batata frita','Rice, tropeiro beans and fries','Arroz, frijoles tropeiros y papas fritas',98.90],
+['Contra filé para 3 pessoas','Sirloin for 3','Bife de contra para 3 personas','Arroz, feijão tropeiro e batata frita','Rice, tropeiro beans and fries','Arroz, frijoles tropeiros y papas fritas',134.90],
+['Fumeiro','Smoked pork','Carne de fumeiro','Arroz, feijão tropeiro e batata frita','Rice, tropeiro beans and fries','Arroz, frijoles tropeiros y papas fritas',104],
+['Bisteca suína','Pork chop','Chuleta de cerdo','Arroz, feijão tropeiro e batata frita','Rice, tropeiro beans and fries','Arroz, frijoles tropeiros y papas fritas',74.90],
+['Carne do sol','Sun-dried beef','Carne do sol','Arroz, feijão tropeiro e batata frita','Rice, tropeiro beans and fries','Arroz, frijoles tropeiros y papas fritas',104.90],
+['Trio da Roça','Trio da Roça','Trío da Roça','Carne do sol, calabresa e carne de fumeiro; arroz, vinagrete e tropeiro','Sun-dried beef, calabresa sausage and smoked pork; rice, vinaigrette and tropeiro beans','Carne do sol, longaniza calabresa y carne ahumada; arroz, vinagreta y frijoles tropeiros',122.90],
+['Carne do sol e carne de fumeiro','Sun-dried beef and smoked pork','Carne do sol y carne ahumada','Arroz, vinagrete e tropeiro','Rice, vinaigrette and tropeiro beans','Arroz, vinagreta y frijoles tropeiros',115.90],
+['Calabresa e carne de fumeiro','Calabresa sausage and smoked pork','Longaniza calabresa y carne ahumada','Arroz, vinagrete e tropeiro','Rice, vinaigrette and tropeiro beans','Arroz, vinagreta y frijoles tropeiros',106.90],
+['Carne do sol e calabresa','Sun-dried beef and calabresa sausage','Carne do sol y longaniza calabresa','Arroz, vinagrete e tropeiro','Rice, vinaigrette and tropeiro beans','Arroz, vinagreta y frijoles tropeiros',102.90],
+['Mistinho','Mistinho mixed grill','Mistinho mixto','Contra filé, bisteca suína, frango e linguiça toscana; arroz, feijão tropeiro e batata frita','Sirloin, pork chop, chicken and Tuscan sausage; rice, tropeiro beans and fries','Bife de contra, chuleta de cerdo, pollo y salchicha toscana; arroz, frijoles tropeiros y papas fritas',125.90],
+['Mistão','Mistão mixed grill','Mistão mixto','Contra filé, bisteca suína, frango e linguiça toscana; arroz, feijão tropeiro e batata frita','Sirloin, pork chop, chicken and Tuscan sausage; rice, tropeiro beans and fries','Bife de contra, chuleta de cerdo, pollo y salchicha toscana; arroz, frijoles tropeiros y papas fritas',210.90],
+['Filé de frango à parmegiana','Chicken parmigiana','Filete de pollo a la parmesana','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',99.90],
+['Filé de frango grelhado','Grilled chicken fillet','Filete de pollo a la plancha','Arroz e salada','Rice and salad','Arroz y ensalada',84.90],
+['Strogonoff de frango','Chicken stroganoff','Stroganoff de pollo','Arroz e purê de batata','Rice and mashed potatoes','Arroz y puré de patatas',99.90],
+['Filé de frango à milanesa','Breaded chicken fillet','Filete de pollo empanado','Arroz e batata frita','Rice and fries','Arroz y papas fritas',87.90]
+]},
+{id:'petiscos',title:['Petiscos','Appetizers','Aperitivos'],items:[
+['Carne do sol','Sun-dried beef','Carne do sol','Farofa e vinagrete','Toasted cassava flour and vinaigrette','Farofa y vinagreta',55.90],
+['Calabresa acebolada','Calabresa sausage with onions','Longaniza calabresa encebollada','Farofa e vinagrete','Toasted cassava flour and vinaigrette','Farofa y vinagreta',38.90],
+['Carne de fumeiro acebolada','Smoked pork with onions','Carne ahumada encebollada','Farofa e vinagrete','Toasted cassava flour and vinaigrette','Farofa y vinagreta',55.90],
+['Filé aperitivo','Beef fillet bites','Filete para picar','Farofa e vinagrete ou batata frita','Toasted cassava flour and vinaigrette or fries','Farofa y vinagreta o papas fritas',68.90],
+['Isca de frango','Chicken strips','Tiras de pollo','Molho tártaro','Tartar sauce','Salsa tártara',49.90],
+['Isca de peixe','Fish strips','Tiras de pescado','Molho tártaro','Tartar sauce','Salsa tártara',56.90],
+['Bolinho de bacalhau (8 unidades)','Codfish fritters (8 pieces)','Buñuelos de bacalao (8 unidades)','','','',39.90],
+['Bolinho de camarão (8 unidades)','Shrimp fritters (8 pieces)','Buñuelos de camarón (8 unidades)','','','',39.90],
+['Camarão alho e óleo','Garlic shrimp','Camarón al ajillo','','','',53.90],
+['Caldo de sururu','Sururu mussel stew','Caldo de sururu','','','',37.90],
+['Caldo de camarão','Shrimp broth','Caldo de camarón','','','',37.90],
+['Caldo de feijão','Bean broth','Caldo de frijoles','','','',24.90],
+['Frango à passarinha','Brazilian fried chicken pieces','Pollo frito en trozos','Farofa e vinagrete','Toasted cassava flour and vinaigrette','Farofa y vinagreta',47],
+['Casquinha de siri','Baked crab shell','Cangrejo gratinado en su concha','Farofa e vinagrete','Toasted cassava flour and vinaigrette','Farofa y vinagreta',40.90],
+['Camarão à milanesa','Breaded shrimp','Camarón empanado','Molho tártaro','Tartar sauce','Salsa tártara',59],
+['Batata frita','French fries','Papas fritas','','','',33],
+['Batata frita Van Gogh','Van Gogh fries','Papas fritas Van Gogh','Pedacinhos de bacon e queijo cheddar','Bacon pieces and cheddar cheese','Trocitos de tocino y queso cheddar',40.90],
+['Escondidinho de carne do sol','Cassava-topped sun-dried beef casserole','Escondidinho de carne do sol','Feito com aipim','Made with cassava','Hecho con yuca',67.90],
+['Escondidinho de camarão','Cassava-topped shrimp casserole','Escondidinho de camarón','Feito com aipim','Made with cassava','Hecho con yuca',78.90],
+['Escondidinho de frango','Cassava-topped chicken casserole','Escondidinho de pollo','Feito com aipim','Made with cassava','Hecho con yuca',59.90],
+['Escondidinho de fumeiro','Cassava-topped smoked pork casserole','Escondidinho de carne ahumada','Feito com aipim','Made with cassava','Hecho con yuca',62.90],
+['Escondidinho de calabresa','Cassava-topped calabresa casserole','Escondidinho de longaniza calabresa','Feito com aipim','Made with cassava','Hecho con yuca',56.90]
+]},
+{id:'salads',title:['Saladas e acompanhamentos','Salads & sides','Ensaladas y guarniciones'],items:[
+['Salada simples','Simple salad','Ensalada sencilla','Alface, cebola e tomate','Lettuce, onion and tomato','Lechuga, cebolla y tomate',32],
+['Salada mista','Mixed salad','Ensalada mixta','Alface, cebola, tomate, palmito, ervilha e azeitona','Lettuce, onion, tomato, hearts of palm, peas and olives','Lechuga, cebolla, tomate, palmito, guisantes y aceitunas',47.90],
+['Salada executiva','Executive salad','Ensalada ejecutiva','Alface, cebola, tomate, palmito, ervilha, couve-flor, ovo e presunto','Lettuce, onion, tomato, hearts of palm, peas, cauliflower, egg and ham','Lechuga, cebolla, tomate, palmito, guisantes, coliflor, huevo y jamón',52.90],
+['Feijão tropeiro ou de caldo','Tropeiro beans or bean broth','Frijoles tropeiros o caldo de frijoles','','','',22],
+['Arroz','Rice','Arroz','','','',14.90],
+['Arroz à grega','Greek-style rice','Arroz a la griega','','','',24.90],
+['Farofa','Toasted cassava flour','Farofa','','','',12.90],
+['Purê de batata ou de aipim','Mashed potato or cassava','Puré de patata o yuca','','','',30],
+['Aipim frito','Fried cassava','Yuca frita','','','',28],
+['Ovo frito','Fried egg','Huevo frito','','','',4],
+['Vinagrete','Brazilian vinaigrette','Vinagreta brasileña','','','',22.90]
+]},
+{id:'drinks',title:['Bebidas sem álcool','Non-alcoholic drinks','Bebidas sin alcohol'],items:[
+['Refrigerante lata/KS','Soft drink (can / KS bottle)','Refresco (lata / botella KS)','','','',8.90],
+['Schweppes Citrus','Schweppes Citrus','Schweppes Citrus','','','',9.50],
+['Água tônica','Tonic water','Agua tónica','','','',9.90],
+['Água mineral','Still water','Agua mineral','','','',5],
+['Água mineral com gás','Sparkling water','Agua con gas','','','',6],
+['Chá gelado','Iced tea','Té helado','','','',10.90],
+['H2O2 / Sprite Lemon Fresh','H2O2 / Sprite Lemon Fresh','H2O2 / Sprite Lemon Fresh','','','',9.90],
+['Energético Monster','Monster energy drink','Bebida energética Monster','','','',15],
+['Energético Red Bull','Red Bull energy drink','Bebida energética Red Bull','','','',17.90],
+['Pink Lemonade','Pink lemonade','Limonada rosa','','','',27.90],
+['Soda artesanal','Artisanal soda','Soda artesanal','','','',26.90],
+['Suco no copo 01 — limão, manga ou abacaxi','Juice (glass) 01 — lime, mango or pineapple','Jugo (vaso) 01 — limón, mango o piña','','','',14],
+['Suco no copo 02 — maracujá, morango ou laranja','Juice (glass) 02 — passion fruit, strawberry or orange','Jugo (vaso) 02 — maracuyá, fresa o naranja','','','',15.90],
+['Suco no copo — laranja integral','Fresh orange juice (glass)','Jugo de naranja natural (vaso)','','','',17.90],
+['Suco moranja — laranja com morango','Moranja juice — orange and strawberry','Jugo moranja — naranja y fresa','Suco bifásico de laranja com morango','Layered orange and strawberry juice','Jugo de naranja y fresa en dos capas',21.90],
+['Suco na jarra 01 — limão, manga ou abacaxi','Juice pitcher 01 — lime, mango or pineapple','Jarra de jugo 01 — limón, mango o piña','','','',27.90],
+['Suco na jarra 02 — maracujá, morango ou laranja','Juice pitcher 02 — passion fruit, strawberry or orange','Jarra de jugo 02 — maracuyá, fresa o naranja','','','',30.90],
+['Suco na jarra — laranja integral','Fresh orange juice pitcher','Jarra de jugo de naranja natural','','','',33.90],
+['Sumo de limão','Extra lime juice','Zumo de limón','','','',3]
+]},
+{id:'bar',title:['Bar: cervejas, destilados e vinhos','Bar: beer, spirits & wine','Bar: cervezas, destilados y vinos'],items:[
+['Skol (600 ml)','Skol (600 ml)','Skol (600 ml)','','','',12.90],
+['Heineken (600 ml)','Heineken (600 ml)','Heineken (600 ml)','','','',19.90],
+['Eisenbahn (600 ml)','Eisenbahn (600 ml)','Eisenbahn (600 ml)','','','',13.90],
+['Spaten (600 ml)','Spaten (600 ml)','Spaten (600 ml)','','','',16.90],
+['Antarctica Original (600 ml)','Antarctica Original (600 ml)','Antarctica Original (600 ml)','','','',15.90],
+['Budweiser (600 ml)','Budweiser (600 ml)','Budweiser (600 ml)','','','',14.90],
+['Stella Artois Pure Gold (600 ml)','Stella Artois Pure Gold (600 ml)','Stella Artois Pure Gold (600 ml)','','','',19.90],
+['Amstel (600 ml)','Amstel (600 ml)','Amstel (600 ml)','','','',15.90],
+['Brahma Duplo Malte (600 ml)','Brahma Duplo Malte (600 ml)','Brahma Duplo Malte (600 ml)','','','',13.90],
+['Brahma Chopp (600 ml)','Brahma draft beer (600 ml)','Brahma cerveza de barril (600 ml)','','','',13.90],
+['Stella Artois (600 ml)','Stella Artois (600 ml)','Stella Artois (600 ml)','','','',17.90],
+['Heineken long neck','Heineken long-neck bottle','Heineken botella long neck','','','',14.90],
+['Eisenbahn long neck','Eisenbahn long-neck bottle','Eisenbahn botella long neck','','','',11.90],
+['Stella Artois long neck','Stella Artois long-neck bottle','Stella Artois botella long neck','','','',12.90],
+['Heineken sem álcool','Heineken 0.0','Heineken sin alcohol','','','',14.90],
+['Budweiser sem álcool','Budweiser Zero','Budweiser sin alcohol','','','',13.90],
+['Cerveja Malzebier','Malzbier beer','Cerveza Malzbier','','','',10.90],
+['Smirnoff Ice','Smirnoff Ice','Smirnoff Ice','','','',15.90],
+['Johnny Walker Black Label (12 anos)','Johnnie Walker Black Label (12 years)','Johnnie Walker Black Label (12 años)','','','',21.90],
+['Johnny Walker Red Label (8 anos)','Johnnie Walker Red Label (8 years)','Johnnie Walker Red Label (8 años)','','','',18.90],
+['Bell’s','Bell’s','Bell’s','','','',12.90],['Teacher’s','Teacher’s','Teacher’s','','','',12.90],
+['Old Eight','Old Eight','Old Eight','','','',12.90],['Fundador','Fundador','Fundador','','','',21],
+['Domecq','Domecq','Domecq','','','',10],['Campari','Campari','Campari','','','',13.90],
+['Rum','Rum','Ron','','','',13.90],['Vodka','Vodka','Vodka','','','',13.90],
+['Genebra','Gin','Ginebra','','','',10],['Vodka Absolut','Absolut Vodka','Vodka Absolut','','','',21],
+['Ypióca','Ypióca cachaça','Cachaça Ypióca','','','',8],['Cachaça 51','Cachaça 51','Cachaça 51','','','',8],
+['Seleta','Seleta cachaça','Cachaça Seleta','','','',13.90],['Bacardi','Bacardi','Bacardi','','','',13.90],
+['Martini','Martini','Martini','','','',12.90],
+['Vinho nacional (garrafa)','Brazilian wine (bottle)','Vino nacional (botella)','','','',65.90],
+['Vinho importado (garrafa)','Imported wine (bottle)','Vino importado (botella)','','','',85.90],
+['Taça de vinho','Glass of wine','Copa de vino','','','',20]
+]},
+{id:'cocktails',title:['Drinks e coquetéis','Cocktails','Cócteles'],items:[
+['Caipirinha','Caipirinha','Caipirinha','Gelo, limão, açúcar e cachaça','Ice, lime and sugar with cachaça','Hielo, limón y azúcar con cachaça',22.90],
+['Caipiríssima','Caipiríssima','Caipiríssima','Gelo, limão, açúcar e rum','Ice, lime, sugar and rum','Hielo, limón, azúcar y ron',24.90],
+['Caipiroska 01 — abacaxi, manga, limão ou maracujá','Caipiroska 01 — pineapple, mango, lime or passion fruit','Caipiroska 01 — piña, mango, limón o maracuyá','','','',25.90],
+['Caipiroska 02 — morango ou kiwi','Caipiroska 02 — strawberry or kiwi','Caipiroska 02 — fresa o kiwi','','','',29.90],
+['Sakeroska','Sakeroska','Sakeroska','','','',29.90],['Cuba Libre','Cuba Libre','Cuba Libre','','','',28.90],
+['Gin tônica','Gin and tonic','Gin tonic','','','',27.90],['Mimosa Gin','Gin Mimosa','Mimosa Gin','','','',33.90],
+['Cozumel','Cozumel','Cozumel','Cerveja, sumo de limão, gelo e sal','Beer, lime juice, ice and salt','Cerveza, zumo de limón, hielo y sal',21.90],
+['Frozen de morango','Strawberry frozen cocktail','Frozen de fresa','Vodka, gelo, suco de limão, morango e açúcar','Vodka, ice, lime juice, strawberries and sugar','Vodka, hielo, zumo de limón, fresas y azúcar',31.90],
+['Frozen de caipirinha','Frozen caipirinha','Frozen de caipirinha','Cachaça, gelo, suco de limão e açúcar','Cachaça, ice, lime juice and sugar','Cachaça, hielo, zumo de limón y azúcar',28.90],
+['Van Gogh','Van Gogh','Van Gogh','Gin, sumo de limão, calda de morango, gelo e açúcar','Gin, lime juice, strawberry syrup, ice and sugar','Ginebra, zumo de limón, sirope de fresa, hielo y azúcar',35.90],
+['Aperol da Eva','Eva’s Aperol','Aperol de Eva','','','',39.90],
+['Lagoa Azul','Blue Lagoon','Laguna Azul','Suco de limão, curaçau blue, gelo, vodka e açúcar','Lime juice, blue curaçao, ice, vodka and sugar','Zumo de limón, curaçao azul, hielo, vodka y azúcar',39.90],
+['Coquetel de morango','Strawberry cocktail','Cóctel de fresa','Vodka, morango, leite condensado e gelo','Vodka, strawberries, condensed milk and ice','Vodka, fresas, leche condensada y hielo',30.90],
+['Coquetel de morango sem álcool','Non-alcoholic strawberry cocktail','Cóctel de fresa sin alcohol','Morango, leite condensado e gelo','Strawberries, condensed milk and ice','Fresas, leche condensada y hielo',25.90],
+['Coquetel de frutas','Fruit cocktail','Cóctel de frutas','Vodka, frutas variadas, leite condensado e gelo','Vodka, assorted fruit, condensed milk and ice','Vodka, frutas variadas, leche condensada y hielo',30.90],
+['Tropical da Eva','Eva’s Tropical','Tropical de Eva','Gin, gelo, energético, suco e espuma de gengibre','Gin, ice, energy drink, juice and ginger foam','Ginebra, hielo, bebida energética, jugo y espuma de jengibre',43],
+['Piña colada','Piña colada','Piña colada','','','',40.90]
+]}
+];
+const search=document.getElementById('search');
+let current=new URLSearchParams(location.search).get('lang')||'pt';
+if(!['pt','en','es'].includes(current))current='pt';
+function money(n){return 'R$ '+Number(n).toFixed(2).replace('.',',')}
+function render(){
+const t=copy[current];document.documentElement.lang=current==='pt'?'pt-BR':current;
+document.getElementById('eyebrow').textContent=t.eyebrow;
+document.getElementById('heroTitle').textContent=t.hero;
+document.getElementById('heroText').textContent=t.intro;
+document.getElementById('heroTag').textContent=t.tag;
+document.getElementById('footerText').textContent=t.footer;
+search.placeholder=t.search;
+const q=search.value.trim().toLocaleLowerCase();
+const nav=document.getElementById('categoryNav'),menu=document.getElementById('menu');
+nav.innerHTML='';menu.innerHTML='';let visible=0;
+for(const s of sections){
+const items=s.items.filter(i=>!q||i.slice(0,6).join(' ').toLocaleLowerCase().includes(q));
+if(!items.length)continue;visible+=items.length;
+const title=s.title[{pt:0,en:1,es:2}[current]];
+const a=document.createElement('a');a.href='#'+s.id;a.textContent=title;nav.append(a);
+const sec=document.createElement('section');sec.className='section';sec.id=s.id;
+sec.innerHTML=`<div class="sectionHead"><h2>${title}</h2>${s.highlight?`<span>${t.for2}</span>`:''}</div><div class="grid"></div>`;
+const grid=sec.querySelector('.grid');
+for(const i of items){
+const card=document.createElement('article');card.className='item';
+const name=i[{pt:0,en:1,es:2}[current]],desc=i[{pt:3,en:4,es:5}[current]];
+card.innerHTML=`<div>${s.highlight?`<span class="pill">${t.for2}</span>`:''}<h3>${name}</h3>${desc?`<p>${desc}</p>`:''}</div><div class="price">${money(i[6])}</div>`;
+grid.append(card)
+}
+menu.append(sec)
+}
+document.getElementById('empty').style.display=visible?'none':'block';
+document.getElementById('empty').textContent=t.empty
+}
+search.addEventListener('input',render);render();
+</script>
 </body>
-
 </html>
