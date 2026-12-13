@@ -1,0 +1,415 @@
+Copie e cole este código em um arquivo chamado index.html no GitHub. O seletor troca o cardápio entre português, espanhol e inglês; os números dos itens permanecem iguais em todos os idiomas.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8a3c0">
+  <title>Barraca Cabana da Nice | Cardápio</title>
+  <style>
+    :root {
+      --pink: #e8a3c0;
+      --ink: #171717;
+      --paper: #fffdfd;
+      --muted: #656166;
+      --line: #f0d5e0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f8e8ef 0, #fff 45%, #f7e0e9 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 38px;
+    }
+    .menu {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px #6b30421c;
+    }
+    header {
+      padding: 26px 20px 21px;
+      text-align: center;
+      background: var(--pink);
+      border-bottom: 2px solid var(--ink);
+    }
+    h1 {
+      font-size: clamp(1.65rem, 6vw, 2.45rem);
+      line-height: 1.05;
+      margin: 0 0 8px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+    }
+    header p {
+      margin: 0;
+      color: #30252a;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    button {
+      font: inherit;
+      font-weight: 750;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      padding: 9px 16px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: white;
+    }
+    .section {
+      padding: 4px 20px 10px;
+    }
+    h2 {
+      font-size: 1.18rem;
+      margin: 21px 0 10px;
+      padding: 9px 12px;
+      background: var(--pink);
+      border-left: 5px solid var(--ink);
+      border-radius: 7px;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--line);
+    }
+    .num {
+      font-size: 0.82rem;
+      font-weight: 850;
+      color: #8f365e;
+      background: #f8e2eb;
+      border: 1px solid #e9b6cb;
+      border-radius: 6px;
+      text-align: center;
+      padding: 3px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .name {
+      font-weight: 650;
+    }
+    .price {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .flavors {
+      padding: 0 0 0 50px;
+      margin: 4px 0 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .footer {
+      padding: 15px 20px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 480px) {
+      .wrap {
+        padding: 10px 8px 24px;
+      }
+      .section {
+        padding: 4px 13px 8px;
+      }
+      .item {
+        grid-template-columns: 36px 1fr auto;
+        gap: 8px;
+        font-size: 0.94rem;
+      }
+      .price {
+        font-size: 0.91rem;
+      }
+      .flavors {
+        padding-left: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="menu">
+      <header>
+        <h1>Barraca Cabana da Nice</h1>
+        <p id="subtitle"></p>
+      </header>
+      <nav aria-label="Escolha o idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">Português</button>
+        <button type="button" data-lang="es" aria-pressed="false">Español</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </nav>
+      <div id="content" class="section"></div>
+      <footer class="footer" id="footer"></footer>
+    </main>
+  </div>
+  <script>
+    const menu = {
+      pt: {
+        subtitle: "Praia, comida boa e bebidas geladas",
+        footer: "Os preços estão em reais (R$). Consulte a equipe sobre disponibilidade.",
+        sections: [
+          {
+            title: "Bebidas",
+            items: [
+              ["Refrigerante lata", "R$ 10,00"],
+              ["Refrigerante 1 litro", "R$ 18,00"],
+              ["H2O", "R$ 10,00"],
+              ["Água sem gás", "R$ 6,00"],
+              ["Água com gás", "R$ 10,00"],
+              ["Água de coco", "R$ 10,00"],
+              ["Ice 51", "R$ 17,00"],
+              ["Smirnoff Ice", "R$ 18,00"],
+              ["Suco da fruta", "R$ 25,00"],
+              ["Skol latão", "R$ 12,00"],
+              ["Brahma Chopp latão", "R$ 12,00"],
+              ["Original", "R$ 12,00"],
+              ["Itaipava latão", "R$ 12,00"],
+              ["Brahma sem álcool", "R$ 13,00"],
+              ["Amstel", "R$ 10,00"],
+              ["Devassa", "R$ 10,00"],
+              ["Brahma Duplo Malte", "R$ 10,00"],
+              ["Stella long neck", "R$ 18,00"],
+              ["Império long neck", "R$ 18,00"],
+              ["Budweiser long neck", "R$ 18,00"],
+              ["Heineken long neck", "R$ 18,00"],
+              ["Corona", "R$ 20,00"]
+            ]
+          },
+          {
+            title: "Drinks de frutas",
+            items: [["Roska", "R$ 30,00"]],
+            flavors: "Sabores: limão · seriguela · abacaxi · kiwi · morango · maracujá"
+          },
+          {
+            title: "Caipirinha",
+            items: [["Caipirinha", "R$ 30,00"]],
+            flavors: "Sabores: limão · seriguela · abacaxi · kiwi · morango · maracujá"
+          },
+          {
+            title: "Tira-gosto",
+            items: [
+              ["Peixe corvina — pequeno", "R$ 180,00"],
+              ["Peixe corvina — grande", "R$ 200,00"],
+              ["Peixe vermelho — pequeno", "R$ 200,00"],
+              ["Peixe vermelho — grande", "R$ 250,00"],
+              ["Peixe grelhado com legumes", "R$ 210,00"],
+              ["Frango à passarinha", "R$ 120,00"],
+              ["Pititinga", "R$ 110,00"],
+              ["Carne do sol", "R$ 120,00"],
+              ["Carne do sol com fritas", "R$ 130,00"],
+              ["Batata frita", "R$ 70,00"],
+              ["Isca de peixe", "R$ 150,00"],
+              ["Isca de frango", "R$ 120,00"],
+              ["Lula frita", "R$ 120,00"],
+              ["Bolinho de bacalhau — 6 unidades", "R$ 70,00"],
+              ["Bolinho de camarão — 6 unidades", "R$ 70,00"],
+              ["Camarão no alho e óleo", "R$ 120,00"],
+              ["Camarão empanado", "R$ 130,00"],
+              ["Moqueca de peixe", "R$ 250,00"],
+              ["Mariscada", "R$ 250,00"],
+              ["Lagosta", "R$ 270,00"]
+            ]
+          }
+        ]
+      },
+      es: {
+        subtitle: "Playa, buena comida y bebidas frías",
+        footer: "Precios en reales brasileños (R$). Consulta la disponibilidad con el personal.",
+        sections: [
+          {
+            title: "Bebidas",
+            items: [
+              ["Refresco en lata", "R$ 10,00"],
+              ["Refresco de 1 litro", "R$ 18,00"],
+              ["H2O", "R$ 10,00"],
+              ["Agua sin gas", "R$ 6,00"],
+              ["Agua con gas", "R$ 10,00"],
+              ["Agua de coco", "R$ 10,00"],
+              ["Ice 51", "R$ 17,00"],
+              ["Smirnoff Ice", "R$ 18,00"],
+              ["Jugo de fruta", "R$ 25,00"],
+              ["Cerveza Skol, lata grande", "R$ 12,00"],
+              ["Cerveza Brahma Chopp, lata grande", "R$ 12,00"],
+              ["Cerveza Original", "R$ 12,00"],
+              ["Cerveza Itaipava, lata grande", "R$ 12,00"],
+              ["Brahma sin alcohol", "R$ 13,00"],
+              ["Cerveza Amstel", "R$ 10,00"],
+              ["Cerveza Devassa", "R$ 10,00"],
+              ["Brahma Duplo Malte", "R$ 10,00"],
+              ["Stella long neck", "R$ 18,00"],
+              ["Império long neck", "R$ 18,00"],
+              ["Budweiser long neck", "R$ 18,00"],
+              ["Heineken long neck", "R$ 18,00"],
+              ["Corona", "R$ 20,00"]
+            ]
+          },
+          {
+            title: "Bebidas de frutas",
+            items: [["Roska (cóctel brasileño de fruta)", "R$ 30,00"]],
+            flavors: "Sabores: limón · seriguela · piña · kiwi · fresa · maracuyá"
+          },
+          {
+            title: "Caipiriña",
+            items: [["Caipiriña", "R$ 30,00"]],
+            flavors: "Sabores: limón · seriguela · piña · kiwi · fresa · maracuyá"
+          },
+          {
+            title: "Porciones y platos",
+            items: [
+              ["Corvina — pequeña", "R$ 180,00"],
+              ["Corvina — grande", "R$ 200,00"],
+              ["Pescado rojo — pequeño", "R$ 200,00"],
+              ["Pescado rojo — grande", "R$ 250,00"],
+              ["Pescado a la parrilla con verduras", "R$ 210,00"],
+              ["Pollo frito al estilo brasileño", "R$ 120,00"],
+              ["Pescaditos fritos (pititinga)", "R$ 110,00"],
+              ["Carne de sol (carne curada al sol)", "R$ 120,00"],
+              ["Carne de sol con patatas fritas", "R$ 130,00"],
+              ["Patatas fritas", "R$ 70,00"],
+              ["Tiras de pescado fritas", "R$ 150,00"],
+              ["Tiras de pollo fritas", "R$ 120,00"],
+              ["Calamares fritos", "R$ 120,00"],
+              ["Buñuelos de bacalao — 6 unidades", "R$ 70,00"],
+              ["Buñuelos de camarón — 6 unidades", "R$ 70,00"],
+              ["Camarones al ajo y aceite", "R$ 120,00"],
+              ["Camarones empanizados", "R$ 130,00"],
+              ["Moqueca de pescado", "R$ 250,00"],
+              ["Mariscada (guiso de mariscos)", "R$ 250,00"],
+              ["Langosta", "R$ 270,00"]
+            ]
+          }
+        ]
+      },
+      en: {
+        subtitle: "Beachside food and ice-cold drinks",
+        footer: "Prices are in Brazilian reais (R$). Please ask the staff about availability.",
+        sections: [
+          {
+            title: "Drinks",
+            items: [
+              ["Soda — can", "R$ 10,00"],
+              ["Soda — 1 liter", "R$ 18,00"],
+              ["H2O", "R$ 10,00"],
+              ["Still water", "R$ 6,00"],
+              ["Sparkling water", "R$ 10,00"],
+              ["Coconut water", "R$ 10,00"],
+              ["Ice 51", "R$ 17,00"],
+              ["Smirnoff Ice", "R$ 18,00"],
+              ["Fresh fruit juice", "R$ 25,00"],
+              ["Skol beer — large can", "R$ 12,00"],
+              ["Brahma Chopp beer — large can", "R$ 12,00"],
+              ["Original beer", "R$ 12,00"],
+              ["Itaipava beer — large can", "R$ 12,00"],
+              ["Brahma non-alcoholic beer", "R$ 13,00"],
+              ["Amstel beer", "R$ 10,00"],
+              ["Devassa beer", "R$ 10,00"],
+              ["Brahma Duplo Malte beer", "R$ 10,00"],
+              ["Stella long neck", "R$ 18,00"],
+              ["Império long neck", "R$ 18,00"],
+              ["Budweiser long neck", "R$ 18,00"],
+              ["Heineken long neck", "R$ 18,00"],
+              ["Corona", "R$ 20,00"]
+            ]
+          },
+          {
+            title: "Fruit drinks",
+            items: [["Roska (Brazilian fruit cocktail)", "R$ 30,00"]],
+            flavors: "Flavors: lime · seriguela fruit · pineapple · kiwi · strawberry · passion fruit"
+          },
+          {
+            title: "Caipirinha",
+            items: [["Caipirinha", "R$ 30,00"]],
+            flavors: "Flavors: lime · seriguela fruit · pineapple · kiwi · strawberry · passion fruit"
+          },
+          {
+            title: "Snacks & seafood",
+            items: [
+              ["Small croaker fish", "R$ 180,00"],
+              ["Large croaker fish", "R$ 200,00"],
+              ["Small red fish", "R$ 200,00"],
+              ["Large red fish", "R$ 250,00"],
+              ["Grilled fish with vegetables", "R$ 210,00"],
+              ["Brazilian-style fried chicken", "R$ 120,00"],
+              ["Fried pititinga (small fish)", "R$ 110,00"],
+              ["Carne de sol (sun-cured beef)", "R$ 120,00"],
+              ["Carne de sol with fries", "R$ 130,00"],
+              ["French fries", "R$ 70,00"],
+              ["Fried fish strips", "R$ 150,00"],
+              ["Fried chicken strips", "R$ 120,00"],
+              ["Fried squid", "R$ 120,00"],
+              ["Codfish fritters — 6 pieces", "R$ 70,00"],
+              ["Shrimp fritters — 6 pieces", "R$ 70,00"],
+              ["Shrimp with garlic and oil", "R$ 120,00"],
+              ["Breaded shrimp", "R$ 130,00"],
+              ["Fish moqueca (Brazilian fish stew)", "R$ 250,00"],
+              ["Mixed seafood stew", "R$ 250,00"],
+              ["Lobster", "R$ 270,00"]
+            ]
+          }
+        ]
+      }
+    };
+    function showMenu(language) {
+      const data = menu[language];
+      document.documentElement.lang = language === "pt" ? "pt-BR" : language;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("footer").textContent = data.footer;
+      let number = 1;
+      document.getElementById("content").innerHTML = data.sections.map(section => {
+        const items = section.items.map(([name, price]) => {
+          const itemNumber = String(number++).padStart(2, "0");
+          return `
+            <div class="item">
+              <span class="num">${itemNumber}</span>
+              <span class="name">${name}</span>
+              <span class="price">${price}</span>
+            </div>
+          `;
+        }).join("");
+        const flavors = section.flavors
+          ? `<p class="flavors">${section.flavors}</p>`
+          : "";
+        return `
+          <section>
+            <h2>${section.title}</h2>
+            ${items}
+            ${flavors}
+          </section>
+        `;
+      }).join("");
+      document.querySelectorAll("nav button").forEach(button => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.lang === language)
+        );
+      });
+    }
+    document.querySelectorAll("nav button").forEach(button => {
+      button.addEventListener("click", () => showMenu(button.dataset.lang));
+    });
+    showMenu("pt");
+  </script>
+</body>
+</html>
