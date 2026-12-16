@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio | Bar do Porto da Barra</title>
+
+  <style>
+    :root {
+      --wine: #581c1b;
+      --wine-dark: #351211;
+      --cream: #f4e9dc;
+      --paper: #fffaf4;
+      --text: #30231f;
+      --muted: #75645c;
+      --gold: #d6b48a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 145px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .top {
+      background: var(--wine);
+      color: var(--paper);
+      text-align: center;
+      padding: 22px 16px 18px;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .brand {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(25px, 6vw, 38px);
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: #f1d8be;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      box-shadow: 0 3px 12px #35121120;
+    }
+
+    .languages {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px 8px;
+    }
+
+    .languages button {
+      border: 1px solid var(--wine);
+      border-radius: 20px;
+      background: transparent;
+      color: var(--wine);
+      padding: 7px 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .languages button.active {
+      background: var(--wine);
+      color: white;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 12px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .categories a {
+      flex: 0 0 auto;
+      border-radius: 18px;
+      background: #efe2d4;
+      color: var(--wine);
+      padding: 9px 13px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .categories a:hover,
+    .categories a:focus {
+      background: var(--wine);
+      color: white;
+    }
+
+    main {
+      width: min(100% - 24px, 760px);
+      margin: 18px auto 90px;
+    }
+
+    .intro {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 18px 8px;
+    }
+
+    .menu-section {
+      scroll-margin-top: 150px;
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid #d9c4ae;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 4px 14px #3512110d;
+    }
+
+    .menu-section h2 {
+      margin: 0 0 6px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--wine);
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: normal;
+      text-align: center;
+      letter-spacing: .5px;
+    }
+
+    .section-note {
+      margin: 8px 2px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 9px;
+      align-items: start;
+      padding: 11px 2px;
+      border-bottom: 1px dotted #cdb9a5;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    .number {
+      color: var(--wine);
+      font-size: 13px;
+      font-weight: bold;
+      padding-top: 2px;
+    }
+
+    .name {
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .description {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .price {
+      color: var(--wine);
+      font-weight: bold;
+      white-space: nowrap;
+      padding-top: 1px;
+    }
+
+    .map-link {
+      display: block;
+      width: fit-content;
+      margin: 24px auto;
+      border-radius: 24px;
+      background: var(--wine);
+      color: white;
+      padding: 13px 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .map-link:hover { background: var(--wine-dark); }
+
+    footer {
+      padding: 22px;
+      background: var(--wine);
+      color: #f1d8be;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .menu-section { padding: 14px; }
+      .item { grid-template-columns: 34px 1fr auto; gap: 6px; }
+      .price { font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <h1 class="brand">BDP</h1>
+    <p class="subtitle" data-brand>Bar do Porto da Barra</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="languages" aria-label="Selecionar idioma">
+      <button class="active" data-language="pt">PT</button>
+      <button data-language="en">EN</button>
+      <button data-language="es">ES</button>
+    </div>
+    <nav class="categories" id="categories" aria-label="Categorias do cardápio"></nav>
+  </div>
+
+  <main>
+    <p class="intro" id="intro"></p>
+    <div id="menu"></div>
+    <a class="map-link" id="mapLink" target="_blank" rel="noopener"></a>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script>
+    const translations = {
+      pt: {
+        brand: "Bar do Porto da Barra",
+        intro: "Escolha uma categoria no menu acima. Os números dos itens são os mesmos em todos os idiomas.",
+        map: "📍 Ver localização no Google Maps",
+        footer: "Bar do Porto da Barra",
+        sections: [
+          "Petiscos e refeições", "Cervejas 600 ml", "Cervejas zero",
+          "Prato feito", "Moqueca para 2 pessoas", "Peixe frito",
+          "Porções extras", "Caldo", "Pizzas", "Sanduíches", "Pastéis",
+          "Sucos", "Bebidas", "Bebidas doces", "Caipirinhas e dobradinha"
+        ],
+        notes: {
+          2: "Garrafa de 600 ml.",
+          3: "Lata ou long neck.",
+          4: "Acompanha feijão, arroz, macarrão e salada.",
+          5: "Acompanha arroz, feijão-fradinho, farofa e pirão.",
+          8: "Consulte os sabores disponíveis.",
+          9: "Disponíveis a partir das 17h30.",
+          12: "Consulte os sabores disponíveis.",
+          15: "Dobradinha: R$ 20,00 para duas pessoas do mesmo sabor ou R$ 15,00 individual. Consulte os sabores."
+        }
+      },
+      en: {
+        brand: "Bar do Porto da Barra",
+        intro: "Choose a category above. Item numbers are the same in every language.",
+        map: "📍 View location on Google Maps",
+        footer: "Bar do Porto da Barra",
+        sections: [
+          "Snacks & meals", "600 ml beers", "Zero-alcohol beers",
+          "Daily plates", "Moqueca for 2", "Fried fish",
+          "Extra sides", "Soup", "Pizzas", "Sandwiches", "Pastries",
+          "Juices", "Drinks", "Sweet drinks", "Caipirinhas & tripe stew"
+        ],
+        notes: {
+          2: "600 ml bottle.",
+          3: "Can or long-neck bottle.",
+          4: "Served with beans, rice, pasta and salad.",
+          5: "Served with rice, black-eyed peas, toasted cassava flour and fish broth.",
+          8: "Ask which flavors are available.",
+          9: "Available from 5:30 PM.",
+          12: "Ask which flavors are available.",
+          15: "Tripe stew: R$ 20.00 for two people, same flavor, or R$ 15.00 per person. Ask about available flavors."
+        }
+      },
+      es: {
+        brand: "Bar do Porto da Barra",
+        intro: "Elige una categoría en el menú de arriba. Los números de los platos son iguales en todos los idiomas.",
+        map: "📍 Ver ubicación en Google Maps",
+        footer: "Bar do Porto da Barra",
+        sections: [
+          "Picadas y comidas", "Cervezas 600 ml", "Cervezas sin alcohol",
+          "Platos del día", "Moqueca para 2", "Pescado frito",
+          "Guarniciones extra", "Caldo", "Pizzas", "Sándwiches", "Pasteles",
+          "Jugos", "Bebidas", "Bebidas alcohólicas", "Caipiriñas y mondongo"
+        ],
+        notes: {
+          2: "Botella de 600 ml.",
+          3: "Lata o botella long neck.",
+          4: "Acompañado de frijoles, arroz, pasta y ensalada.",
+          5: "Acompañada de arroz, frijoles de ojo negro, harina de yuca tostada y caldo de pescado.",
+          8: "Consulta los sabores disponibles.",
+          9: "Disponible a partir de las 17:30.",
+          12: "Consulta los sabores disponibles.",
+          15: "Mondongo: R$ 20,00 para dos personas, del mismo sabor, o R$ 15,00 individual. Consulta los sabores."
+        }
+      }
+    };
+
+    // Cada item: [português, inglês, espanhol, preço, descrição PT, descrição EN, descrição ES]
+    const sections = [
+      {
+        items: [
+          ["Lambreta (dúzia)", "Lambreta clams (dozen)", "Lambreta (docena)", "25,00"],
+          ["Batata frita", "French fries", "Papas fritas", "28,00"],
+          ["Aipim frito", "Fried cassava", "Yuca frita", "28,00"],
+          ["Lasanha", "Lasagna", "Lasaña", "28,00"],
+          ["Porção de frios", "Cold cuts platter", "Tabla de fiambres", "35,00",
+            "Queijo, salame e azeitona.", "Cheese, salami and olives.", "Queso, salami y aceitunas."],
+          ["Pititinga / manjubinha", "Fried small fish", "Pescaditos fritos", "30,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañado de harina de yuca tostada y ensalada."],
+          ["Isca de peixe", "Fish strips", "Tiras de pescado", "55,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañadas de harina de yuca tostada y ensalada."],
+          ["Isca de peixe", "Fish strips", "Tiras de pescado", "65,00",
+            "Acompanha fritas ou aipim.", "Served with fries or cassava.", "Acompañadas de papas fritas o yuca."],
+          ["Peixe em posta", "Fish steak", "Posta de pescado", "95,00",
+            "Acompanha fritas ou aipim e salada.", "Served with fries or cassava and salad.", "Acompañada de papas fritas o yuca y ensalada."],
+          ["Camarão empanado", "Breaded shrimp", "Camarones empanizados", "80,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañados de harina de yuca tostada y ensalada."],
+          ["Camarão empanado", "Breaded shrimp", "Camarones empanizados", "95,00",
+            "Acompanha fritas ou aipim.", "Served with fries or cassava.", "Acompañados de papas fritas o yuca."],
+          ["Camarão ao alho e óleo", "Garlic and oil shrimp", "Camarones al ajo y aceite", "48,00"],
+          ["Frango à passarinho", "Brazilian-style fried chicken", "Pollo frito al estilo brasileño", "40,00",
+            "Coxinha da asa, acompanha salada.", "Chicken wings, served with salad.", "Alitas de pollo, acompañadas de ensalada."],
+          ["Frango à passarinho", "Brazilian-style fried chicken", "Pollo frito al estilo brasileño", "50,00",
+            "Coxinha da asa, acompanha fritas ou aipim.", "Chicken wings, served with fries or cassava.", "Alitas de pollo, acompañadas de papas fritas o yuca."],
+          ["Isca de frango", "Chicken strips", "Tiras de pollo", "60,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañadas de harina de yuca tostada y ensalada."],
+          ["Isca de frango", "Chicken strips", "Tiras de pollo", "70,00",
+            "Acompanha fritas ou aipim.", "Served with fries or cassava.", "Acompañadas de papas fritas o yuca."],
+          ["Arrumadinho", "Arrumadinho platter", "Arrumadinho", "45,00",
+            "Feijão-fradinho, farofa, vinagrete e carnes.", "Black-eyed peas, toasted cassava flour, vinaigrette and meats.", "Frijoles de ojo negro, harina de yuca tostada, vinagreta y carnes."],
+          ["Costelinha de porco", "Pork ribs", "Costillas de cerdo", "45,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañadas de harina de yuca tostada y ensalada."],
+          ["Costelinha de porco", "Pork ribs", "Costillas de cerdo", "55,00",
+            "Acompanha fritas ou aipim.", "Served with fries or cassava.", "Acompañadas de papas fritas o yuca."],
+          ["Carne de sol", "Sun-dried beef", "Carne de sol", "50,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañada de harina de yuca tostada y ensalada."],
+          ["Carne de sol", "Sun-dried beef", "Carne de sol", "60,00",
+            "Acompanha fritas ou aipim.", "Served with fries or cassava.", "Acompañada de papas fritas o yuca."],
+          ["Calabresa", "Calabresa sausage", "Longaniza calabresa", "33,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañada de harina de yuca tostada y ensalada."]
+        ]
+      },
+      {
+        items: [
+          ["Skol Pilsen", "Skol Pilsen", "Skol Pilsen", "13,00"],
+          ["Antarctica Pilsen", "Antarctica Pilsen", "Antarctica Pilsen", "11,00"],
+          ["Brahma Chopp", "Brahma Chopp", "Brahma Chopp", "13,00"],
+          ["Budweiser", "Budweiser", "Budweiser", "15,00"],
+          ["Spaten", "Spaten", "Spaten", "15,50"],
+          ["Original", "Original", "Original", "15,50"],
+          ["Stella Artois", "Stella Artois", "Stella Artois", "16,00"],
+          ["Stella Gold", "Stella Gold", "Stella Gold", "21,00"],
+          ["Corona", "Corona", "Corona", "21,00"],
+          ["Schin", "Schin", "Schin", "8,00"],
+          ["Devassa", "Devassa", "Devassa", "11,00"],
+          ["Itaipava", "Itaipava", "Itaipava", "11,00"],
+          ["Petra", "Petra", "Petra", "11,00"],
+          ["Amstel", "Amstel", "Amstel", "13,50"],
+          ["Heineken", "Heineken", "Heineken", "20,00"]
+        ]
+      },
+      {
+        items: [
+          ["Budweiser zero", "Budweiser Zero", "Budweiser sin alcohol", "10,00"],
+          ["Brahma zero", "Brahma Zero", "Brahma sin alcohol", "10,00"],
+          ["Corona zero", "Corona Zero", "Corona sin alcohol", "14,00"],
+          ["Heineken zero", "Heineken Zero", "Heineken sin alcohol", "14,00"]
+        ]
+      },
+      {
+        items: [
+          ["Fígado", "Beef liver", "Hígado", "22,00"],
+          ["Toscana", "Brazilian pork sausage", "Salchicha toscana", "22,00"],
+          ["Filé de frango", "Chicken fillet", "Filete de pollo", "24,00"],
+          ["Bisteca suína", "Pork chop", "Chuleta de cerdo", "24,00"],
+          ["Bife acebolado", "Beef with onions", "Bistec con cebolla", "25,00"],
+          ["Misto", "Mixed plate", "Plato mixto", "30,00"],
+          ["Ensopado de carne", "Beef stew", "Estofado de carne", "23,00"],
+          ["Ensopado de frango", "Chicken stew", "Estofado de pollo", "23,00"],
+          ["Peixe frito", "Fried fish", "Pescado frito", "38,00",
+            "Acompanha feijão, arroz e salada.", "Served with beans, rice and salad.", "Acompañado de frijoles, arroz y ensalada."],
+          ["Moqueca de peixe", "Fish moqueca", "Moqueca de pescado", "40,00",
+            "Acompanha feijão, arroz, farofa e pirão.", "Served with beans, rice, toasted cassava flour and fish broth.", "Acompañada de frijoles, arroz, harina de yuca tostada y caldo de pescado."],
+          ["Lasanha bolonhesa", "Bolognese lasagna", "Lasaña boloñesa", "28,00"]
+        ]
+      },
+      {
+        items: [
+          ["Moqueca de peixe", "Fish moqueca", "Moqueca de pescado", "90,00"],
+          ["Moqueca mista", "Mixed seafood moqueca", "Moqueca mixta", "140,00",
+            "Peixe, camarão e sururu.", "Fish, shrimp and sururu shellfish.", "Pescado, camarones y sururu."],
+          ["Moqueca de camarão", "Shrimp moqueca", "Moqueca de camarones", "150,00"],
+          ["Moqueca de peixe e camarão", "Fish and shrimp moqueca", "Moqueca de pescado y camarones", "160,00"],
+          ["Embalagem para viagem", "Takeaway packaging", "Envase para llevar", "1,00",
+            "Por unidade.", "Per package.", "Por unidad."]
+        ]
+      },
+      {
+        items: [
+          ["Peixe frito", "Fried fish", "Pescado frito", "80,00",
+            "Acompanha farofa e salada.", "Served with toasted cassava flour and salad.", "Acompañado de harina de yuca tostada y ensalada."]
+        ]
+      },
+      {
+        items: [
+          ["Arroz", "Rice", "Arroz", "10,00"],
+          ["Farofa", "Toasted cassava flour", "Harina de yuca tostada", "8,00"],
+          ["Feijão", "Beans", "Frijoles", "12,00"]
+        ]
+      },
+      {
+        items: [
+          ["Caldo", "Broth", "Caldo", "22,00"]
+        ]
+      },
+      {
+        items: [
+          ["Pizza do dia", "Pizza of the day", "Pizza del día", "29,90",
+            "Consulte o sabor.", "Ask about the flavor.", "Consulta el sabor."],
+          ["Mussarela", "Mozzarella", "Mozzarella", "37,00",
+            "Molho, mussarela, tomate e orégano.", "Tomato sauce, mozzarella, tomato and oregano.", "Salsa de tomate, mozzarella, tomate y orégano."],
+          ["Frango", "Chicken", "Pollo", "37,00",
+            "Molho, mussarela e frango.", "Tomato sauce, mozzarella and chicken.", "Salsa de tomate, mozzarella y pollo."],
+          ["Margherita", "Margherita", "Margarita", "37,00",
+            "Molho, mussarela, tomate e manjericão.", "Tomato sauce, mozzarella, tomato and basil.", "Salsa de tomate, mozzarella, tomate y albahaca."],
+          ["Calabresa", "Calabresa sausage", "Longaniza calabresa", "39,00",
+            "Molho, mussarela, calabresa e cebola.", "Tomato sauce, mozzarella, calabresa sausage and onion.", "Salsa de tomate, mozzarella, longaniza calabresa y cebolla."],
+          ["Basca", "Basque-style pizza", "Pizza estilo vasco", "40,00",
+            "Molho, mussarela, bacon, tomate e catupiry.", "Tomato sauce, mozzarella, bacon, tomato and Catupiry.", "Salsa de tomate, mozzarella, tocino, tomate y Catupiry."],
+          ["Frango com Catupiry", "Chicken with Catupiry", "Pollo con Catupiry", "47,00",
+            "Molho, mussarela, frango e Catupiry.", "Tomato sauce, mozzarella, chicken and Catupiry.", "Salsa de tomate, mozzarella, pollo y Catupiry."],
+          ["Portuguesa", "Portuguese", "Portuguesa", "49,00",
+            "Molho, mussarela, presunto, calabresa, ovo, cebola e azeitona.", "Tomato sauce, mozzarella, ham, calabresa sausage, egg, onion and olives.", "Salsa de tomate, mozzarella, jamón, longaniza calabresa, huevo, cebolla y aceitunas."],
+          ["Atum", "Tuna", "Atún", "45,00",
+            "Molho, mussarela, atum, cebola fatiada e orégano.", "Tomato sauce, mozzarella, tuna, sliced onion and oregano.", "Salsa de tomate, mozzarella, atún, cebolla en rodajas y orégano."],
+          ["Paulista", "Paulista", "Paulista", "49,00",
+            "Molho, mussarela, frango, bacon e milho.", "Tomato sauce, mozzarella, chicken, bacon and corn.", "Salsa de tomate, mozzarella, pollo, tocino y maíz."],
+          ["Camarão", "Shrimp", "Camarones", "55,00",
+            "Molho, mussarela e camarão.", "Tomato sauce, mozzarella and shrimp.", "Salsa de tomate, mozzarella y camarones."],
+          ["Queijo e presunto", "Cheese and ham", "Queso y jamón", "37,00",
+            "Molho, mussarela, presunto e orégano.", "Tomato sauce, mozzarella, ham and oregano.", "Salsa de tomate, mozzarella, jamón y orégano."],
+          ["Embalagem para viagem (pizza)", "Pizza takeaway box", "Envase para pizza", "2,00"]
+        ]
+      },
+      {
+        items: [
+          ["X-Burger", "X-Burger", "X-Burger", "13,00"],
+          ["X-Egg Burger", "X-Egg Burger", "X-Egg Burger", "15,00"],
+          ["Hambúrguer com fritas", "Burger with fries", "Hamburguesa con papas fritas", "25,00"]
+        ]
+      },
+      {
+        items: [
+          ["Queijo", "Cheese", "Queso", "13,00"],
+          ["Carne com queijo", "Beef and cheese", "Carne con queso", "15,00"],
+          ["Frango com queijo", "Chicken and cheese", "Pollo con queso", "15,00"],
+          ["Camarão", "Shrimp", "Camarones", "23,00"],
+          ["Camarão com queijo", "Shrimp and cheese", "Camarones con queso", "28,00"]
+        ]
+      },
+      {
+        items: [
+          ["Suco de polpa", "Fruit pulp juice", "Jugo de pulpa de fruta", "8,00"],
+          ["Laranja natural (400 ml)", "Fresh orange juice (400 ml)", "Jugo natural de naranja (400 ml)", "12,00"],
+          ["Limão (400 ml)", "Lime juice (400 ml)", "Jugo de limón (400 ml)", "15,00"],
+          ["Morango (400 ml)", "Strawberry juice (400 ml)", "Jugo de fresa (400 ml)", "15,00"]
+        ]
+      },
+      {
+        items: [
+          ["Água sem gás (500 ml)", "Still water (500 ml)", "Agua sin gas (500 ml)", "4,00"],
+          ["Água com gás (500 ml)", "Sparkling water (500 ml)", "Agua con gas (500 ml)", "6,00"],
+          ["Água tônica (350 ml)", "Tonic water (350 ml)", "Agua tónica (350 ml)", "6,00"],
+          ["H2O", "H2O", "H2O", "6,00"],
+          ["Coca KS (290 ml)", "Coca-Cola KS (290 ml)", "Coca-Cola KS (290 ml)", "6,00"],
+          ["Refrigerante (350 ml)", "Soft drink (350 ml)", "Refresco (350 ml)", "6,00",
+            "Pepsi, Guaraná, Sukita e Soda.", "Pepsi, Guaraná, Sukita and soda.", "Pepsi, Guaraná, Sukita y soda."],
+          ["Refrigerante (1 L)", "Soft drink (1 L)", "Refresco (1 L)", "10,00",
+            "Pepsi, Guaraná, Sukita e Soda.", "Pepsi, Guaraná, Sukita and soda.", "Pepsi, Guaraná, Sukita y soda."],
+          ["Energético Red Bull (269 ml)", "Red Bull energy drink (269 ml)", "Bebida energética Red Bull (269 ml)", "14,00"]
+        ]
+      },
+      {
+        items: [
+          ["Dreher com limão e mel", "Dreher with lime and honey", "Dreher con limón y miel", "8,00"],
+          ["Alcatrão com mel e limão", "Alcatrão with honey and lime", "Alcatrão con miel y limón", "9,00"],
+          ["Cachaça mineira", "Minas Gerais cachaça", "Cachaça de Minas Gerais", "6,00"],
+          ["Martini", "Martini", "Martini", "9,00"],
+          ["Whisky Black & White", "Black & White whisky", "Whisky Black & White", "10,00"],
+          ["Bacardi", "Bacardi", "Bacardi", "10,00"],
+          ["Campari", "Campari", "Campari", "12,00"],
+          ["Whisky Red Label", "Red Label whisky", "Whisky Red Label", "15,00"],
+          ["Whisky Old Parr", "Old Parr whisky", "Whisky Old Parr", "30,00"]
+        ]
+      },
+      {
+        items: [
+          ["Dobradinha", "Brazilian tripe stew", "Mondongo", "20,00",
+            "Para duas pessoas, do mesmo sabor. Individual: R$ 15,00. Consulte os sabores.",
+            "For two people, same flavor. Individual portion: R$ 15.00. Ask about available flavors.",
+            "Para dos personas, del mismo sabor. Porción individual: R$ 15,00. Consulta los sabores."]
+        ]
+      }
+    ];
+
+    let currentLanguage = "pt";
+
+    function renderMenu() {
+      const t = translations[currentLanguage];
+      const menu = document.getElementById("menu");
+      const nav = document.getElementById("categories");
+
+      document.documentElement.lang =
+        currentLanguage === "pt" ? "pt-BR" : currentLanguage;
+
+      document.querySelector("[data-brand]").textContent = t.brand;
+      document.getElementById("intro").textContent = t.intro;
+      document.getElementById("mapLink").textContent = t.map;
+      document.getElementById("footer").textContent = t.footer;
+
+      nav.innerHTML = "";
+      menu.innerHTML = "";
+
+      sections.forEach((section, sectionIndex) => {
+        const id = `categoria-${sectionIndex + 1}`;
+
+        const link = document.createElement("a");
+        link.href = `#${id}`;
+        link.textContent = t.sections[sectionIndex];
+        nav.appendChild(link);
+
+        const sectionElement = document.createElement("section");
+        sectionElement.className = "menu-section";
+        sectionElement.id = id;
+
+        const heading = document.createElement("h2");
+        heading.textContent = t.sections[sectionIndex];
+        sectionElement.appendChild(heading);
+
+        const note = t.notes[sectionIndex + 1];
+        if (note) {
+          const noteElement = document.createElement("p");
+          noteElement.className = "section-note";
+          noteElement.textContent = note;
+          sectionElement.appendChild(noteElement);
+        }
+
+        section.items.forEach((item) => {
+          const number = String(
+            sections.slice(0, sectionIndex).reduce((total, s) => total + s.items.length, 0)
+            + sectionElement.querySelectorAll(".item").length + 1
+          ).padStart(2, "0");
+
+          const row = document.createElement("article");
+          row.className = "item";
+
+          const num = document.createElement("span");
+          num.className = "number";
+          num.textContent = number;
+
+          const info = document.createElement("div");
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = item[{ pt: 0, en: 1, es: 2 }[currentLanguage]];
+          info.appendChild(name);
+
+          const description = item[{ pt: 4, en: 5, es: 6 }[currentLanguage]];
+          if (description) {
+            const desc = document.createElement("div");
+            desc.className = "description";
+            desc.textContent = description;
+            info.appendChild(desc);
+          }
+
+          const price = document.createElement("span");
+          price.className = "price";
+          price.textContent = `R$ ${item[3]}`;
+
+          row.append(num, info, price);
+          sectionElement.appendChild(row);
+        });
+
+        menu.appendChild(sectionElement);
+      });
+
+      document.querySelectorAll(".languages button").forEach((button) => {
+        button.classList.toggle(
+          "active",
+          button.dataset.language === currentLanguage
+        );
+      });
+    }
+
+    document.querySelectorAll(".languages button").forEach((button) => {
+      button.addEventListener("click", () => {
+        currentLanguage = button.dataset.language;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("mapLink").href =
+      "https://www.google.com/maps/search/?api=1&query=Bar+do+Porto+da+Barra+Salvador+BA";
+
+    renderMenu();
+  </script>
+</body>
+</html>
