@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cantinho da Celina | Cardápio</title>
+
+<style>
+:root {
+    --azul: #079fe4;
+    --turquesa: #08abc2;
+    --agua: #88d6d4;
+    --amarelo: #ffdf48;
+    --creme: #fff2ad;
+    --coral: #f77e83;
+    --marinho: #142c50;
+    --branco: #ffffff;
+    --whatsapp: #25d366;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    background: #f8f8f8;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: var(--branco);
+}
+
+.menu {
+    max-width: 960px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 24px;
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at 100% 15%,
+            rgba(255,255,255,.17),
+            transparent 34%
+        ),
+        linear-gradient(
+            180deg,
+            #079fe8 0%,
+            #079cce 20%,
+            #04a8c0 48%,
+            #69c7cb 78%,
+            #92d9d6 94%,
+            #f77e83 100%
+        );
+    box-shadow: 0 4px 18px rgba(0,0,0,.10);
+}
+
+.cabecalho {
+    text-align: center;
+    padding: 30px 12px 20px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.logo-icone {
+    font-size: clamp(48px, 12vw, 90px);
+    line-height: 1;
+}
+
+.logo-texto {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 7vw, 65px);
+    line-height: .95;
+    font-weight: 900;
+    color: var(--marinho);
+    text-shadow:
+        -2px -2px 0 white,
+        2px -2px 0 white,
+        -2px 2px 0 white,
+        2px 2px 0 white;
+}
+
+.logo-texto span {
+    color: var(--coral);
+}
+
+.idiomas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.idiomas a {
+    background: rgba(255,255,255,.9);
+    color: var(--marinho);
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.idiomas a.ativo {
+    background: var(--amarelo);
+}
+
+.navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: rgba(20,44,80,.16);
+    border-top: 1px solid rgba(255,255,255,.35);
+    border-bottom: 1px solid rgba(255,255,255,.35);
+}
+
+.navegacao a {
+    padding: 10px 15px;
+    border-radius: 25px;
+    background: var(--amarelo);
+    color: var(--marinho);
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+}
+
+.navegacao a:hover,
+.navegacao a:focus-visible {
+    background: var(--creme);
+    transform: translateY(-2px);
+}
+
+.conteudo {
+    padding: 18px clamp(14px, 4vw, 38px) 30px;
+}
+
+section {
+    margin-bottom: 30px;
+    scroll-margin-top: 12px;
+}
+
+.titulo {
+    display: table;
+    margin: 10px 0 16px;
+    padding: 5px 24px;
+    border-radius: 30px;
+    background: var(--amarelo);
+    color: var(--marinho);
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 4.5vw, 34px);
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.item {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 8px 0;
+    font-size: clamp(15px, 2.6vw, 22px);
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,55,85,.45);
+}
+
+.nome {
+    min-width: 0;
+}
+
+.pontos {
+    flex: 1;
+    min-width: 8px;
+    border-bottom: 3px dotted rgba(255,255,255,.75);
+}
+
+.preco {
+    flex-shrink: 0;
+    background: var(--creme);
+    color: var(--marinho);
+    border-radius: 8px;
+    padding: 3px 8px;
+    text-shadow: none;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.descricao {
+    font-size: .85em;
+    font-weight: normal;
+}
+
+.bebidas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.cocktail {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.cocktail h3 {
+    margin: 0 0 12px;
+    background: var(--amarelo);
+    color: var(--marinho);
+    border-radius: 22px;
+    padding: 6px 12px;
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 3.5vw, 26px);
+}
+
+.sabores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.sabores span {
+    border-radius: 16px;
+    background: rgba(255,255,255,.8);
+    color: var(--marinho);
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--branco);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.servicos {
+    border-top: 3px solid rgba(255,255,255,.65);
+    padding-top: 15px;
+}
+
+.servico {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    margin: 12px 0;
+    background: rgba(255,255,255,.91);
+    color: var(--marinho);
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(0,60,80,.12);
+    transition: transform .2s;
+}
+
+.servico:hover,
+.servico:focus-visible {
+    transform: translateY(-2px);
+}
+
+.servico-icone {
+    flex-shrink: 0;
+    font-size: 32px;
+}
+
+.servico-texto {
+    flex: 1;
+}
+
+.servico-texto strong {
+    display: block;
+    font-size: 19px;
+}
+
+.servico-texto small {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.contato {
+    color: #087740;
+    font-weight: bold;
+}
+
+.imobiliario {
+    border-left: 6px solid var(--coral);
+}
+
+.rodape {
+    background: var(--coral);
+    color: var(--branco);
+    text-align: center;
+    padding: 22px 16px;
+    border-top: 12px solid rgba(255,255,255,.95);
+}
+
+.rodape p {
+    margin: 7px 0;
+}
+
+.rodape a {
+    color: var(--branco);
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .bebidas-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    body {
+        padding: 5px;
+    }
+
+    .menu {
+        border-radius: 17px;
+    }
+
+    .navegacao a {
+        font-size: 13px;
+        padding: 8px 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="menu" id="inicio">
+
+    <header class="cabecalho">
+
+        <div class="logo" aria-label="Cantinho da Celina">
+            <span class="logo-icone" aria-hidden="true">🍹</span>
+            <div class="logo-texto">
+                Cantinho<br>
+                da <span>Celina</span>
+            </div>
+        </div>
+
+        <nav class="idiomas" aria-label="Escolher idioma">
+            <a href="cantinho-da-celina.html"
+               class="ativo"
+               aria-current="page">🇧🇷 Português</a>
+
+            <a href="cantinho-da-celina-en.html">
+                🇬🇧 English
+            </a>
+
+            <a href="cantinho-da-celina-es.html">
+                🇪🇸 Español
+            </a>
+
+            <a href="cantinho-da-celina-fr.html">
+                🇫🇷 Français
+            </a>
+        </nav>
+
+    </header>
+
+    <nav class="navegacao" aria-label="Seções do cardápio">
+        <a href="#tira-gosto">🍤 Tira-gosto</a>
+        <a href="#refeicoes">🍽️ Refeições</a>
+        <a href="#bebidas">🥤 Bebidas</a>
+        <a href="#drinks">🍹 Drinks</a>
+        <a href="#passeios">🏝️ Passeios</a>
+        <a href="#real-estate">🏠 Real Estate</a>
+    </nav>
+
+    <div class="conteudo">
+
+        <!-- TIRA-GOSTO -->
+
+        <section id="tira-gosto">
+
+            <h2 class="titulo">Tira-gosto</h2>
+
+            <div class="item">
+                <span class="nome">Peixe Corvina Frito (grande)</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 210,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Peixe Vermelho Frito (grande)</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 225,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Frango à Passarinha</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 120,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Carne do Sol</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 150,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Filé de Frango à Milanesa</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 120,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Filé de Frango Grelhado</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 150,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Prato de Frutas</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 75,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Moqueca de Peixe (vermelho ou amarelo)</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 230,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Moqueca (peixe, siri, camarão)</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 220,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Lambreta</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 70,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Pastel</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 35,00</span>
+            </div>
+
+            <a class="voltar" href="#inicio">↑ Voltar ao início</a>
+
+        </section>
+
+        <!-- REFEIÇÕES -->
+
+        <section id="refeicoes">
+
+            <h2 class="titulo">Refeições</h2>
+
+            <div class="item">
+                <span class="nome">Camarão Empanado c/ Molho Tártaro</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 175,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Camarão Alho e Óleo</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 125,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Batata Frita</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 60,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Lagosta</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 255,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Peixe Grelhado c/ Legumes</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 180,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Isca de Peixe</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 130,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">
+                    Isca Completa
+                    <span class="descricao">
+                        — Batata, arroz, farofa e vinagrete
+                    </span>
+                </span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 150,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Isca Empanada</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 135,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Bolinho de Bacalhau</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 75,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Bolinho de Camarão</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 80,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Espeto de Medalhão de Frango</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 125,00</span>
+            </div>
+
+            <a class="voltar" href="#inicio">↑ Voltar ao início</a>
+
+        </section>
+
+        <!-- BEBIDAS -->
+
+        <section id="bebidas">
+
+            <h2 class="titulo">Bebidas não alcoólicas</h2>
+
+            <div class="item">
+                <span class="nome">Refrigerante Lata</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 10,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Refrigerante Litro</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 17,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">H2O</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 10,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Água</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 7,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Água c/ Gás</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 9,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Água de Coco</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 10,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Suco</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 27,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Heineken Long Neck sem Álcool</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Heineken Lata sem Álcool</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 17,00</span>
+            </div>
+
+            <h2 class="titulo">Bebidas alcoólicas</h2>
+
+            <div class="item">
+                <span class="nome">Amstel 350 ml</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 12,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Brahma</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 14,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Skol</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 14,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Itaipava</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 14,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Heineken Lata</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 17,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Budweiser Long Neck</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Heineken Long Neck</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Heineken Lata</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Stella Long Neck</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Eisenbahn Long Neck</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Skol Beats</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 17,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">51 Ice</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 17,00</span>
+            </div>
+
+            <div class="item">
+                <span class="nome">Smirnoff Long Neck</span>
+                <span class="pontos"></span>
+                <span class="preco">R$ 20,00</span>
+            </div>
+
+            <a class="voltar" href="#inicio">↑ Voltar ao início</a>
+
+        </section>
+
+        <!-- DRINKS -->
+
+        <section id="drinks">
+
+            <h2 class="titulo">Drinks</h2>
+
+            <div class="bebidas-grid">
+
+                <div class="cocktail">
+
+                    <h3>Caipirinhas — R$ 32,00</h3>
+
+                    <div class="sabores">
+                        <span>Maracujá</span>
+                        <span>Abacaxi</span>
+                        <span>Limão</span>
+                        <span>Kiwi</span>
+                    </div>
+
+                </div>
+
+                <div class="cocktail">
+
+                   <h3>Roskas — R$ 37,00</h3>
+
+                    <div class="sabores">
+                        <span>Maracujá</span>
+                        <span>Abacaxi</span>
+                        <span>Limão</span>
+                        <span>Kiwi</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a class="voltar" href="#inicio">↑ Voltar ao início</a>
+
+        </section>
+
+        <!-- PASSEIOS -->
+
+        <section class="servicos" id="passeios">
+
+            <h2 class="titulo">Passeios</h2>
+
+            <p>Conheça os destinos mais procurados da Bahia.</p>
+
+            <a class="servico"
+               target="_blank"
+               rel="noopener noreferrer"
+               href="https://wa.me/5571993719791?text=Ol%C3%A1%21%20Estou%20na%20Barraca%20Cantinho%20da%20Celina%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20passeio%20%C3%A0%20Ilha%20dos%20Frades.">
+
+                <span class="servico-icone">🏝️</span>
+
+                <span class="servico-texto">
+                    <strong>Ilha dos Frades</strong>
+                    <small class="contato">
+                        💬 Consultar pelo WhatsApp
+                    </small>
+                </span>
+
+                <span>›</span>
+            </a>
+
+            <a class="servico"
+               target="_blank"
+               rel="noopener noreferrer"
+               href="https://wa.me/5571993719791?text=Ol%C3%A1%21%20Estou%20na%20Barraca%20Cantinho%20da%20Celina%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20passeio%20%C3%A0%20Ilha%20dos%20Frades%20%2B%20Itaparica.">
+
+                <span class="servico-icone">⛵</span>
+
+                <span class="servico-texto">
+                    <strong>Ilha dos Frades + Itaparica</strong>
+                    <small class="contato">
+                        💬 Consultar pelo WhatsApp
+                    </small>
+                </span>
+
+                <span>›</span>
+            </a>
+
+            <a class="servico"
+               target="_blank"
+               rel="noopener noreferrer"
+               href="https://wa.me/5571993719791?text=Ol%C3%A1%21%20Estou%20na%20Barraca%20Cantinho%20da%20Celina%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20passeio%20para%20Morro%20de%20S%C3%A3o%20Paulo.">
+
+                <span class="servico-icone">🌴</span>
+
+                <span class="servico-texto">
+                    <strong>Morro de São Paulo</strong>
+                    <small class="contato">
+                        💬 Consultar pelo WhatsApp
+                    </small>
+                </span>
+
+                <span>›</span>
+            </a>
+
+            <a class="voltar" href="#inicio">↑ Voltar ao início</a>
+
+        </section>
+
+        <!-- REAL ESTATE -->
+
+        <section class="servicos" id="real-estate">
+
+            <h2 class="titulo">Real Estate</h2>
+
+            <p>
+                Quer se mudar para Salvador?
+                Encontre informações sobre aluguel e compra de imóveis.
+            </p>
+
+            <a class="servico imobiliario"
+               target="_blank"
+               rel="noopener noreferrer"
+               href="https://wa.me/5571993719791?text=Ol%C3%A1%21%20Estou%20na%20Barraca%20Cantinho%20da%20Celina%20e%20gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20im%C3%B3veis%20em%20Salvador%20para%20alugar%20ou%20comprar.">
+
+                <span class="servico-icone">🏠</span>
+
+                <span class="servico-texto">
+                    <strong>Imóveis em Salvador</strong>
+
+                    <small>
+                        Aluguel e compra de imóveis para quem deseja
+                        morar em Salvador.
+                    </small>
+
+                    <small class="contato">
+                        💬 Falar pelo WhatsApp
+                    </small>
+                </span>
+
+                <span>›</span>
+            </a>
+
+            <a class="voltar" href="#inicio">↑ Voltar ao início</a>
+
+        </section>
+
+    </div>
+
+    <footer class="rodape">
+
+        <p><strong>🍹 Cantinho da Celina</strong></p>
+
+        <p>Obrigado pela preferência!</p>
+
+        <p>
+            📱 <a href="https://www.instagram.com/cantinho.dacelina/"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                @cantinho.dacelina
+            </a>
+        </p>
+
+        <p>💳 Cartões de crédito, débito e Pix</p>
+
+        <p>
+            <a href="#inicio">↑ Voltar ao topo</a>
+        </p>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
