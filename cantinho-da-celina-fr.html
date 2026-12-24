@@ -3,36 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Cantinho da Celina | Menu</title>
 
 <style>
 :root {
-    --bleu: #079fe4;
+    --blue: #079fe4;
     --turquoise: #08abc2;
     --aqua: #88d6d4;
-    --jaune: #ffdf48;
-    --creme: #fff2ad;
-    --corail: #f77e83;
-    --marine: #142c50;
-    --blanc: #ffffff;
-    --whatsapp: #25d366;
+    --yellow: #ffdf48;
+    --cream: #fff2ad;
+    --coral: #f77e83;
+    --navy: #142c50;
+    --white: #ffffff;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
-    padding: 12px;
+    padding: 8px;
     background: #f8f8f8;
     font-family: "Trebuchet MS", Arial, sans-serif;
-    color: var(--blanc);
+    color: var(--white);
 }
 
 .menu {
@@ -40,28 +34,21 @@ body {
     margin: auto;
     overflow: hidden;
     border-radius: 24px;
-    position: relative;
-    background:
-        radial-gradient(
-            ellipse at 100% 15%,
-            rgba(255,255,255,.17),
-            transparent 34%
-        ),
-        linear-gradient(
-            180deg,
-            #079fe8 0%,
-            #079cce 20%,
-            #04a8c0 48%,
-            #69c7cb 78%,
-            #92d9d6 94%,
-            #f77e83 100%
-        );
-    box-shadow: 0 4px 18px rgba(0,0,0,.10);
+    background: linear-gradient(
+        180deg,
+        #079fe8 0%,
+        #079cce 20%,
+        #04a8c0 48%,
+        #69c7cb 78%,
+        #92d9d6 94%,
+        #f77e83 100%
+    );
+    box-shadow: 0 4px 18px rgba(0,0,0,.1);
 }
 
-.header {
+header {
     text-align: center;
-    padding: 30px 12px 20px;
+    padding: 30px 0 16px;
 }
 
 .logo {
@@ -69,82 +56,88 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    margin-bottom: 20px;
 }
 
 .logo-icon {
-    font-size: clamp(48px, 12vw, 90px);
-    line-height: 1;
+    font-size: clamp(42px, 12vw, 90px);
 }
 
 .logo-text {
     font-family: Georgia, serif;
     font-size: clamp(32px, 7vw, 65px);
-    line-height: .95;
     font-weight: 900;
-    color: var(--marine);
+    line-height: .95;
+    color: var(--navy);
     text-shadow:
         -2px -2px 0 white,
-        2px -2px 0 white,
-        -2px 2px 0 white,
-        2px 2px 0 white;
+         2px -2px 0 white,
+        -2px  2px 0 white,
+         2px  2px 0 white;
 }
 
-.logo-text span {
-    color: var(--corail);
-}
+.logo-text span { color: var(--coral); }
 
-.languages {
+/* Navigation horizontale */
+
+.horizontal {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px clamp(12px, 4vw, 38px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.horizontal::-webkit-scrollbar {
+    display: none;
+}
+
+.horizontal a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: bold;
+    border-radius: 30px;
 }
 
 .languages a {
     background: rgba(255,255,255,.9);
-    color: var(--marine);
-    text-decoration: none;
-    border-radius: 20px;
-    padding: 8px 13px;
-    font-size: 14px;
-    font-weight: bold;
+    padding: 12px 17px;
+    font-size: 16px;
 }
 
 .languages a.active {
-    background: var(--jaune);
+    background: var(--yellow);
 }
 
-.navigation {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 14px;
+.categories {
     background: rgba(20,44,80,.16);
-    border-top: 1px solid rgba(255,255,255,.35);
-    border-bottom: 1px solid rgba(255,255,255,.35);
+    border-top: 1px solid rgba(255,255,255,.4);
+    border-bottom: 1px solid rgba(255,255,255,.4);
 }
 
-.navigation a {
-    padding: 10px 15px;
-    border-radius: 25px;
-    background: var(--jaune);
-    color: var(--marine);
-    font-size: 15px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: transform .2s, background .2s;
+.categories a {
+    background: var(--yellow);
+    padding: 12px 17px;
+    font-size: 16px;
 }
 
-.navigation a:hover,
-.navigation a:focus-visible {
-    background: var(--creme);
-    transform: translateY(-2px);
+.horizontal a:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
 }
 
 .content {
-    padding: 18px clamp(14px, 4vw, 38px) 30px;
+    padding: 20px clamp(12px, 4vw, 38px);
 }
 
 section {
@@ -152,202 +145,112 @@ section {
     scroll-margin-top: 12px;
 }
 
-.section-title {
+h2 {
     display: table;
     margin: 10px 0 16px;
-    padding: 5px 24px;
+    padding: 6px 22px;
     border-radius: 30px;
-    background: var(--jaune);
-    color: var(--marine);
+    background: var(--yellow);
+    color: var(--navy);
     font-family: Georgia, serif;
     font-size: clamp(23px, 4.5vw, 34px);
-    font-weight: 900;
-    line-height: 1.15;
 }
 
 .item {
     display: flex;
     align-items: baseline;
-    gap: 5px;
-    margin: 8px 0;
+    gap: 6px;
+    margin: 10px 0;
     font-size: clamp(15px, 2.6vw, 22px);
-    font-weight: 700;
+    font-weight: bold;
     text-shadow: 0 1px 2px rgba(0,55,85,.45);
 }
 
-.name {
-    min-width: 0;
+.number {
+    flex-shrink: 0;
+    min-width: 29px;
+    padding: 3px 5px;
+    border-radius: 8px;
+    background: var(--coral);
+    color: var(--navy);
+    text-align: center;
+    font-size: .85em;
+    text-shadow: none;
 }
+
+.name { min-width: 0; }
 
 .dots {
     flex: 1;
-    min-width: 8px;
+    min-width: 5px;
     border-bottom: 3px dotted rgba(255,255,255,.75);
 }
 
 .price {
     flex-shrink: 0;
-    background: var(--creme);
-    color: var(--marine);
+    background: var(--cream);
+    color: var(--navy);
     border-radius: 8px;
-    padding: 3px 8px;
-    text-shadow: none;
-    font-weight: 900;
+    padding: 3px 7px;
     white-space: nowrap;
+    text-shadow: none;
 }
 
-.description {
-    font-size: .85em;
-    font-weight: normal;
-}
-
-.drinks-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-}
-
-.cocktail {
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 18px;
-    padding: 14px;
-    margin-bottom: 14px;
-}
-
-.cocktail h3 {
-    margin: 0 0 12px;
-    background: var(--jaune);
-    color: var(--marine);
-    border-radius: 22px;
-    padding: 6px 12px;
-    font-family: Georgia, serif;
-    font-size: clamp(19px, 3.5vw, 26px);
-}
-
-.flavors {
+.service {
     display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    background: rgba(255,255,255,.92);
+    color: var(--navy);
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-.flavors span {
-    border-radius: 16px;
-    background: rgba(255,255,255,.8);
-    color: var(--marine);
-    padding: 5px 10px;
-    font-size: 14px;
+.service small {
+    display: block;
+    color: #087740;
+    margin-top: 5px;
+}
+
+.services {
+    border-top: 2px solid rgba(255,255,255,.6);
+    padding-top: 12px;
+}
+
+footer {
+    background: var(--coral);
+    text-align: center;
+    padding: 22px 12px;
+    border-top: 10px solid white;
+}
+
+footer a, .back {
+    color: var(--white);
     font-weight: bold;
 }
 
 .back {
     display: inline-block;
     margin-top: 12px;
-    color: var(--blanc);
-    font-size: 13px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.services {
-    border-top: 3px solid rgba(255,255,255,.65);
-    padding-top: 15px;
-}
-
-.service {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 15px;
-    margin: 12px 0;
-    background: rgba(255,255,255,.91);
-    color: var(--marine);
-    border-radius: 16px;
-    text-decoration: none;
-    box-shadow: 0 3px 8px rgba(0,60,80,.12);
-    transition: transform .2s;
-}
-
-.service:hover,
-.service:focus-visible {
-    transform: translateY(-2px);
-}
-
-.service-icon {
-    flex-shrink: 0;
-    font-size: 32px;
-}
-
-.service-text {
-    flex: 1;
-}
-
-.service-text strong {
-    display: block;
-    font-size: 19px;
-}
-
-.service-text small {
-    display: block;
-    margin-top: 4px;
     font-size: 14px;
-    line-height: 1.4;
 }
 
-.contact {
-    color: #087740;
-    font-weight: bold;
-}
-
-.real-estate {
-    border-left: 6px solid var(--corail);
-}
-
-.footer {
-    background: var(--corail);
-    color: var(--blanc);
-    text-align: center;
-    padding: 22px 16px;
-    border-top: 12px solid rgba(255,255,255,.95);
-}
-
-.footer p {
-    margin: 7px 0;
-}
-
-.footer a {
-    color: var(--blanc);
-    font-weight: bold;
-}
-
-@media (max-width: 700px) {
-    .drinks-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    body {
-        padding: 5px;
-    }
-
-    .menu {
-        border-radius: 17px;
-    }
-
-    .navigation a {
-        font-size: 13px;
-        padding: 8px 11px;
+@media (max-width: 500px) {
+    body { padding: 4px; }
+    .menu { border-radius: 16px; }
+    .item { gap: 5px; }
+    .price { padding: 3px 5px; }
+    .languages a, .categories a {
+        font-size: 15px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    * {
-        transition: none !important;
-    }
+    html { scroll-behavior: auto; }
 }
 </style>
 </head>
@@ -356,589 +259,251 @@ section {
 
 <main class="menu" id="top">
 
-    <header class="header">
-
-        <div class="logo" aria-label="Cantinho da Celina">
-            <span class="logo-icon" aria-hidden="true">🍹</span>
-
-            <div class="logo-text">
-                Cantinho<br>
-                da <span>Celina</span>
-            </div>
+<header>
+    <div class="logo">
+        <span class="logo-icon">🍹</span>
+        <div class="logo-text">
+            Cantinho<br>da <span>Celina</span>
         </div>
-
-        <nav class="languages" aria-label="Choisir la langue">
-
-            <a href="cantinho-da-celina.html" lang="pt-BR">
-                🇧🇷 Português
-            </a>
-
-            <a href="cantinho-da-celina-en.html" lang="en">
-                🇬🇧 English
-            </a>
-
-            <a href="cantinho-da-celina-es.html" lang="es">
-                🇪🇸 Español
-            </a>
-
-            <a href="cantinho-da-celina-fr.html"
-               class="active"
-               aria-current="page">
-                🇫🇷 Français
-            </a>
-
-        </nav>
-
-    </header>
-
-    <nav class="navigation" aria-label="Sections du menu">
-
-        <a href="#aperitifs">🍤 Amuse-bouches</a>
-
-        <a href="#plats">🍽️ Plats</a>
-
-        <a href="#boissons">🥤 Boissons</a>
-
-        <a href="#cocktails">🍹 Cocktails</a>
-
-        <a href="#excursions">🏝️ Excursions</a>
-
-        <a href="#immobilier">🏠 Immobilier</a>
-
-    </nav>
-
-    <div class="content">
-
-        <!-- AMUSE-BOUCHES -->
-
-        <section id="aperitifs">
-
-            <h2 class="section-title">Amuse-bouches</h2>
-
-            <div class="item">
-                <span class="name">Maigre frit (grand)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 210,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Poisson rouge frit (grand)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 225,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">
-                    Poulet frit à la bahianaise (Frango à Passarinha)
-                </span>
-                <span class="dots"></span>
-                <span class="price">R$ 120,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Bœuf séché au soleil (Carne de Sol)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 150,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Filet de poulet pané</span>
-                <span class="dots"></span>
-                <span class="price">R$ 120,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Filet de poulet grillé</span>
-                <span class="dots"></span>
-                <span class="price">R$ 150,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Assiette de fruits</span>
-                <span class="dots"></span>
-                <span class="price">R$ 75,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">
-                    Moqueca de poisson (rouge ou jaune)
-                </span>
-                <span class="dots"></span>
-                <span class="price">R$ 230,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">
-                    Moqueca (poisson, crabe et crevettes)
-                </span>
-                <span class="dots"></span>
-                <span class="price">R$ 220,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Lambreta (palourdes)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 70,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Pastel brésilien</span>
-                <span class="dots"></span>
-                <span class="price">R$ 35,00</span>
-            </div>
-
-            <a class="back" href="#top">
-                ↑ Retour en haut
-            </a>
-
-        </section>
-
-        <!-- PLATS -->
-
-        <section id="plats">
-
-            <h2 class="section-title">Plats</h2>
-
-            <div class="item">
-                <span class="name">Crevettes panées, sauce tartare</span>
-                <span class="dots"></span>
-                <span class="price">R$ 175,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Crevettes à l’ail et à l’huile</span>
-                <span class="dots"></span>
-                <span class="price">R$ 125,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Pommes de terre frites</span>
-                <span class="dots"></span>
-                <span class="price">R$ 60,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Langouste</span>
-                <span class="dots"></span>
-                <span class="price">R$ 255,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Poisson grillé avec légumes</span>
-                <span class="dots"></span>
-                <span class="price">R$ 180,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Bâtonnets de poisson</span>
-                <span class="dots"></span>
-                <span class="price">R$ 130,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">
-                    Bâtonnets de poisson, assiette complète
-                    <span class="description">
-                        — Pommes de terre, riz, farofa et vinaigrette
-                    </span>
-                </span>
-                <span class="dots"></span>
-                <span class="price">R$ 150,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Bâtonnets de poisson panés</span>
-                <span class="dots"></span>
-                <span class="price">R$ 135,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Beignets de morue</span>
-                <span class="dots"></span>
-                <span class="price">R$ 75,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Beignets de crevettes</span>
-                <span class="dots"></span>
-                <span class="price">R$ 80,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Brochettes de médaillons de poulet</span>
-                <span class="dots"></span>
-                <span class="price">R$ 125,00</span>
-            </div>
-
-            <a class="back" href="#top">
-                ↑ Retour en haut
-            </a>
-
-        </section>
-
-        <!-- BOISSONS -->
-
-        <section id="boissons">
-
-            <h2 class="section-title">
-                Boissons sans alcool
-            </h2>
-
-            <div class="item">
-                <span class="name">Soda en canette</span>
-                <span class="dots"></span>
-                <span class="price">R$ 10,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Soda (1 litre)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 17,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">H2O</span>
-                <span class="dots"></span>
-                <span class="price">R$ 10,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Eau plate</span>
-                <span class="dots"></span>
-                <span class="price">R$ 7,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Eau gazeuse</span>
-                <span class="dots"></span>
-                <span class="price">R$ 9,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Eau de coco</span>
-                <span class="dots"></span>
-                <span class="price">R$ 10,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Jus de fruits</span>
-                <span class="dots"></span>
-                <span class="price">R$ 27,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Heineken sans alcool (bouteille)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Heineken sans alcool (canette)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 17,00</span>
-            </div>
-
-            <!-- BOISSONS ALCOOLISÉES -->
-
-            <h2 class="section-title">
-                Boissons alcoolisées
-            </h2>
-
-            <div class="item">
-                <span class="name">Amstel 350 ml</span>
-                <span class="dots"></span>
-                <span class="price">R$ 12,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Brahma</span>
-                <span class="dots"></span>
-                <span class="price">R$ 14,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Skol</span>
-                <span class="dots"></span>
-                <span class="price">R$ 14,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Itaipava</span>
-                <span class="dots"></span>
-                <span class="price">R$ 14,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Heineken (canette)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 17,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Budweiser (bouteille)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Heineken (bouteille)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Heineken (canette)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Stella (bouteille)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Eisenbahn (bouteille)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Skol Beats</span>
-                <span class="dots"></span>
-                <span class="price">R$ 17,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">51 Ice</span>
-                <span class="dots"></span>
-                <span class="price">R$ 17,00</span>
-            </div>
-
-            <div class="item">
-                <span class="name">Smirnoff (bouteille)</span>
-                <span class="dots"></span>
-                <span class="price">R$ 20,00</span>
-            </div>
-
-            <a class="back" href="#top">
-                ↑ Retour en haut
-            </a>
-
-        </section>
-
-        <!-- COCKTAILS -->
-
-        <section id="cocktails">
-
-            <h2 class="section-title">Cocktails</h2>
-
-            <div class="drinks-grid">
-
-                <div class="cocktail">
-
-                    <h3>Caipirinhas — R$ 32,00</h3>
-
-                    <div class="flavors">
-                        <span>Fruit de la passion</span>
-                        <span>Ananas</span>
-                        <span>Citron vert</span>
-                        <span>Kiwi</span>
-                    </div>
-
-                </div>
-
-                <div class="cocktail">
-
-                    <h3>Roskas — R$ 37,00</h3>
-
-                    <div class="flavors">
-                        <span>Fruit de la passion</span>
-                        <span>Ananas</span>
-                        <span>Citron vert</span>
-                        <span>Kiwi</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <a class="back" href="#top">
-                ↑ Retour en haut
-            </a>
-
-        </section>
-
-        <!-- EXCURSIONS -->
-
-        <section class="services" id="excursions">
-
-            <h2 class="section-title">Excursions</h2>
-
-            <p>
-                Découvrez les destinations les plus populaires de Bahia.
-                Sélectionnez une destination pour obtenir plus
-                d’informations sur WhatsApp.
-            </p>
-
-            <!-- ILHA DOS FRADES -->
-
-            <a class="service"
-               target="_blank"
-               rel="noopener noreferrer"
-               href="https://wa.me/5571993719791?text=Bonjour%21%20Je%20suis%20au%20Cantinho%20da%20Celina%20et%20je%20souhaite%20obtenir%20des%20informations%20sur%20l%27excursion%20%C3%A0%20Ilha%20dos%20Frades.">
-
-                <span class="service-icon">🏝️</span>
-
-                <span class="service-text">
-
-                    <strong>Ilha dos Frades</strong>
-
-                    <small class="contact">
-                        💬 Demander des informations sur WhatsApp
-                    </small>
-
-                </span>
-
-                <span>›</span>
-
-            </a>
-
-            <!-- ILHA DOS FRADES + ITAPARICA -->
-
-            <a class="service"
-               target="_blank"
-               rel="noopener noreferrer"
-               href="https://wa.me/5571993719791?text=Bonjour%21%20Je%20suis%20au%20Cantinho%20da%20Celina%20et%20je%20souhaite%20obtenir%20des%20informations%20sur%20l%27excursion%20%C3%A0%20Ilha%20dos%20Frades%20%2B%20Itaparica.">
-
-                <span class="service-icon">⛵</span>
-
-                <span class="service-text">
-
-                    <strong>Ilha dos Frades + Itaparica</strong>
-
-                    <small class="contact">
-                        💬 Demander des informations sur WhatsApp
-                    </small>
-
-                </span>
-
-                <span>›</span>
-
-            </a>
-
-            <!-- MORRO DE SÃO PAULO -->
-
-            <a class="service"
-               target="_blank"
-               rel="noopener noreferrer"
-               href="https://wa.me/5571993719791?text=Bonjour%21%20Je%20suis%20au%20Cantinho%20da%20Celina%20et%20je%20souhaite%20obtenir%20des%20informations%20sur%20l%27excursion%20%C3%A0%20Morro%20de%20S%C3%A3o%20Paulo.">
-
-                <span class="service-icon">🌴</span>
-
-                <span class="service-text">
-
-                    <strong>Morro de São Paulo</strong>
-
-                    <small class="contact">
-                        💬 Demander des informations sur WhatsApp
-                    </small>
-
-                </span>
-
-                <span>›</span>
-
-            </a>
-
-            <a class="back" href="#top">
-                ↑ Retour en haut
-            </a>
-
-        </section>
-
-        <!-- IMMOBILIER -->
-
-        <section class="services" id="immobilier">
-
-            <h2 class="section-title">Immobilier</h2>
-
-            <p>
-                Vous souhaitez vous installer à Salvador ?
-                Découvrez les possibilités de location
-                et d’achat de biens immobiliers.
-            </p>
-
-            <a class="service real-estate"
-               target="_blank"
-               rel="noopener noreferrer"
-               href="https://wa.me/5571993719791?text=Bonjour%21%20Je%20suis%20au%20Cantinho%20da%20Celina%20et%20je%20souhaite%20m%27installer%20%C3%A0%20Salvador.%20Je%20voudrais%20recevoir%20des%20informations%20sur%20les%20biens%20immobiliers%20%C3%A0%20louer%20ou%20%C3%A0%20acheter.">
-
-                <span class="service-icon">🏠</span>
-
-                <span class="service-text">
-
-                    <strong>
-                        Biens immobiliers à Salvador
-                    </strong>
-
-                    <small>
-                        Maisons et appartements à louer
-                        ou à acheter à Salvador, au Brésil.
-                    </small>
-
-                    <small class="contact">
-                        💬 Nous contacter sur WhatsApp
-                    </small>
-
-                </span>
-
-                <span>›</span>
-
-            </a>
-
-            <a class="back" href="#top">
-                ↑ Retour en haut
-            </a>
-
-        </section>
-
     </div>
 
-    <!-- PIED DE PAGE -->
+    <nav class="horizontal languages" aria-label="Langues">
+        <a href="cantinho-da-celina.html" lang="pt-BR">
+            🇧🇷 Português
+        </a>
+        <a href="cantinho-da-celina-en.html" lang="en">
+            🇬🇧 English
+        </a>
+        <a href="cantinho-da-celina-es.html" lang="es">
+            🇪🇸 Español
+        </a>
+        <a href="cantinho-da-celina-fr.html"
+           class="active" aria-current="page">
+            🇫🇷 Français
+        </a>
+    </nav>
+</header>
 
-    <footer class="footer">
+<nav class="horizontal categories" aria-label="Catégories du menu">
+    <a href="#aperitifs">🍤 Petites assiettes</a>
+    <a href="#plats">🍽️ Plats</a>
+    <a href="#boissons">🥤 Boissons</a>
+    <a href="#cocktails">🍹 Cocktails</a>
+    <a href="#excursions">🏝️ Excursions</a>
+</nav>
 
-        <p>
-            <strong>🍹 Cantinho da Celina</strong>
-        </p>
+<div class="content">
 
-        <p>
-            Merci de votre visite !
-        </p>
+<section id="aperitifs">
+    <h2>🍤 Petites assiettes</h2>
+    <div id="aperitifs-list"></div>
+    <a class="back" href="#top">↑ Retour en haut</a>
+</section>
 
-        <p>
-            📱
-            <a href="https://www.instagram.com/cantinho.dacelina/"
-               target="_blank"
-               rel="noopener noreferrer">
-                @cantinho.dacelina
-            </a>
-        </p>
+<section id="plats">
+    <h2>🍽️ Plats</h2>
+    <div id="plats-list"></div>
+    <a class="back" href="#top">↑ Retour en haut</a>
+</section>
 
-        <p>
-            💳 Cartes de crédit, cartes de débit et Pix acceptés
-        </p>
+<section id="boissons">
+    <h2>🥤 Boissons sans alcool</h2>
+    <div id="sans-alcool-list"></div>
 
-        <p>
-            <a href="#top">
-                ↑ Retour en haut
-            </a>
-        </p>
+    <h2>🍺 Boissons alcoolisées</h2>
+    <div id="avec-alcool-list"></div>
 
-    </footer>
+    <a class="back" href="#top">↑ Retour en haut</a>
+</section>
+
+<section id="cocktails">
+    <h2>🍹 Cocktails</h2>
+    <div id="cocktails-list"></div>
+    <a class="back" href="#top">↑ Retour en haut</a>
+</section>
+
+<section class="services" id="excursions">
+    <h2>🏝️ Excursions</h2>
+    <p>
+        Choisissez une destination pour demander
+        des informations sur WhatsApp.
+    </p>
+    <div id="tour-links"></div>
+    <a class="back" href="#top">↑ Retour en haut</a>
+</section>
+
+<section class="services" id="immobilier">
+    <h2>🏠 Immobilier</h2>
+    <p>
+        Vous souhaitez vous installer à Salvador ?
+        Demandez des informations sur les maisons
+        et appartements à louer ou à acheter.
+    </p>
+
+    <a class="service"
+       href="https://wa.me/5571993719791?text=Bonjour%21%20Je%20suis%20au%20Cantinho%20da%20Celina%20et%20je%20souhaite%20recevoir%20des%20informations%20sur%20les%20biens%20immobiliers%20%C3%A0%20louer%20ou%20%C3%A0%20acheter%20%C3%A0%20Salvador."
+       target="_blank" rel="noopener noreferrer">
+        <span>
+            🏠 Biens immobiliers à Salvador
+            <small>💬 Contacter sur WhatsApp</small>
+        </span>
+        <span>›</span>
+    </a>
+
+    <a class="back" href="#top">↑ Retour en haut</a>
+</section>
+
+</div>
+
+<footer>
+    <strong>🍹 Cantinho da Celina</strong>
+    <p>Merci de votre visite !</p>
+    <p>
+        <a href="https://www.instagram.com/cantinho.dacelina/"
+           target="_blank" rel="noopener noreferrer">
+            @cantinho.dacelina
+        </a>
+    </p>
+    <p>💳 Cartes de crédit, de débit et Pix acceptés</p>
+    <a href="#top">↑ Retour en haut</a>
+</footer>
 
 </main>
+
+<script>
+let number = 0;
+
+function renderMenu(id, items) {
+    const container = document.getElementById(id);
+
+    items.forEach(([name, price]) => {
+        number++;
+
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const badge = document.createElement("span");
+        badge.className = "number";
+        badge.textContent = number;
+
+        const label = document.createElement("span");
+        label.className = "name";
+        label.textContent = name;
+
+        const dots = document.createElement("span");
+        dots.className = "dots";
+        dots.setAttribute("aria-hidden", "true");
+
+        const value = document.createElement("span");
+        value.className = "price";
+        value.textContent =
+            "R$ " + price.toFixed(2).replace(".", ",");
+
+        row.append(badge, label, dots, value);
+        container.appendChild(row);
+    });
+}
+
+renderMenu("aperitifs-list", [
+    ["Maigre frit (grand)", 210],
+    ["Poisson rouge frit (grand)", 225],
+    ["Poulet frit bahianais (Frango à Passarinha)", 120],
+    ["Bœuf séché au soleil (Carne do Sol)", 150],
+    ["Filet de poulet pané", 120],
+    ["Filet de poulet grillé", 150],
+    ["Assiette de fruits", 75],
+    ["Moqueca de poisson (rouge ou jaune)", 230],
+    ["Moqueca (poisson, crabe et crevettes)", 220],
+    ["Lambreta (palourdes)", 70],
+    ["Pastel brésilien", 35]
+]);
+
+renderMenu("plats-list", [
+    ["Crevettes panées, sauce tartare", 175],
+    ["Crevettes à l’ail et à l’huile", 125],
+    ["Pommes de terre frites", 60],
+    ["Langouste", 255],
+    ["Poisson grillé avec légumes", 180],
+    ["Bâtonnets de poisson", 130],
+    ["Bâtonnets de poisson, pommes de terre, riz, farofa et vinaigrette", 150],
+    ["Bâtonnets de poisson panés", 135],
+    ["Beignets de morue", 75],
+    ["Beignets de crevettes", 80],
+    ["Brochettes de médaillons de poulet", 125]
+]);
+
+renderMenu("sans-alcool-list", [
+    ["Soda en canette", 10],
+    ["Soda 1 litre", 17],
+    ["H2O", 10],
+    ["Eau plate", 7],
+    ["Eau gazeuse", 9],
+    ["Eau de coco", 10],
+    ["Jus de fruits", 27],
+    ["Heineken sans alcool (bouteille)", 20],
+    ["Heineken sans alcool (canette)", 17]
+]);
+
+renderMenu("avec-alcool-list", [
+    ["Amstel 350 ml", 12],
+    ["Brahma", 14],
+    ["Skol", 14],
+    ["Itaipava", 14],
+    ["Heineken (canette)", 17],
+    ["Budweiser (bouteille)", 20],
+    ["Heineken (bouteille)", 20],
+    ["Heineken (canette)", 20],
+    ["Stella (bouteille)", 20],
+    ["Eisenbahn (bouteille)", 20],
+    ["Skol Beats", 17],
+    ["51 Ice", 17],
+    ["Smirnoff (bouteille)", 20]
+]);
+
+renderMenu("cocktails-list", [
+    ["Caipirinha au fruit de la passion", 32],
+    ["Caipirinha à l’ananas", 32],
+    ["Caipirinha au citron vert", 32],
+    ["Caipirinha au kiwi", 32],
+    ["Roska au fruit de la passion", 37],
+    ["Roska à l’ananas", 37],
+    ["Roska au citron vert", 37],
+    ["Roska au kiwi", 37]
+]);
+
+const tours = [
+    ["🏝️", "Ilha dos Frades"],
+    ["⛵", "Ilha dos Frades + Itaparica"],
+    ["🌴", "Morro de São Paulo"]
+];
+
+tours.forEach(([icon, destination]) => {
+    const message =
+        "Bonjour ! Je suis au Cantinho da Celina " +
+        "et je souhaite obtenir plus d’informations " +
+        "sur l’excursion à " + destination + ".";
+
+    const link = document.createElement("a");
+    link.className = "service";
+    link.href = "https://wa.me/5571993719791?text=" +
+        encodeURIComponent(message);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const label = document.createElement("span");
+    label.textContent = icon + " " + destination;
+
+    const small = document.createElement("small");
+    small.textContent = "💬 Consulter sur WhatsApp";
+    label.appendChild(small);
+
+    const arrow = document.createElement("span");
+    arrow.textContent = "›";
+
+    link.append(label, arrow);
+    document.getElementById("tour-links").appendChild(link);
+});
+</script>
 
 </body>
 </html>
