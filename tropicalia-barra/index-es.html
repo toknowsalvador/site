@@ -3,12 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta
-    name="description"
-    content="Menú del Restaurante Tropicália en Salvador."
-  >
-
+  <meta name="description" content="Menú del Restaurante Tropicália en Salvador.">
   <meta name="theme-color" content="#171916">
 
   <title>Restaurante Tropicália | Menú</title>
@@ -22,7 +17,7 @@
       --gris: #c9c6ba;
       --madera-1: #5f3c25;
       --madera-2: #9c7045;
-      --borde: rgba(255, 255, 255, 0.13);
+      --borde: rgba(255,255,255,0.13);
     }
 
     * {
@@ -37,7 +32,7 @@
       background:
         radial-gradient(
           circle at top,
-          rgba(255, 220, 87, 0.3),
+          rgba(255,220,87,0.3),
           transparent 35%
         ),
         var(--amarillo);
@@ -67,7 +62,7 @@
       min-width: 50px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255,255,255,0.82);
       color: var(--negro);
       font-size: 0.74rem;
       font-weight: 900;
@@ -83,42 +78,41 @@
     .marco {
       padding: 9px;
       border-radius: 10px;
-      background:
-        linear-gradient(
-          90deg,
-          var(--madera-1),
-          var(--madera-2) 20%,
-          #6c452b 50%,
-          var(--madera-2) 80%,
-          var(--madera-1)
-        );
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
+      background: linear-gradient(
+        90deg,
+        var(--madera-1),
+        var(--madera-2) 20%,
+        #6c452b 50%,
+        var(--madera-2) 80%,
+        var(--madera-1)
+      );
+      box-shadow: 0 18px 38px rgba(0,0,0,0.36);
     }
 
     .pizarra {
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255,255,255,0.12);
       border-radius: 4px;
       background:
         radial-gradient(
           circle at 18% 7%,
-          rgba(255, 255, 255, 0.045),
+          rgba(255,255,255,0.045),
           transparent 31%
         ),
         repeating-linear-gradient(
           0deg,
           transparent,
           transparent 5px,
-          rgba(255, 255, 255, 0.012) 6px
+          rgba(255,255,255,0.012) 6px
         ),
         var(--negro);
-      box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 0 46px rgba(0,0,0,0.5);
     }
 
     .cabecera {
       padding: 28px 20px 24px;
       text-align: center;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.24);
+      border-bottom: 1px dashed rgba(255,255,255,0.24);
     }
 
     .marca {
@@ -136,18 +130,17 @@
       width: 66px;
       height: 66px;
       flex-shrink: 0;
-      border: 3px solid rgba(255, 255, 255, 0.9);
+      border: 3px solid rgba(255,255,255,0.9);
       border-radius: 50%;
-      background:
-        linear-gradient(
-          to bottom,
-          #4fc2dc 0%,
-          #4fc2dc 31%,
-          #f8d224 31%,
-          #f8d224 61%,
-          #ee6548 61%,
-          #d93b55 100%
-        );
+      background: linear-gradient(
+        to bottom,
+        #4fc2dc 0%,
+        #4fc2dc 31%,
+        #f8d224 31%,
+        #f8d224 61%,
+        #ee6548 61%,
+        #d93b55 100%
+      );
       font-size: 2rem;
     }
 
@@ -158,7 +151,7 @@
     .nombre-restaurante {
       color: var(--amarillo);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 9vw, 3.25rem);
+      font-size: clamp(2rem,9vw,3.25rem);
       font-style: italic;
       font-weight: 800;
       line-height: 0.92;
@@ -186,9 +179,9 @@
       gap: 8px;
       min-height: 44px;
       padding: 10px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255,255,255,0.09);
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.045);
+      background: rgba(255,255,255,0.045);
       font-size: 0.9rem;
       font-weight: 800;
       text-decoration: none;
@@ -201,7 +194,7 @@
     }
 
     .titulo-comida {
-      font-size: clamp(2.7rem, 14vw, 5rem);
+      font-size: clamp(2.7rem,14vw,5rem);
       font-weight: 950;
       letter-spacing: -0.055em;
       line-height: 0.87;
@@ -212,7 +205,7 @@
       margin-top: 6px;
       color: var(--amarillo);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.9rem, 9vw, 3.5rem);
+      font-size: clamp(1.9rem,9vw,3.5rem);
       font-style: italic;
     }
 
@@ -229,7 +222,7 @@
 
     .seccion {
       padding: 25px 18px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      border-top: 1px dashed rgba(255,255,255,0.22);
     }
 
     .titulo-seccion {
@@ -248,18 +241,17 @@
 
     .plato {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0,1fr) auto;
       align-items: center;
       gap: 11px;
       padding: 12px 13px;
       border: 1px solid var(--borde);
       border-radius: 9px;
-      background:
-        linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.045),
-          rgba(255, 255, 255, 0.012)
-        );
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.045),
+        rgba(255,255,255,0.012)
+      );
     }
 
     .numero-plato {
@@ -269,9 +261,9 @@
       width: 34px;
       height: 34px;
       flex-shrink: 0;
-      border: 1px solid rgba(242, 195, 19, 0.55);
+      border: 1px solid rgba(242,195,19,0.55);
       border-radius: 50%;
-      background: rgba(242, 195, 19, 0.12);
+      background: rgba(242,195,19,0.12);
       color: var(--amarillo);
       font-size: 0.76rem;
       font-weight: 950;
@@ -294,9 +286,9 @@
     .disponibilidad {
       margin-top: 17px;
       padding: 15px;
-      border: 1px solid rgba(242, 195, 19, 0.23);
+      border: 1px solid rgba(242,195,19,0.23);
       border-radius: 10px;
-      background: rgba(242, 195, 19, 0.045);
+      background: rgba(242,195,19,0.045);
       text-align: center;
     }
 
@@ -312,9 +304,9 @@
       justify-content: center;
       margin-top: 12px;
       padding: 10px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.055);
+      background: rgba(255,255,255,0.055);
       font-size: 0.79rem;
       font-weight: 850;
       text-decoration: none;
@@ -322,9 +314,9 @@
 
     .caja-opciones {
       padding: 18px;
-      border: 1px solid rgba(242, 195, 19, 0.34);
+      border: 1px solid rgba(242,195,19,0.34);
       border-radius: 11px;
-      background: rgba(242, 195, 19, 0.045);
+      background: rgba(242,195,19,0.045);
     }
 
     .introduccion {
@@ -361,7 +353,7 @@
     .extras {
       margin-top: 19px;
       padding-top: 17px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.21);
+      border-top: 1px dashed rgba(255,255,255,0.21);
     }
 
     .extras strong {
@@ -380,12 +372,33 @@
       padding: 15px;
       border: 1px solid var(--borde);
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .bebida {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .bebida-icono {
+      font-size: 1.5rem;
+    }
+
+    .bebida small {
+      display: block;
+      margin-top: 5px;
+      color: var(--gris);
+      font-size: 0.75rem;
     }
 
     .resena {
       padding: 27px 19px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      border-top: 1px dashed rgba(255,255,255,0.22);
       text-align: center;
     }
 
@@ -419,47 +432,156 @@
       text-decoration: none;
     }
 
+    /* TO KNOW SALVADOR - SERVICIOS */
+
     .to-know {
-      padding: 20px 18px 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(0, 0, 0, 0.12);
+      padding: 22px 18px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0,0,0,0.12);
       text-align: center;
     }
 
-    .to-know p {
-      margin-bottom: 8px;
-      color: rgba(248, 244, 232, 0.58);
+    .to-know h2 {
+      color: var(--amarillo-claro);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 7px;
     }
 
-    .to-know a {
+    .to-know .descripcion {
+      color: var(--gris);
+      font-size: 0.77rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .instruccion-desplazamiento {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 9px;
+      color: var(--gris);
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+    }
+
+    .servicios-scroll {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 2px 12px;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(242,195,19,0.5) transparent;
+    }
+
+    .servicios-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .servicios-scroll::-webkit-scrollbar-thumb {
+      background: rgba(242,195,19,0.5);
+      border-radius: 999px;
+    }
+
+    .servicios-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .servicio {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 0 0 158px;
+      min-width: 0;
+      min-height: 145px;
+      padding: 13px;
+      border: 1px solid rgba(242,195,19,0.25);
+      border-radius: 10px;
+      background: linear-gradient(
+        145deg,
+        rgba(242,195,19,0.07),
+        rgba(255,255,255,0.025)
+      );
+      text-align: left;
+      text-decoration: none;
+      scroll-snap-align: start;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .servicio:hover,
+    .servicio:focus-visible {
+      background: rgba(242,195,19,0.12);
+      border-color: var(--amarillo);
+    }
+
+    .servicio-icono {
+      display: block;
+      font-size: 1.65rem;
+      margin-bottom: 9px;
+      line-height: 1;
+    }
+
+    .servicio-titulo {
       color: var(--amarillo-claro);
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .servicio-descripcion {
+      color: var(--gris);
       font-size: 0.7rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .servicio-whatsapp {
+      display: block;
+      margin-top: auto;
+      color: #80d99b;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+
+    .sitio-to-know {
+      display: inline-flex;
+      margin-top: 14px;
+      color: var(--amarillo-claro);
+      font-size: 0.68rem;
       font-weight: 850;
       letter-spacing: 0.08em;
       text-decoration: none;
       text-transform: uppercase;
     }
 
-    .to-know small {
+    .firma-to-know {
       display: block;
-      margin-top: 9px;
-      color: rgba(248, 244, 232, 0.28);
-      font-size: 0.57rem;
+      margin-top: 10px;
+      color: rgba(248,244,232,0.4);
+      font-size: 0.59rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
     }
 
     .pie {
       padding: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255,255,255,0.06);
       text-align: center;
     }
 
     .pie p {
-      color: rgba(248, 244, 232, 0.45);
+      color: rgba(248,244,232,0.45);
       font-size: 0.7rem;
       line-height: 1.5;
     }
@@ -483,12 +605,18 @@
       .precio {
         font-size: 0.94rem;
       }
+
+      .servicio {
+        flex-basis: 145px;
+        padding: 11px;
+      }
     }
 
     @media (min-width: 520px) {
       .cabecera,
       .seccion,
-      .resena {
+      .resena,
+      .to-know {
         padding-left: 28px;
         padding-right: 28px;
       }
@@ -509,18 +637,20 @@
       <article class="pizarra">
 
         <header class="cabecera">
+
           <div class="marca">
+
             <div class="simbolo" aria-hidden="true">🌴</div>
 
             <div class="marca-texto">
               <div class="nombre-restaurante">Tropicália</div>
-              <div class="tipo-restaurante">
-                Bar y Restaurante
-              </div>
+              <div class="tipo-restaurante">Bar y Restaurante</div>
             </div>
+
           </div>
 
           <div class="contactos">
+
             <a
               class="contacto telefono"
               href="https://wa.me/5571983163956"
@@ -538,80 +668,83 @@
             >
               ◎ @restaurantetropicallia
             </a>
+
           </div>
 
           <div class="titulo-comida">Comida</div>
           <div class="titulo-casera">Casera</div>
 
           <p class="frase">
-            Si es casero, <strong>tiene sabor.</strong><br>
-            Si tiene sabor, <strong>lleva nuestro sazón.</strong>
+            Con nuestro toque especial,<br>
+            <strong>¡disfruta del mejor sabor!</strong>
           </p>
+
         </header>
 
+        <!-- PLATOS DEL DÍA -->
+
         <section class="seccion">
+
           <h2 class="titulo-seccion">Platos del día</h2>
 
           <div class="lista-platos">
 
             <div class="plato">
               <span class="numero-plato">01</span>
-              <span class="nombre-plato">Pollo en salsa</span>
-              <span class="precio">R$ 23,00</span>
+              <span class="nombre-plato">Tiras de hígado de res</span>
+              <span class="precio">R$ 25,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">02</span>
-              <span class="nombre-plato">
-                Tiras de hígado de res
-              </span>
+              <span class="nombre-plato">Chuleta de cerdo</span>
               <span class="precio">R$ 25,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">03</span>
-              <span class="nombre-plato">
-                Filete de pollo a la plancha
-              </span>
+              <span class="nombre-plato">Pollo guisado</span>
               <span class="precio">R$ 25,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">04</span>
-              <span class="nombre-plato">
-                Mollejas de pollo en salsa
-              </span>
-              <span class="precio">R$ 26,00</span>
+              <span class="nombre-plato">Filete de pollo frito</span>
+              <span class="precio">R$ 27,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">05</span>
               <span class="nombre-plato">
-                Carne de res guisada
+                Quiabada (guiso tradicional de okra y carne)
               </span>
-              <span class="precio">R$ 29,00</span>
+              <span class="precio">R$ 30,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">06</span>
-              <span class="nombre-plato">
-                Bistec con cebolla
-              </span>
-              <span class="precio">R$ 35,00</span>
+              <span class="nombre-plato">Carne de res guisada</span>
+              <span class="precio">R$ 30,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">07</span>
-              <span class="nombre-plato">
-                Bistec a caballo
-              </span>
-              <span class="precio">R$ 38,00</span>
+              <span class="nombre-plato">Filete especial</span>
+              <span class="precio">R$ 35,00</span>
             </div>
 
             <div class="plato">
               <span class="numero-plato">08</span>
               <span class="nombre-plato">
-                Carne de sol
+                Bistec a caballo (con huevo frito)
+              </span>
+              <span class="precio">R$ 38,00</span>
+            </div>
+
+            <div class="plato">
+              <span class="numero-plato">09</span>
+              <span class="nombre-plato">
+                Carne de sol (carne de res ligeramente curada con sal)
               </span>
               <span class="precio">R$ 39,00</span>
             </div>
@@ -619,30 +752,38 @@
           </div>
 
           <div class="disponibilidad">
+
             <p>
-              Algunos platos pueden variar según la preparación del día.
+              Algunos platos pueden variar según la disponibilidad del día.
             </p>
 
             <a
               class="boton-disponibilidad"
-              href="https://wa.me/5571983163956?text=Hola%2C%20me%20gustaría%20consultar%20qué%20platos%20están%20disponibles%20hoy."
+              href="https://wa.me/5571983163956?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20qu%C3%A9%20platos%20est%C3%A1n%20disponibles%20hoy."
               target="_blank"
               rel="noopener noreferrer"
             >
               ✓ Consultar disponibilidad
             </a>
+
           </div>
+
         </section>
 
+        <!-- ACOMPAÑAMIENTOS -->
+
         <section class="seccion">
+
           <h2 class="titulo-seccion">Acompañamientos</h2>
 
           <div class="caja-opciones">
+
             <p class="introduccion">
               Elija una opción de frijoles y una opción de ensalada.
             </p>
 
             <div class="grupo">
+
               <p class="nombre-opcion">Frijoles</p>
 
               <p class="opciones">
@@ -650,9 +791,11 @@
                 <span class="o">o</span>
                 frijoles tropeiro
               </p>
+
             </div>
 
             <div class="grupo">
+
               <p class="nombre-opcion">Ensalada</p>
 
               <p class="opciones">
@@ -660,28 +803,107 @@
                 <span class="o">o</span>
                 ensalada de mayonesa
               </p>
+
             </div>
 
             <div class="extras">
+
               <strong>Informe al camarero</strong>
 
               <p>
-                Díganos si desea <b>picante</b> y <b>farofa</b>.
+                Díganos si desea
+                <b>salsa picante</b> y <b>farofa</b>.
               </p>
+
             </div>
+
           </div>
+
         </section>
 
+        <!-- JUGOS NATURALES -->
+
         <section class="seccion">
+
+          <h2 class="titulo-seccion">Jugos naturales</h2>
+
+          <div class="lista-platos">
+
+            <div class="bebida">
+
+              <span class="bebida-icono">🍹</span>
+
+              <div>
+                <span class="nombre-plato">Jugo de umbu</span>
+                <small>Jugo natural de fruta brasileña</small>
+              </div>
+
+            </div>
+
+            <div class="bebida">
+
+              <span class="bebida-icono">🥭</span>
+
+              <div>
+                <span class="nombre-plato">Jugo de mango</span>
+                <small>Jugo natural de fruta</small>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- CERVEZAS -->
+
+        <section class="seccion">
+
+          <h2 class="titulo-seccion">Cervezas</h2>
+
+          <div class="lista-platos">
+
+            <div class="bebida">
+              <span class="bebida-icono">🍺</span>
+              <span class="nombre-plato">Praya</span>
+            </div>
+
+            <div class="bebida">
+              <span class="bebida-icono">🍺</span>
+              <span class="nombre-plato">Heineken</span>
+            </div>
+
+          </div>
+
+          <div class="disponibilidad">
+
+            <p>
+              Consulte con nuestro personal los precios y la disponibilidad de las bebidas.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- PARA LLEVAR -->
+
+        <section class="seccion">
+
           <h2 class="titulo-seccion">Para llevar</h2>
 
           <div class="envase">
-            <strong>Envase</strong>
+
+            <strong>Envase para llevar</strong>
             <span class="precio">R$ 2,00</span>
+
           </div>
+
         </section>
 
+        <!-- RESEÑA EN GOOGLE -->
+
         <section class="resena">
+
           <div class="estrellas">★★★★★</div>
 
           <h2>¿Disfrutó de su experiencia?</h2>
@@ -698,30 +920,190 @@
           >
             Dejar una reseña en Google
           </a>
+
         </section>
 
+        <!-- TO KNOW SALVADOR -->
+        <!-- SERVICIOS CON DESPLAZAMIENTO HORIZONTAL -->
+
         <aside class="to-know">
-          <p>Descubra Salvador más allá de la playa.</p>
+
+          <h2>Descubra más sobre Salvador</h2>
+
+          <p class="descripcion">
+            Experiencias, destinos y oportunidades en Bahía.
+          </p>
+
+          <div class="instruccion-desplazamiento">
+            Deslice hacia el lado →
+          </div>
+
+          <div
+            class="servicios-scroll"
+            role="region"
+            aria-label="Servicios de To Know Salvador"
+            tabindex="0"
+          >
+
+            <!-- BIENES RAÍCES -->
+
+            <a
+              class="servicio"
+              href="https://wa.me/5571993719791?text=%C2%A1Hola%21%20Encontr%C3%A9%20su%20contacto%20en%20el%20men%C3%BA%20del%20Restaurante%20Tropic%C3%A1lia.%20Estoy%20interesado%20en%20vivir%20en%20Salvador%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20la%20compra%20o%20el%20alquiler%20de%20propiedades."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span class="servicio-icono">🏡</span>
+
+              <span class="servicio-titulo">
+                ¿Vivir en Salvador?
+              </span>
+
+              <span class="servicio-descripcion">
+                Encuentre propiedades para comprar o alquilar en Salvador.
+              </span>
+
+              <span class="servicio-whatsapp">
+                WhatsApp →
+              </span>
+
+            </a>
+
+            <!-- TOUR AFRO -->
+
+            <a
+              class="servicio"
+              href="https://wa.me/5571993719791?text=%C2%A1Hola%21%20Encontr%C3%A9%20su%20contacto%20en%20el%20men%C3%BA%20del%20Restaurante%20Tropic%C3%A1lia.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20Tour%20Afro%20en%20Salvador."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span class="servicio-icono">✊🏿</span>
+
+              <span class="servicio-titulo">
+                Tour Afro
+              </span>
+
+              <span class="servicio-descripcion">
+                Descubra la historia, la cultura y la herencia africana de Salvador.
+              </span>
+
+              <span class="servicio-whatsapp">
+                WhatsApp →
+              </span>
+
+            </a>
+
+            <!-- EXCURSIONES A LAS ISLAS -->
+
+            <a
+              class="servicio"
+              href="https://wa.me/5571993719791?text=%C2%A1Hola%21%20Encontr%C3%A9%20su%20contacto%20en%20el%20men%C3%BA%20del%20Restaurante%20Tropic%C3%A1lia.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20excursiones%20a%20las%20islas."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span class="servicio-icono">🏝️</span>
+
+              <span class="servicio-titulo">
+                Excursiones a las islas
+              </span>
+
+              <span class="servicio-descripcion">
+                Explore las hermosas islas de la Bahía de Todos los Santos.
+              </span>
+
+              <span class="servicio-whatsapp">
+                WhatsApp →
+              </span>
+
+            </a>
+
+            <!-- PRAIA DO FORTE -->
+
+            <a
+              class="servicio"
+              href="https://wa.me/5571993719791?text=%C2%A1Hola%21%20Encontr%C3%A9%20su%20contacto%20en%20el%20men%C3%BA%20del%20Restaurante%20Tropic%C3%A1lia.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20la%20excursi%C3%B3n%20a%20Praia%20do%20Forte."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span class="servicio-icono">🌴</span>
+
+              <span class="servicio-titulo">
+                Praia do Forte
+              </span>
+
+              <span class="servicio-descripcion">
+                Descubra las playas y la belleza natural de la costa norte de Bahía.
+              </span>
+
+              <span class="servicio-whatsapp">
+                WhatsApp →
+              </span>
+
+            </a>
+
+            <!-- CHAPADA DIAMANTINA -->
+
+            <a
+              class="servicio"
+              href="https://wa.me/5571993719791?text=%C2%A1Hola%21%20Encontr%C3%A9%20su%20contacto%20en%20el%20men%C3%BA%20del%20Restaurante%20Tropic%C3%A1lia.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20traslado%20desde%20Salvador%20hasta%20Chapada%20Diamantina."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span class="servicio-icono">🚐</span>
+
+              <span class="servicio-titulo">
+                Chapada Diamantina
+              </span>
+
+              <span class="servicio-descripcion">
+                Servicio de traslado desde Salvador hasta Chapada Diamantina.
+              </span>
+
+              <span class="servicio-whatsapp">
+                WhatsApp →
+              </span>
+
+            </a>
+
+          </div>
 
           <a
+            class="sitio-to-know"
             href="https://toknowsalvador.com"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver experiencias →
+            Visite nuestro sitio web →
           </a>
 
-          <small>To Know Salvador</small>
+          <small class="firma-to-know">
+            To Know Salvador
+          </small>
+
         </aside>
 
+        <!-- PIE DE PÁGINA -->
+
         <footer class="pie">
+
           <p>
+            ¡Gracias por elegirnos!
+          </p>
+
+          <p style="margin-top: 7px;">
             Restaurante Tropicália · Salvador, Bahía
           </p>
+
         </footer>
 
       </article>
     </div>
+
   </main>
 </body>
 </html>
